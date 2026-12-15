@@ -38,6 +38,12 @@ LaTeX source [`.tex`](kelbo-2026-erdos-verifications-vol2.tex), bibliography
 | 1016 | correct: h(n) = log₂ n + log* n + O(1) |
 | 1095 | correct: g(k) < lcm(1, …, k) for all large k. This settles the lcm conjecture, not "estimate g(k)" |
 
+## Revisions
+
+- 15 December 2026: both notes revised to add our own rebuilds of the Lean proofs for Problem 836
+  (volume 1, §4.7) and Problem 1016 (volume 2, §8.7). Both build with the standard axioms only and
+  no `sorry`, and our own statement bridges follow from them. The verdicts are unchanged.
+
 ## How the checks were done
 
 The checks were AI-assisted: each was carried out by a Claude model (Anthropic) in its own

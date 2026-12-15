@@ -53,7 +53,8 @@ verifications of Problems \#252, \#260, \#306, \#486, \#634, \#1016 and \#1095}
   {\small Independent}\\
   {\small\href{mailto:support@longlight.games}{\texttt{support@longlight.games}}}\\[0.3em]
   {\small\itshape 15 December 2026. Not refereed; the verifications were AI-assisted (see \S\ref{sec:methods}).}\\
-  {\small\itshape Volume~1~\cite{kelbovol1} covered Problems \#671, \#836, \#956, \#1133 and \#1201.}}
+  {\small\itshape Volume~1~\cite{kelbovol1} covered Problems \#671, \#836, \#956, \#1133 and \#1201.}\\
+  {\small\itshape Revised 15 December 2026: adds our rebuild of the \#1016 Lean proof (\S\ref{sec:1016lean}).}}
 \date{}
 
 \begin{document}
@@ -88,7 +89,7 @@ AI systems and that, as of 15 December 2026, no person had checked in public:
   the claimants' Lean is conditional (arithmetic only); full Lean proofs by others exist, not built by us \\
 1016 & KNT with GPT-6 Astra (September--October 2026) &
   \textbf{correct}: $h(n)=\log_2n+\lstar n+O(1)$ &
-  statement audited by hand and faithful; not rebuilt by us \\
+  built and kernel-replayed by us; statement audited by hand; our own restatement follows from it \\
 1095 & E.~Yang with GPT-6 Astra and GPT-5.6 Sol (September 2026) &
   \textbf{correct}: $g(k)<\operatorname{lcm}(1,\dots,k)$ for all large $k$. This settles the
   lcm conjecture, not ``estimate $g(k)$'' &
@@ -99,13 +100,12 @@ AI systems and that, as of 15 December 2026, no person had checked in public:
 \medskip
 \textbf{How.} As in volume~1, each problem had a full check and a separate fully blind check: a
 fresh AI session given only the original sources, with no access to the first check, its verdict
-or our notes. All fourteen checks agree on the verdicts above. We built five of the Lean
+or our notes. All fourteen checks agree on the verdicts above. We built six of the Lean
 developments ourselves and wrote our own statement bridges for them.
 
 \textbf{Caveats} (each is stated in its own section): \#634 is a partial result and rests on
 imported theorems, four of them unrefereed preprints; \#306 has an earlier conditional formal proof
-by Tang; \#1095 is ineffective and settles only the eventual form; we did not rebuild the \#1016
-Lean proof. No person other than the author has checked these verifications.
+by Tang; \#1095 is ineffective and settles only the eventual form. No person other than the author has checked these verifications.
 \end{summarybox}
 
 \begin{checkbox}
@@ -184,12 +184,12 @@ discloses that Claude models helped write and check his version~2. The author ha
 report and this note and takes responsibility for the verdicts. No other person has yet checked
 these verifications.
 
-\paragraph{Lean.} For \#252, \#260, \#306, \#486 and \#1095 we built the authors' Lean developments
+\paragraph{Lean.} For \#252, \#260, \#306, \#486, \#1016 and \#1095 we built the authors' Lean developments
 from the official release toolchains and the Mathlib caches, ran \texttt{\#print axioms} on the main
 theorems, searched the sources for \texttt{sorry}, \texttt{axiom}, \texttt{native\_decide} and
 similar escape hatches, and wrote our own statement in Lean, with our own definitions, which we
-proved from the author's theorem. For \#252 and \#260 we also replayed the modules through Lean's
-kernel checker \texttt{leanchecker}. ``Standard axioms'' below means exactly \stdax. A kernel replay
+proved from the author's theorem. For \#252, \#260 and \#1016 we also replayed the modules
+through Lean's kernel checker \texttt{leanchecker}. ``Standard axioms'' below means exactly \stdax. A kernel replay
 is Lean's own kernel run again, not an independent checker.
 
 \paragraph{Numerics.} Every problem had numerical checks, in C and Python with exact rational or
@@ -807,7 +807,8 @@ check exists on the forum or on Erd\H{o}s Problem a Day.
 so $h(n)=\log_2n+\lstar n+O(1)$. This answers both questions and estimates $h(n)$ up to an additive
 constant. Both checks found no mathematical gap. The paper is very compressed, and the full check
 wrote out each step the paper sketches. The Lean statement is faithful (audited by hand; there is
-no Formal Conjectures statement), but we could not rebuild it.
+no Formal Conjectures statement), and we rebuilt the Lean development ourselves
+(\S\ref{sec:1016lean}).
 
 \subsection{Step-by-step check}
 
@@ -871,7 +872,7 @@ graphs. The construction is pancyclic with excess at most $\lfloor\log_2n\rfloor
 every $n\le6{,}000$ and at the boundary values up to $n=32{,}783$ (and $n\le298$ in the blind
 check).
 
-\subsection{Lean status}
+\subsection{Lean status}\label{sec:1016lean}
 
 The top-level theorem \texttt{Erdos1016.mainTheorem : Problem1016.MainTheorem} states: there are
 real $A_-,A_+$ with $\log_2n+\lstar n-A_-\le h(n)\le\log_2n+\lstar n+A_+$ for all $n\ge3$, where
@@ -880,13 +881,25 @@ $h(n)$ is the least edge excess over pancyclic simple graphs on \texttt{Fin n}, 
 this by hand and found it faithful: the candidate set is non-empty (the complete graph is proved
 pancyclic), natural-number subtraction cannot truncate, and the statement is two-sided. Static
 search of all 246 modules found no \texttt{sorry}, \texttt{axiom}, \texttt{native\_decide} or
-custom syntax. \textbf{We did not rebuild it}: our session's tool permissions blocked installing
-the Lean 4.19.0 toolchain and Mathlib cache, and we could not open the authors' CI run. The formal
-evidence is therefore our reading plus the authors' report.
+custom syntax.
+
+\paragraph{Rebuild.} We rebuilt commit \texttt{a38913e} with the official Lean~4.19.0 release and
+the Mathlib cache at the pinned revision \texttt{c44e0c8}. The build compiled all 247 modules
+(the 246 above and the root file) from source with no errors and no \texttt{sorry}; the only
+warnings are linter warnings. The repository's audit file confirms that
+\texttt{mainTheorem} has exactly the type \texttt{Problem1016.MainTheorem} and prints axioms for
+47 declarations, including \texttt{mainTheorem} and the forest estimate; every one is \stdax.
+The repository's own verification script requires the \texttt{elan} installer, so we ran its
+steps by hand. We also wrote our own restatement, with our own tower, $\lstar$ and
+pancyclicity and the edge count taken as \texttt{Nat.card} of the edge set, proved that our
+definitions agree with the repository's, and derived the statement from \texttt{mainTheorem};
+it uses only the standard axioms. Finally, \texttt{lean4checker} (the kernel checker for this
+Lean version, built from source) replayed every declaration of the 247 modules and of our
+restatement without error. This replay did not re-check Mathlib itself.
 
 \subsection{Caveats}
 
-Lean not rebuilt by us. We did not check novelty beyond the site's references, and did not recheck
+We did not check novelty beyond the site's references, and did not recheck
 Ihara--Bass, of which only the standard nonreal-eigenvalue consequence is used.
 
 %======================================================================
@@ -963,7 +976,7 @@ whenever $p^2>k$, the regime the paper assumes.
 We built commit \texttt{e06b3e6} from scratch with Lean 4.27.0 (7{,}925 jobs). The only warnings
 are two \texttt{sorry}s in a prime-number-theorem dependency, outside the proof's dependency
 closure; \texttt{erdos1095\_main} and \texttt{erdos1095\_target} use standard axioms. The author's
-$g$ is copied from Formal Conjectures, which has no statement of the lcm conjecture itself. One
+$g$ is copied from Formal Conjectures, which has no statement of the lcm conjecture itself. A
 subtlety: ``$g(k)<L_k$'' alone would hold vacuously if the defining set were empty, since Lean's
 infimum of the empty set is~0; the author also proves an explicit-witness form, which rules this
 out. Our own restatement uses its own $L_k$, defines admissibility by ``no prime $p\le k$ divides
@@ -988,7 +1001,7 @@ family. Agreement is evidence, not a substitute for a referee.
 classification and on four unrefereed preprints, which we compared but did not re-prove. Ramanujan's
 1919 paper (\#306) and the 1974 Ecklund--Erd\H{o}s--Selfridge paper (\#1095) were not read in the
 original.
-\item \textbf{Lean.} We did not rebuild the \#1016 development or any \#634 development, did not
+\item \textbf{Lean.} We did not rebuild any \#634 development, did not
 rebuild Mathlib from source, and did not run a checker independent of Lean's own kernel. We did not
 read the proof bodies of the Lean developments line by line; we audited statements, axioms and
 escape hatches.
