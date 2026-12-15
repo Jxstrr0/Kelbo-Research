@@ -1,0 +1,1113 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\hypersetup{
+  pdftitle={Five AI-written solutions to Erdos problems: verifications of Problems 671, 836, 956, 1133 and 1201},
+  pdfauthor={Kelbo},
+  pdfsubject={Verification of AI-assisted proofs of Erdos problems},
+  pdfkeywords={Erdos problems, verification, AI-assisted mathematics, Lean, Lagrange interpolation, hypergraphs, unit distances, robust interpolation, smooth numbers},
+  pdfcreator={LaTeX with hyperref}
+}
+
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0.2em}
+\setlist{itemsep=0.25em,topsep=0.3em}
+
+\newtcolorbox{summarybox}[1]{enhanced,breakable,colback=white,colframe=black!75,
+  coltitle=white,fonttitle=\bfseries,title={#1},boxrule=0.6pt,arc=1.5mm,
+  left=2.5mm,right=2.5mm,top=1.5mm,bottom=1.5mm}
+\newtcolorbox{checkbox}{enhanced,breakable,colback=black!4,colframe=black!4,
+  boxrule=0pt,arc=1.5mm,left=2.5mm,right=2.5mm,top=1.5mm,bottom=1.5mm,
+  borderline west={0pt}{0pt}{black!4}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Pp}{P^{+}}
+\newcommand{\dlow}{\underline{d}}
+\newcommand{\dup}{\overline{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ok}{\hfill$\checkmark$}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Lag}{\mathcal L}
+
+\title{Five AI-written solutions to Erd\H{o}s problems:\\
+verifications of Problems \#671, \#836, \#956, \#1133 and \#1201}
+\author{Kelbo\\[0.2em]
+  {\small Independent}\\
+  {\small\href{mailto:support@longlight.games}{\texttt{support@longlight.games}}}\\[0.3em]
+  {\small\itshape 15 December 2026. Not refereed; the verifications were AI-assisted (see \S\ref{sec:methods}).}\\
+  {\small\itshape This note replaces the author's earlier note on Problem \#1201 alone, whose content is \S\ref{sec:1201}.}}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{summarybox}{Summary}
+Since April 2026 several proofs of open problems on Thomas Bloom's Erd\H{o}s problems
+site~\cite{erdosproblems} have been posted that were written largely by AI systems. Many have had
+no human check beyond an automated screening. We checked five of them, in full, against their
+original sources:
+
+\medskip
+\noindent{\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\# & claimed proof & verdict & formal (Lean) status \\
+\midrule
+671 & L.~Price with GPT Pro (July 2026); QuietMethod with Codex (July 2026) &
+  \textbf{correct}: both questions answered \emph{yes} &
+  one Lean development, built and kernel-checked by us; our own statement bridge \\
+836 (ii) & L.~Price with GPT-5.5 Pro (April 2026) &
+  \textbf{correct}: two edges meet in $\ge\lfloor r/2\rfloor$ vertices &
+  third-party Lean proof read but not rebuilt by us \\
+956 & P.~Chojecki with GPT-5.5 Pro (April 2026) &
+  \textbf{correct}: $h(n)\ge\frac{5}{192}n^{4/3}$, so $h(n)=\Theta(n^{4/3})$ with Erd\H{o}s--Pach &
+  author's Lean file checks only the arithmetic \\
+1133 & P.~Chojecki with GPT-5.5 Pro (April 2026); J.-Q.~Yang with GPT-6 (September 2026) &
+  \textbf{both correct}; one quantifier typo in Yang &
+  a Lean proof (different route) was registered on 13 December 2026; not read by us \\
+1201 & P.~Chojecki with GPT-5.5 Pro (April 2026) &
+  \textbf{correct}, reading ``density'' as lower density &
+  none \\
+\bottomrule
+\end{tabularx}}
+
+\medskip
+\textbf{How.} Each problem had a full check and a separate fully blind check: a fresh AI session
+given only the original sources, with no access to the first check, its verdict or our notes.
+Problem \#1201 had a third check as well. All checks on all five problems reached the same
+verdict. Where a proof cites outside theorems, we compared the statements with the sources. We ran
+numerical sanity checks for every problem, and built the Lean proof for \#671 ourselves.
+
+\textbf{Caveats} (each is stated in its own section): priority for \#956 belongs to Valtr's 2005
+announcement, and its upper bound is quoted, not re-checked; \#1133 is already settled formally; the
+two \#671 claims share one formal development; we did not rebuild the \#836 Lean proof; \#1201
+depends on how ``density'' is read. No person other than the author has checked these
+verifications.
+\end{summarybox}
+
+\begin{checkbox}
+\textbf{What a reader should check.} For each problem the section ``Step-by-step check'' follows
+the claimed proof in order; each step is short. For the three problems that rest on outside
+theorems (\#1133, \#1201 and, for its upper bound only, \#956), the comparison of the quoted
+statement with the source is the place to look.
+\textbf{Status:} not refereed.
+\end{checkbox}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+
+The Erd\H{o}s problems site~\cite{erdosproblems} collects about a thousand problems of Paul
+Erd\H{o}s. From spring 2026 many proofs of problems listed as open have been posted on its forum,
+written in large part by AI systems. Tao and others keep a record of these
+contributions~\cite{taowiki}. An automated ``standard check'' screened many claims, and some have
+been formalised in Lean, but for most of the claims below no person had posted a mathematical check
+by 15 December 2026, and the site and its data file~\cite{teorthdata} still list all five problems as open.
+
+This note reports independent checks of five such claims. We chose them because each is short
+enough to read in full and the verdict could be made clear. For each problem we give the statement
+and how we read it, who claimed it and where, the verdict, a step-by-step check, the outside
+results used and whether they say what is needed, the slips we found, numerical sanity checks, the
+formal (Lean) status and the caveats. Section~\ref{sec:methods} explains how the checks were done,
+and Section~\ref{sec:limits} lists the limitations that apply to all of them.
+
+All five verdicts are \emph{correct}. None of the slips we found affects a proof. The most
+substantive is a quantifier typo in a definition in Yang's paper on \#1133 (\S\ref{sec:1133}),
+which would make one displayed bound false as printed but is used correctly everywhere else.
+
+%======================================================================
+\section{How the verifications were done}\label{sec:methods}
+
+The verifications were AI-assisted. Each check was carried out by a Claude model (Anthropic)
+working in its own session, under the author's direction. The checks read the claimed proofs, the
+problem statements and forum threads, and the cited papers directly.
+
+\paragraph{The full check.} For each problem, one session did a complete check: it fetched the
+statement, forum thread and status, read the claimed proof line by line, compared every cited
+theorem with its source where the source could be obtained, ran numerical checks, read or built the
+Lean files, and wrote a report.
+
+\paragraph{The blind check.} For each problem a second, separate session started fresh. It was
+given only the original sources: the claimed proof (and, for \#671 and \#956, the Lean files), and
+the problem statement, which it fetched from the site. It had no access to the full check, its
+verdict, or the project's notes, and was asked to reach its own verdict, say what it had verified
+directly and what it had inferred, and list any gaps. For \#836, \#671 and \#956 it was given a
+folder holding only the source files; for \#1133 and \#1201 it fetched the proofs and the
+cited papers from their public addresses itself.
+
+\paragraph{The third check (\#1201 only).} Problem \#1201 had a third check, a further derivation
+from the primary sources with its own numerical program. It was meant to be blind but was not fully
+so: the first verdict and a short summary of it were visible to it at the start. It did not open
+the first check's report.
+
+\paragraph{What agreement means.} All checks on all five problems reached the verdict
+\emph{correct}. The blind checks found the same small points as the full checks, and sometimes
+others (they are credited where they appear). But all the checks were done by AI models of one
+family, so they are not independent in the way two human referees are, and a shared blind spot is
+possible. The author has read every report and this note and takes responsibility for the
+verdicts. No other person has yet checked these verifications.
+
+\paragraph{Numerics and code.} Every problem had numerical sanity checks: C and Python programs,
+exact and high-precision arithmetic, linear programming and SAT solving, as described in each
+section. No finite computation proves an asymptotic statement; the point of these checks is to
+catch false lemmas and misread definitions. For \#671 we compiled the Lean proof ourselves and
+wrote an independent restatement of the problem in Lean (\S\ref{sec:671lean}).
+
+\paragraph{Sources.} Every source was read on 15 December 2026. Where we give a SHA-256 hash, it is
+the hash of the file we checked.
+
+%======================================================================
+\section{Problem \#671: Lagrange interpolation arrays}\label{sec:671}
+
+\subsection{The problem}
+
+For each $n\ge1$ let $a_1^n,\dots,a_n^n\in[-1,1]$ be distinct nodes, let $p_i^n$ be the polynomial
+of degree $n-1$ with $p_i^n(a_{i'}^n)=\mathbf 1[i=i']$, let
+$\Lag^nf(x)=\sum_i f(a_i^n)p_i^n(x)$ be the Lagrange interpolant and
+$\lambda_n(x)=\sum_i|p_i^n(x)|$ the Lebesgue function. Problem \#671~\cite{erdosproblems} asks:
+
+\begin{quote}
+\textbf{Q1.} Is there such an array such that for every continuous $f:[-1,1]\to\R$ there is an
+$x\in[-1,1]$ with $\limsup_n\lambda_n(x)=\infty$ and yet $\Lag^nf(x)\to f(x)$?
+
+\textbf{Q2.} Is there such an array with $\limsup_n\lambda_n(x)=\infty$ for \emph{every}
+$x\in[-1,1]$, and yet for every continuous $f$ there is an $x$ with $\Lag^nf(x)\to f(x)$?
+\end{quote}
+
+\noindent Bernstein proved that for every array $\limsup\lambda_n(x_0)=\infty$ at some $x_0$, and
+Erd\H{o}s and V\'ertesi that some continuous $f$ has $\limsup|\Lag^nf(x)|=\infty$ almost
+everywhere. The problem carries a \$250 prize. A \emph{yes} to Q2 gives a \emph{yes} to Q1, since
+at the point where $\Lag^nf(x)\to f(x)$ the Lebesgue function is unbounded.
+
+\subsection{The claimed proofs}
+
+Two proof claims are filed on the site~\cite{forum671}:
+\begin{itemize}
+\item Liam Price, 15 July 2026: a four-page PDF, ``Everywhere-unbounded Lagrange
+arrays''~\cite{price671}, with author line ``GPT Pro'', and a Lean~4 file shared as a
+\texttt{live.lean-lang.org} link (which we decoded).
+\item QuietMethod, 24 July 2026: an eight-page proof in Japanese, written with OpenAI
+Codex~\cite{quietmethod671}, and the Lean file \texttt{Erdos671\_square\_samples.lean}.
+\end{itemize}
+Both prove Q2. QuietMethod's write-up says openly (its \S9) that it starts from Price's
+construction and reruns it with $N_k=k^2+1$ samples per stage instead of $k^3+1$. The forum thread
+has five comments about workflow and none about the mathematics; Price's claim has thirteen
+comments, all about a broken link.
+
+\subsection{Verdict}
+
+\textbf{Correct.} Both written proofs answer both questions \emph{yes}, and the Lean theorem
+compiles with only the standard axioms. Our own Lean restatement of the problem, written without
+the audited file's definitions, follows from it (\S\ref{sec:671lean}).
+
+\subsection{Step-by-step check}
+
+The two write-ups give the same argument; we checked both.
+
+\paragraph{1. Basic bound.} $|\Lag_Xf(x)-f(x)|\le(1+\lambda_X(x))E_{|X|-1}(f)$, where $E_m(f)$ is
+the distance from $f$ to polynomials of degree $\le m$, because $\Lag_X$ reproduces those
+polynomials. Since $\lambda_X=1$ at each node, continuity gives $\lambda_X\le2$ near it. \ok
+
+\paragraph{2. Collision-pair rows (Lemma~2).} Sample points $c_j(t)=c^*+t\xi_j$ sit in a reserve
+interval $U$. In the row for a pair $e=\{r,s\}$, each target $z$ assigned to $e$ is replaced by a
+nearby node $y=z+tu$ with $u=A(\xi_r-\xi_s)/Q$. As $t\to0$ the fundamental polynomials at $z$ tend
+to $A$ (for $c_r$), $-A$ (for $c_s$) and $1$ (for $y$), and all others tend to $0$, because they
+carry the factor $(z-y)/(a-y)=O(t)$ with the other factors bounded. We recomputed these limits by
+hand. All denominators stay away from $0$: the other nodes avoid the open set $U\ni c^*$ and are
+fixed and distinct, so $Q\ne0$. Since only finitely many pairs $(e,z)$ occur, one $t$ works for all.
+The decomposition
+\[
+  \Lag f(x)-f(x)=A\bigl(f(c_r)-f(c_s)\bigr)+f(y)-f(x)+R_x(f),\qquad |R_x(f)|\le\eps\|f\|,
+\]
+is correct, and in rows for other pairs $z$ is itself a node, so $\lambda=1$ there. \ok
+
+\paragraph{3. Exterior blow-up (Lemma~3).} With nodes $\{c,c+\delta\}\cup F$ inside $\operatorname{int}V$,
+the fundamental polynomial of $c$ satisfies $|\ell_c|\ge\gamma/\delta$ uniformly on the compact set
+$[-1,1]\setminus\operatorname{int}V$, so $\lambda\ge H$ there once $\delta$ is small, while
+$\lambda\le2$ near the protected nodes. \ok
+
+\paragraph{4. Stages.} Each stage $k$ has filler rows (one node in each protected interval, then
+shrink), pair rows (Lemma~2 with $A=k$, $\eps=\rho=1/k$), one exterior row (Lemma~3 with $H=k$),
+and a final shrink. The row counts fit ($s_k\ge m_k+2$, $\nu_k\ge|C_k|+2$), every row size $n$ is
+used exactly once, and the protected intervals are nested with diameters at most $2^{-k}$. \ok
+
+\paragraph{5. Unbounded everywhere.} On $K=\bigcap_kC_k$ the pair row of $x$'s stage-$k$ child
+interval gives $\lambda\ge k$. Off $K$, the exterior rows give $\lambda\ge k$ from some stage on,
+by the nesting $C_k\subset V_k\subset C_{k-1}$. \ok
+
+\paragraph{6. Convergence at a point $x_f$.} Given $f$ with $\|f\|\le M$, the pigeonhole principle
+applied to the $N_k$ sample values $f(c_j)$ gives a pair with $|f(c_r)-f(c_s)|\le2M/(N_k-1)$; the
+point $x_f$ is chosen inside the corresponding nested intervals. The selected row's error is then at
+most
+\[
+  k\cdot\frac{2M}{N_k-1}+\frac Mk+\omega_f(1/k),
+\]
+which is $2M/k^2+M/k+\omega_f(1/k)$ for $N_k=k^3+1$ and $3M/k+\omega_f(1/k)$ for $N_k=k^2+1$. Both
+tend to $0$. Every other row has $\lambda\le2$ at $x_f$, so its error is at most $3E_{n-1}(f)\to0$
+by Weierstrass. \ok
+
+\noindent QuietMethod's \S8 is right that the argument needs only $A_k\to\infty$,
+$\eps_k,\rho_k\to0$ and $A_k/(N_k-1)\to0$.
+
+\subsection{Minor points}
+
+Found by the blind check; none needs a new idea. (a) ``$\lambda_X\le2$ near a node'' is just
+continuity. (b) ``The correspondingly labelled shrunken version'' in the choice of $x_f$ is left
+informal. (c) The sentence ``every such $n\ge|C_{k-1}|$'' relies on the bookkeeping inequality
+$\nu_k\ge m_k+2$, which QuietMethod states explicitly and Price does not. (d) The condition on the
+extra nodes in Lemma~2 should also say that they are distinct from each other; the PDF says so
+elsewhere.
+
+\subsection{Numerical check}
+
+For the collision lemma, exact rational arithmetic with $A=5$ gives fundamental-polynomial values
+at the target of $4.81$, $-4.80$ and $1.0013$ at $t=10^{-2}$, and $4.99998$, $-4.99998$ and
+$0.999999$ at $t=10^{-6}$, with Lebesgue function $10.72$ and $11.0000=2A+1$ respectively, as
+Lemma~2 predicts.
+
+\subsection{Lean: build and statement fidelity}\label{sec:671lean}
+
+\paragraph{Build.} We compiled both Lean files with Lean 4.33.0-rc1 and Mathlib tag
+\texttt{v4.33.0-rc1}~\cite{mathlib}.
+\begin{itemize}
+\item QuietMethod's file, byte for byte as published, compiles, and
+the theorem \texttt{erdos\_671} depends only on the axioms \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}. There is no \texttt{sorry}, no custom axiom, no \texttt{native\_decide},
+\texttt{implemented\_by} or \texttt{extern}, and no option that skips kernel checking.
+\item Price's file, as published, no longer compiles: two \texttt{norm\_num \ldots\ at h'} steps in
+an injectivity side lemma fail because Mathlib's simp set has changed. Replacing each by an explicit
+\texttt{change} (QuietMethod's fix, two lines) makes it compile with the standard axioms only. This
+is toolchain drift, not a gap.
+\end{itemize}
+
+\paragraph{The statement.} The file defines a \texttt{Row n} as $n$ nodes given by an
+\emph{embedding} into $[-1,1]$ (so the nodes are distinct), the fundamental polynomials through
+Mathlib's \texttt{Lagrange.basis}, and the interpolant and Lebesgue function as above. The theorem
+says: there is a family of rows of sizes $1,2,3,\dots$ such that (a) for every $x\in[-1,1]$ and all
+$A,N$ there is $n\ge N$ with $\lambda_n(x)\ge A$; and (b) for every continuous $f$ there is an $x$
+at which $\Lag^nf(x)\to f(x)$ and at which (a) holds. Part (a) is the first half of Q2, (b) is Q1
+and the second half of Q2. The index shift (Lean row $n$ has $n+1$ nodes) changes no limit.
+
+\paragraph{Our bridge.} So as not to rely on the audited file's own definitions, we wrote
+\texttt{Bridge.lean}, which states Q1 and Q2 using only Mathlib's polynomial library and the
+defining properties of the objects: for \emph{every} family of polynomials of degree $<n$ taking
+the values $\mathbf 1[i=j]$ at the nodes, and for \emph{every} polynomial of degree $<n$ agreeing
+with $f$ at the nodes. We proved in Lean that these hypotheses can be met (so the statement is not
+vacuous) and that \texttt{erdos\_671} implies our statements of both Q1 and Q2. This also
+kernel-checks with the standard axioms only. The site lists \#671 as having no formalised
+statement; \texttt{Bridge.lean} would supply one.
+
+\subsection{Caveats}
+\begin{enumerate}
+\item \textbf{One formal development, not two.} QuietMethod's Lean file is Price's with the sample
+count changed and the arithmetic that follows (the blind check counted 41 changed hunks, all
+exponent changes $3\to2$ and their consequences; the final theorem is identical). So the formal
+evidence is one development checked in two parameter settings.
+\item \textbf{Intent.} The construction is deliberately artificial (near-colliding node pairs,
+filler rows, blow-up rows). It answers the question as worded on the site, which puts no
+``natural array'' condition on the nodes. We did not consult Erd\H{o}s's original sources for
+intent.
+\item \textbf{Novelty.} We did not search the interpolation literature for an earlier answer.
+\item \textbf{Blind check and Lean.} The blind check read the Lean statements and definitions line
+by line and diffed the two files, but did not compile them; the build above is from the full check.
+\end{enumerate}
+
+%======================================================================
+\section{Problem \#836, second question: intersecting 3-chromatic hypergraphs}\label{sec:836}
+
+\subsection{The problem}
+
+Problem \#836~\cite{erdosproblems}, of Erd\H{o}s and Shelah: let $r\ge2$ and let $G$ be an
+$r$-uniform hypergraph with chromatic number $3$ in which any two edges meet. (i) Must $G$ have
+$O(r^2)$ vertices? (ii) Must two edges meet in $\gg r$ vertices? Alon's construction, given on the
+site, answers (i) \emph{no}. For (ii), Erd\H{o}s and Lov\'asz~\cite{erdoslovasz1975} proved that
+two edges meet in $\gg r/\log r$ vertices, and Erd\H{o}s offered \$100 for a linear bound.
+Bucić, Glock and Sudakov~\cite{bucic2022} still described the linear bound as open in 2022.
+
+\paragraph{Reading.} An intersecting $r$-uniform hypergraph with $r\ge2$ is always properly
+$3$-colourable: pick an edge $A$ and $x\in A$, colour $x$ green, the rest of $A$ red and every other
+vertex blue. So ``chromatic number $3$'' means exactly ``not properly $2$-colourable''. (The site's
+parenthetical, ``there is a $3$-colouring'', taken alone would make (ii) trivially false, as the
+claimed proof itself notes with a sunflower example; the Fano and Alon examples on the page show
+the intended reading.) ``$\gg r$'' means $\ge cr$ for an absolute $c>0$.
+
+\subsection{The claimed proof}
+
+Liam Price posted ``A linear intersection bound''~\cite{price836}, a one-page proof written with
+GPT-5.5 Pro, on 27 April 2026~\cite{forum836}. It proves:
+
+\begin{theorem}[{\cite[Theorem~1]{price836}}]
+If $G$ is $r$-uniform ($r\ge2$), intersecting and not properly $2$-colourable, then two distinct
+edges of $G$ meet in at least $\lfloor r/2\rfloor$ vertices.
+\end{theorem}
+
+\noindent The forum has an automated ``standard check found no issues'' with a request for
+further scrutiny, because the proof seemed very short for a \$100 problem. No one followed up. The
+site lists the problem as ``open (Lean)'': a Lean proof exists, but no person has signed off on the
+mathematics.
+
+\subsection{Verdict}
+
+\textbf{Correct}, with the explicit bound $t\ge\lfloor r/2\rfloor$, where $t$ is the largest
+intersection of two distinct edges; equivalently $r\le2t+1$. This answers (ii) \emph{yes} with
+$c=1/3$ for all $r\ge2$. The proof is elementary and cites no theorem that carries weight.
+
+\subsection{Step-by-step check}
+
+Let $H$ be $r$-uniform, intersecting and not $2$-colourable, and let $t$ be as above.
+
+\paragraph{Step 0: reductions.} A compactness lemma reduces infinite $G$ to finite $H$, and one may
+pass to an edge-minimal non-$2$-colourable $H$, which stays $r$-uniform and intersecting. Both are
+correct, and neither is needed for finite $G$ (Remark~\ref{rem:836short}). $H$ has at least two
+edges, since a single edge of size $r\ge2$ is $2$-colourable, so $t$ is defined. \ok
+
+\paragraph{Step 1.} Fix an edge $A$. By minimality $H-A$ is $2$-colourable, and every proper
+colouring of $H-A$ makes $A$ monochromatic (otherwise $H$ would be $2$-colourable). Swap colours so
+that $A$ is all red. \ok
+
+\paragraph{Step 2.} Among proper colourings of $H-A$ with $A$ all red, take one with the fewest
+blue vertices, and let $B$ be its blue set. The set of such colourings is finite and non-empty. \ok
+
+\paragraph{Step 3: the edges $F_x$.} For $x\in A$, recolour $x$ blue. Now $A$ is not monochromatic,
+so (as $H$ is not $2$-colourable) some edge $F$ of $H-A$ is monochromatic. It cannot be all red, or
+it was all red before. So it is all blue, and since it was not all blue before, $x\in F$ was its
+only red vertex. Call it $F_x$. As $A$ is all red, $F_x\cap A=\{x\}$, and
+$P_x:=F_x\setminus\{x\}\subseteq B$ has $r-1$ elements. \ok
+
+\paragraph{Step 4: the edges $G_b$.} For $b\in B$, recolour $b$ red. Then $A$ stays red and there
+are fewer blue vertices, so by minimality the colouring is not proper on $H-A$; turning blue into
+red cannot create an all-blue edge, so some edge $G_b$ of $H-A$ became all red, and
+$G_b\cap B=\{b\}$. \ok
+
+\paragraph{Step 5: $d(b)\ge r-t$,} where $d(b)=\#\{x\in A:b\in P_x\}$. Take $y\in A$ with $b\notin
+P_y$ and $z\in G_b\cap F_y$ (non-empty, as $H$ is intersecting). If $z$ were blue then $z=b$, so
+$b\in F_y\cap B=P_y$, a contradiction. So $z$ is red, and $F_y$'s only red vertex is $y$, so
+$z=y\in G_b$. Hence the $r-d(b)$ such $y$ all lie in $G_b\cap A$, and $G_b\ne A$ gives
+$r-d(b)\le t$. \ok
+
+\paragraph{Step 6: double count.} Fix $x\in A$. For $y\ne x$, $F_x\cap F_y=P_x\cap P_y$ (their traces
+on $A$ are $\{x\}$ and $\{y\}$) and $F_x\ne F_y$, so $|P_x\cap P_y|\le t$. Then
+\[
+  (r-1)t\ \ge\ \sum_{y\ne x}|P_x\cap P_y|\ =\ \sum_{b\in P_x}\bigl(d(b)-1\bigr)\ \ge\ (r-1)(r-t-1),
+\]
+so $2t\ge r-1$ and $t\ge\lceil(r-1)/2\rceil=\lfloor r/2\rfloor$. \ok
+
+\paragraph{Sharpness.} For $r=3$ the Fano plane has $t=1=\lfloor3/2\rfloor$, so the bound is exact
+there. Iterated Fano examples have $t=r-2$; the range between $\lfloor r/2\rfloor$ and $r-2$, and
+Erd\H{o}s and Lov\'asz's guess of $r-O(1)$, remain open. Neither matters for (ii).
+
+\subsection{Minor points}
+
+\begin{remark}
+The proof does not say that $H$ has at least two edges, which is needed for $t$ to be defined. It
+is automatic (Step~0).
+\end{remark}
+
+\begin{remark}\label{rem:836short}
+For finite hypergraphs, which is all the problem asks about, compactness and edge-minimality can be
+skipped: for any edge $A$ of a finite intersecting $r$-uniform $H$, colouring $A$ red and every
+other vertex blue already properly colours $H-A$, since every other edge meets $A$ and is not
+contained in it. The Lean proof uses this shortcut.
+\end{remark}
+
+\noindent The blind check also noted that $3$-colourability is never used, only ``intersecting and
+not $2$-colourable''.
+
+\subsection{Numerical checks}
+
+A Python program ran the argument literally, over all $2$-colourings and every choice of $A$, on the
+Fano plane, the complete $3$-graph on $5$ vertices, the complete $4$-graph on $7$, the complete
+$5$-graph on $9$, and Alon's construction for $r=3$ and $r=4$. Every intermediate claim held: $F_x$
+and $G_b$ exist with the stated traces, $d(b)\ge r-t$, the double-count identity and both bounds. A
+SAT search (CaDiCaL) for intersecting, non-$2$-colourable $r$-uniform hypergraphs with all pairwise
+intersections at most $t$, which the theorem forbids when $r\ge2t+2$, found none for $r=4$, $t=1$
+on $7$ to $13$ vertices, nor for $r=6$, $t=2$ on $11$ to $14$ vertices; as a control it found the
+Fano plane for $r=3$, $t=1$. The blind check confirmed by brute force over all $128$ colourings that
+the Fano plane is not $2$-colourable.
+
+\subsection{Lean status and fidelity}
+
+\paragraph{Statement.} The Formal Conjectures statement \texttt{erdos\_836.parts.ii}~\cite{formalconjectures}
+reads: there is $c>0$ such that for all $r\ge2$, all $n$ and every family $H$ of subsets of
+$\{0,\dots,n-1\}$ that is $r$-uniform, has hypergraph chromatic number $3$ and is intersecting,
+there are distinct $e,f\in H$ with $cr\le|e\cap f|$. Uniformity means every edge has exactly $r$
+vertices; chromatic number $3$ means properly colourable with three colours and not with fewer, in
+the usual sense (no monochromatic edge); ``intersecting'' is Mathlib's \texttt{Set.Intersecting}.
+This says what the problem asks.
+
+\paragraph{Proof.} The package \texttt{erdos-836} in \texttt{linrock/math-proofs}~\cite{linrock836}
+(Lean v4.35.0-rc2), registered on Palomar as PALOMAR-2026-10-14-000004, copies the Formal
+Conjectures definitions word for word and proves $r\le2t+1$ for any vertex type, following Price's
+argument with the shortcut of Remark~\ref{rem:836short}, then takes $c=1/3$. Its proof files
+contain no \texttt{sorry}, \texttt{axiom}, \texttt{native\_decide}, \texttt{implemented\_by} or
+\texttt{extern}; the declared axioms are the standard three; and the package ships a configuration
+checked with two kernels. An earlier independent port also exists.
+
+\paragraph{Not done.} \textbf{We did not rebuild this Lean package}: installing the toolchain
+required a step our environment did not allow at the time. Our Lean statement rests on reading the
+files and the Palomar registration, not on our own kernel run. A rebuild takes about an hour.
+
+\subsection{Caveats}
+
+Our literature search found no earlier linear bound; it was not exhaustive. The blind check did
+not search the literature.
+
+%======================================================================
+\section{Problem \#956: unit distances between disjoint convex translates}\label{sec:956}
+
+\subsection{The problem}
+
+For $C,D\subseteq\R^2$ let $\delta(C,D)=\inf_{c\in C,d\in D}\|c-d\|$. Let $h(n)$ be the largest $m$
+such that some compact convex $C\subset\R^2$ and some $n$-point set $X$ have all translates
+$C+x$ ($x\in X$) pairwise disjoint and $m$ pairs with $\delta(C+x_1,C+x_2)=1$. Problem
+\#956~\cite{erdosproblems}, of Erd\H{o}s and Pach~\cite{erdospach1990}, asks to determine $h(n)$,
+and in particular to show $h(n)>n^{1+c}$ for some $c>0$ and all large $n$. Erd\H{o}s and Pach
+proved $h(n)\ll n^{4/3}$. Note that $C$ may depend on $n$: $h(n)$ maximises over $C$ and $X$
+together.
+
+\subsection{The claimed proof}
+
+A six-page note, ``Unit distances between disjoint convex translates'', dated 27 April
+2026~\cite{chojecki956}, was posted on the forum~\cite{forum956} by Przemys\l{}aw Chojecki and
+written with GPT-5.5 Pro, with a Lean file. The forum has an automated ``standard check'' and a
+discussion of priority, but no human check of the proof. It claims $h(n)\ge c_0n^{4/3}$ (its Theorem~1) and, with the Erd\H{o}s--Pach upper bound,
+$h(n)=\Theta(n^{4/3})$.
+
+\subsection{Verdict}
+
+\textbf{Correct.} The lower-bound construction is complete: $h(n)\ge\frac{5}{192}n^{4/3}$ for the
+sizes $n=n_k$ below, and $h(n)\gg n^{4/3}$ for all large $n$. This alone answers the question the
+site asks ``in particular'', with any $c<1/3$. With the Erd\H{o}s--Pach bound, which we did not
+re-check, $h(n)=\Theta(n^{4/3})$.
+
+\subsection{Step-by-step check}
+
+\paragraph{Reduction.} $\delta(C+x,C+y)=\operatorname{dist}(y-x,D)$ with $D=C-C$, and the translates
+are disjoint if and only if $y-x\notin D$. For centrally symmetric convex $D$,
+$(D/2)-(D/2)=D$, so one may build $D$ and take $C=D/2$, which is compact, convex and has non-empty
+interior. \ok
+
+\paragraph{The body.} Let $\gamma(t)=(t,1+\eta-t^2/2)$, $\nu(t)=(t,1)/r_t$ with
+$r_t=\sqrt{1+t^2}$ (the unit normal of the parabola), $p(t)=\gamma(t)-\nu(t)$, and
+$D_W=\operatorname{conv}\{\pm p(t):0\le t\le W\}$ with $\eta=W^4$.
+
+\emph{Lemma~1 (box).} $0\le p_x(t)\le t^3/2$, from $1-(1+u)^{-1/2}\le u/2$; and
+$\eta-t^4/2\le p_y(t)\le\eta$, from $1-u/2\le(1+u)^{-1/2}\le1-u/2+u^2/2$ for $u\ge0$ (the right
+inequality because $F(0)=F'(0)=0$ and $F''(u)=1-\frac34(1+u)^{-5/2}\ge\frac14$). So $D_W$ lies in
+the box $[-W^3/2,W^3/2]\times[-\eta,\eta]$. \ok
+
+\emph{Lemma~2 ($\operatorname{dist}(\gamma(t),D_W)=1$).} ``$\le$'' is clear from $p(t)\in D_W$. For
+``$\ge$'', the line through $p(t)$ with normal $\nu(t)$ supports $D_W$: the identities
+\[
+  \langle p(t)-p(s),\nu(t)\rangle=\frac{(s-t)^2}{2r_t}-\Bigl(1-\frac{1+st}{r_sr_t}\Bigr),\qquad
+  1-\frac{1+st}{r_sr_t}=\frac{(s-t)^2}{r_sr_t(r_sr_t+1+st)}
+\]
+hold (the second from $(r_sr_t)^2-(1+st)^2=(s-t)^2$), and $r_s(r_sr_t+1+st)\ge2$, so
+$\langle p(s),\nu(t)\rangle\le\langle p(t),\nu(t)\rangle$. The points $-p(s)$ are handled by sign,
+since $p(s)$ and $\nu(t)$ have non-negative coordinates. Hence
+$\operatorname{dist}(\gamma(t),D_W)\ge\langle\gamma(t)-p(t),\nu(t)\rangle=1$. \ok
+
+\paragraph{The point set.} Take $W=\alpha/k$, $a=\alpha/k^2$, $b=a^2/2$, $\eta=\alpha^4/k^4$, with
+$\alpha\le1/10$ and $k\ge2$, and the two grids
+$L=\{(ra,sb)\}$ and $U=\{(ra,1+\eta+sb)\}$, $0\le r\le k$, $0\le s\le k^2$. They are disjoint, so
+$n_k=2(k+1)(k^2+1)$.
+
+\emph{Lemma~3 (disjointness).} $W^3/2<a$ and $\eta<b$ hold (they reduce to $\alpha^2<2k$ and
+$\alpha^2<\frac12$). A non-zero difference within one grid has $|\Delta x|\ge a$ or $|\Delta y|\ge
+b$, so it lies outside the box; a difference between the grids has
+$|\Delta y|\ge1+\eta-k^2b=1+\eta-W^2/2>\eta$. \ok
+
+\emph{Lemma~4 (counting).} With $t_i=ia\le W$, $\gamma(t_i)=(ia,1+\eta-i^2b)$ because $b=a^2/2$.
+For $0\le r\le k-i$ and $i^2\le s\le k^2$ the points $(ra,sb)\in L$ and
+$((r+i)a,1+\eta+(s-i^2)b)\in U$ differ by exactly $\gamma(t_i)$, and distinct $(i,r,s)$ give
+distinct pairs. So there are at least
+\[
+  M_k=\sum_{i=1}^k(k+1-i)(k^2+1-i^2)=\frac{5k^4}{12}+\frac{k^3}{6}+\frac{k^2}{12}+\frac k3
+\]
+unit pairs. The closed form is correct. \ok
+
+\paragraph{Theorem~1.} $C=D_W/2$ gives disjoint translates with at least $M_k$ unit pairs. Since
+$M_k\ge5k^4/12$ and $n_k\le8k^3$, $M_k\ge\frac{5}{192}n_k^{4/3}$. For other $n$, the note pads
+with far-away points $jv$, where $\|v\|$ exceeds $\sup_{d\in D}\|d\|+\sup_{x\in X_k}\|x\|$; every new
+difference lies outside $D$, so the translates stay disjoint, and since $n_{k+1}/n_k\to1$ the bound
+passes to all large $n$ (from $n\ge n_2=30$). \ok
+
+\paragraph{\boldmath$\Theta(n^{4/3})$.} This uses the Erd\H{o}s--Pach upper bound as a black box. The
+``$c<1/3$'' answer to the site's question needs only Theorem~1.
+
+\subsection{Minor points}
+
+\begin{itemize}
+\item Lemma~4 undercounts. The vertical vectors $\gamma(0)=(0,1+\eta)$ are also at distance exactly
+$1$ (Lemma~2 covers $t=0$), adding $(k+1)(k^2+1)$ pairs. Our exact computation (below) finds exactly
+$M_k+(k+1)(k^2+1)$ unit pairs and no others. This is harmless, since the lemma says ``at least''.
+\item The restriction $0\le u\le1$ in the note's inequality~(5) is not needed.
+\item In Lemma~1, ``(5) with $u=t$'' should read $u=t^2$ (found by the blind check).
+\item ``For all sufficiently large $n$'' needs $k\ge2$, so $n\ge30$ (blind check).
+\end{itemize}
+
+\subsection{Numerical checks}
+
+\begin{itemize}
+\item A sympy script confirmed every algebraic identity and inequality in Lemmas~1, 2 and~4 and the
+parameter relations of Lemma~3.
+\item A floating-point program built $D_W$ as the hull of $2\times3001$ curve samples, with a measured
+outer error below $1.3\cdot10^{-13}$, for $\alpha=1/10$ and $1/20$ and $k=2,\dots,8$ ($n$ up to
+$1170$). Every non-zero difference $y-x$ lies outside $D_W$, by a margin between $3\cdot10^{-7}$ and
+$3\cdot10^{-4}$, far above the error. Over $200$ random offsets, the distance between $C+x$ and
+$C+y$ matched $\operatorname{dist}(y-x,C-C)$ to $4\cdot10^{-16}$.
+\item A 60-digit computation (mpmath) found that the unit-distance differences are exactly the
+$\gamma(t_i)$, $i=0,\dots,k$, giving $24,80,205,441,840,1464,2385$ pairs for $k=2,\dots,8$, equal to
+$M_k+(k+1)(k^2+1)$ in every case. The nearest non-unit difference misses distance $1$ by about
+$a^4/8$, down to $4.7\cdot10^{-14}$.
+\end{itemize}
+
+\noindent These near misses matter for method: a floating-point count cannot separate them from
+exact unit distances. A first float run with tolerance $10^{-13}$ over-counted at $k=8$, and the
+blind check's own float count with tolerance $10^{-9}$ found $308$ pairs at $k=4$ against the exact
+$205$. Both are tolerance artefacts; neither affects the lower bound. The blind check's other
+numerics (disjointness for $k=2,3,4$; $|\operatorname{dist}(\gamma(t_i),D)-1|\le4\cdot10^{-12}$)
+agree with ours.
+
+\subsection{Lean status}
+
+The note's Lean file~\cite{chojecki956} is not a formalisation of the result. It proves the closed
+forms of $M_k$ and $n_k$, the bound $M_k\ge5k^4/12$, the inequality
+$125n_k^4\le4096(12M_k)^3$, Lemma~1 for a single point $p(t)$, $\|\nu\|=1$, and the two spacing
+inequalities. Its final theorem \texttt{erdos\_956\_lower\_bound} is a statement about the integers
+$M_k$ and $n_k$ only. It does not define $h(n)$, $\delta$, $D_W$ or the point set, and does not
+prove the reduction, Lemma~2 (the heart of the proof), the geometric content of Lemmas~3 and~4, or
+the padding. Its docstrings, which speak of a ``Main Theorem \ldots\ $h(n)=\Theta(n^{4/3})$'', overstate
+what it proves; on the forum it was called ``the full formalization''. We read the file but did not
+compile it. There is no Formal Conjectures statement for \#956.
+
+\subsection{Caveats}
+\begin{enumerate}
+\item \textbf{Priority.} The result is not new. Valtr announced $h(n)=\Theta(n^{4/3})$ for exactly
+this function, with a construction outlined in his talk, in Oberwolfach Report 17/2005,
+pp.~985--986~\cite{valtr2005}. As far as the forum found, no proof was published. Valtr's
+preprint~\cite{valtrpreprint} has the parabolic grid for a strictly convex norm and for possibly
+overlapping translates, but not the disjoint-translate construction. The 2026 note is the first
+complete written proof of the lower bound we know of; its mechanism is Valtr's, as the note's
+Remark~1 says.
+\item \textbf{Upper bound not re-checked.} We could not obtain Erd\H{o}s--Pach~\cite{erdospach1990}
+(paywalled, and not in the R\'enyi Institute's Erd\H{o}s archive). The bound
+$h(n)=O(n^{4/3})$ for disjoint translates is confirmed by the site and by Valtr's 2005 abstract,
+which states it as a theorem of Erd\H{o}s and Pach for this function.
+\end{enumerate}
+
+%======================================================================
+\section{Problem \#1133: robust polynomial interpolation}\label{sec:1133}
+
+\subsection{The problem}
+
+Problem \#1133~\cite{erdosproblems}: let $C>0$. There is $\eps>0$ such that, if $n$ is large
+enough, for any $x_1,\dots,x_n\in[-1,1]$ there are $y_1,\dots,y_n\in[-1,1]$ such that every
+polynomial $P$ of degree $m<(1+\eps)n$ with $P(x_i)=y_i$ for at least $(1-\eps)n$ indices has
+$\max_{[-1,1]}|P|>C$. Erd\H{o}s~\cite{erdos1968} proved a weaker statement and wrote that he could
+not prove this one even for $m=n$. The Formal Conjectures statement \texttt{erdos\_1133} has the
+same content, with real polynomials, nodes as a family (so repeats are allowed) and labels in
+$[-1,1]$.
+
+\subsection{The claimed proofs}
+
+\begin{itemize}
+\item A ten-page draft dated 29 April 2026~\cite{chojecki1133}, posted on the forum~\cite{forum1133}
+by Przemys\l{}aw Chojecki and written with GPT-5.5 Pro. The PDF has no author line.
+\item Jia-Qi Yang, ``Erd\H{o}s's robust polynomial interpolation problem: the optimal exponential
+scale''~\cite{yang1133}, arXiv:2609.14769v1, 13 September 2026, written with GPT-6 and filed as a
+proof claim on the site. It credits the draft for the angular reduction and the grouping.
+\end{itemize}
+
+\subsection{Verdict}
+
+\textbf{Both proofs are correct}, each for the problem as stated. Yang proves more: sign data
+$y_i\in\{\pm1\}$, any tolerance $\rho<1$, and $\eps\ge e^{-A(1+H)}$ with $H=C/(1-\rho)$, with a
+matching upper bound and a sharp coefficient $\pi/2$ on Chebyshev--Lobatto grids.
+
+\subsection{Chojecki's draft: step-by-step check}
+
+\paragraph{Beurling's theorem (the draft's Theorem~2.2).} Used direction: if a separated set
+$\Lambda\subset\R$ interpolates every bounded sequence by functions in the Bernstein space $B_1$ (bounded
+entire functions of exponential type at most $1$), then its upper density satisfies
+$D^+(\Lambda)<1/\pi$, strictly. See \S\ref{sec:1133cited}. \ok
+
+\paragraph{Lemma~3.2 (stationary extraction).} Two points with labels $\pm1$ force separation
+$\delta=2/C$, by Bernstein's inequality. The space of $\delta$-separated configurations is compact
+and metrisable in the vague topology. The averaged translates $\nu_k$ are asymptotically
+translation invariant (total-variation distance at most $2|s|/T_k$), and the intensity of any limit
+is at least $1/\pi$, since boundary terms are non-negative. Every configuration in the support of a
+limit $\nu$ interpolates with constant $C$: translates of the finite sets approximate it, separation
+gives unique matching points, and Montel's theorem with $|h(x+iy)|\le Ce^{|y|}$ gives a limit in
+$B_1$; a diagonal argument covers infinite data. An ergodic component with intensity at least
+$1/\pi$ carried by the support of $\nu$ exists, and Birkhoff's theorem gives an infinite $\Lambda$
+with $D^+(\Lambda)\ge1/\pi$ that interpolates all bounded data in $B_1$, contradicting the strict
+inequality. \ok
+
+\paragraph{Proposition~3.1.} The negation of the statement gives such finite sets, with repeated
+nodes ruled out by labels $\pm1$; the case $C<1$ is trivial. \ok
+
+\paragraph{Lemma~4.1 and the choice of $\eps$.} The draft's condition~(6) implies~(7); the number
+of bad blocks is less than $D_n/((1+\eta)L)$, so the number of good blocks is at least
+$n(\eta-\eps)/((1+\eta)L)-O(1)>\eps n$ for large $n$, uniformly in the nodes. \ok
+
+\paragraph{Section~5.} With $m<(1+\eps)n\le D_n$ and $Q(\theta)=P(\cos\theta)$, a trigonometric
+polynomial of degree at most $m$, each $F_b(u)=Q(\theta_0+u/D_n)$ has type $m/D_n<1$ and norm at most
+$C$, so lies in $B_1$, and takes the values $P(x_i)$ at the block's points. So $P$ misses at least
+one label in each good block, hence more than $\eps n$ labels. \ok
+
+\paragraph{Minor points.} The choice of ergodic component and the vague-topology bookkeeping are
+sketched in a sentence each; both are standard. The reference to Erd\H{o}s's paper gives 1968 (the
+site says 1967; the volume is dated 1968). One listed reference (Massaneda--Ortega-Cerd\`a) is not
+used. The constants are not explicit, as the draft says.
+
+\subsection{Yang's paper: step-by-step check}
+
+\paragraph{Theorem~3.1.} This is Olevskii--Ulanovskii's Proposition~4.2~\cite{olevskiiulanovskii2018};
+see \S\ref{sec:1133cited}.
+
+\paragraph{Lemma~3.2.} With $\lambda_k=k/(k+2)$ the rescaled nodes lie in $(-k/2,k/2)$ and the
+rescaled functions have type $\sigma_k=\pi(k+2)/k\in(\pi,2\pi]$; the real/imaginary split costs a
+factor $2$; and $\sigma_k-\pi=2\pi/k$ gives the lower bound $(a/3)\log k-b_0$, which contradicts the
+assumed bound $2H$ for $k$ of order $\exp(3(2H+b_0+1)/a)$. \ok
+
+\paragraph{Lemma~3.3 (sign data and tolerance).} The set $K$ of achievable real data vectors is
+convex, symmetric and compact; a vector outside it is strictly separated; and some index then has
+$|f(t_i)-s_i|>\rho$. \ok
+
+\paragraph{Theorem~4.1 and Theorem~2.1.} With $t_i=(D/\pi)\arccos x_i$, $N=\lceil D/(k+1)\rceil$
+windows and $f(z)=P(\cos(\pi z/D))$ of type at most $\pi$, the bound $kq\ge n-(k-1)N$ holds, and with
+$\eps=1/(8k^2)$ and $n\ge4k^2$,
+\[
+  q-\eps n\ \ge\ \frac{n(7k-2)}{8k^2(k+1)}-1\ \ge\ 1 .
+\]
+\ok
+
+\paragraph{Appendix~B.} A second, qualitative proof from Beurling's theorem alone: dilations
+$a_j=1+(j+1)^{-2}$, windows $w_j=\operatorname{sinc}^2(b_j(z-T_j))$ with $2b_j+\sigma_j=\pi$, the
+bound $|w_j(x+iy)|\le e^{2b_j|y|}u_j(x)$, the error $1/4$ off each window, the successive-correction
+Lemma~B.1 with $\theta=1/4$, separation, and $D^+(\Gamma)\ge1$ all check. This is a cleaner route
+than the stationary extraction and does not need Olevskii--Ulanovskii. \ok
+
+\paragraph{Chebyshev grids (Sections~5--7, Appendix~A).} Checked by the full check only: the
+Lebesgue-constant bound $3+(2/\pi)\log(m/(r+1))$, Corollary~5.2, Lemma~6.1 (the cardinal-kernel
+identity, $W_k\ge(2/\pi)\log(k+1)$, $\|w\|_\infty\le1/2$), Proposition~6.2 and its completion, the
+random-sign argument of Section~7 and the easy ranges of Section~8. These go beyond what \#1133
+needs; the blind check skimmed them only.
+
+\subsection{The typo in Yang's Definition 2.2}
+
+Display~(2.6) of Definition~2.2 reads ``$\exists n_0\ \forall n\ge n_0\ \exists y\in\{-1,1\}^n\
+\forall x\in[-1,1]^n\ \forall P\ldots$''. With $y$ chosen before $x$, no $\eps$ is admissible once
+$H\ge1$: given $y$, put $x_i=y_i$ and take $P(t)=(1-\rho)t$; then $\|P\|=1-\rho\le C$ and
+$|P(x_i)-y_i|=\rho$ at every node, which is not counted as an error (an error must exceed $\rho$).
+So the bound~(2.8) would be false as printed. Theorem~2.1, the text after it and the use of
+Definition~2.2 for Chebyshev grids all mean ``$\forall x\ \exists y$'', so the fix is to swap two
+quantifiers. The arXiv version~1 has the same typo. The blind check found one further small typo:
+in Lemma~3.3 the real symmetrisation should read $f^R(z)=\bigl(f(z)+\overline{f(\bar z)}\bigr)/2$;
+the conjugation is missing as printed.
+
+\subsection{Cited results}\label{sec:1133cited}
+
+\paragraph{Beurling's theorem.} Ortega-Cerd\`a and Seip~\cite[Theorem~1]{ortegacerdaseip1999}: a
+set interpolates for $B_\tau$ if and only if it is separated, satisfies a two-sided Carleson
+condition and has $D^+<\tau/\pi$. For real sets the Carleson sum vanishes and their separation and
+density reduce to the usual ones, as the draft says. Olevskii--Ulanovskii's Theorem~C(ii) states
+the real-line case directly. The full check read both at the source.
+
+\paragraph{Olevskii--Ulanovskii, Proposition~4.2.} For integer $\tau$ and any
+$\Gamma_0\subset[-\tau,\tau)$ with $\#\Gamma_0\ge2\tau$, the interpolation constant of $\Gamma_0$
+for $B_\sigma$ is at least $C\log\bigl(\sigma/(\sigma-\pi+C\tau^{-1/3})\bigr)$ for $\sigma>\pi$, with
+absolute constants $C$; there is no separation hypothesis. This matches Yang's Theorem~3.1 (Yang
+names the two constants $a$ and $b$), and their interpolation constant is the same number as
+Yang's. The full check read the Russian original in Trudy MIAN~303. The blind check could not
+obtain either paper and recorded both as unverified at the source; it noted that the yes/no answer
+needs only Beurling's theorem, through Appendix~B.
+
+\subsection{Numerical checks}
+
+A Python program (numpy and scipy) checked Yang's Lemma~6.1 identity for random trigonometric
+polynomials up to $k=128$ (worst relative residual $2\cdot10^{-13}$); the bounds on $W_k$ and
+$\|w\|_\infty$ ($W_k-(2/\pi)\log k\to0.9625$); the Lebesgue-constant bound of Appendix~A for nine
+$(m,r)$ pairs up to $m=400$ (always under the bound, for example $4.34$ against $6.37$ at $m=200$,
+$r=0$); and, by linear programming on Chebyshev grids with $n=129$ and $257$ and Yang's periodic
+signs, the least sup norm of an exact interpolant of degree at most $(1+\eps)n$: $1.455$, $1.890$,
+$2.326$, $2.762$ against $W_k=1.414$, $1.848$, $2.287$, $2.728$, always just above $W_k$, as
+Proposition~6.2 predicts. The arithmetic of Yang's Theorem~2.1 (even $k\le2000$) and the draft's
+implication (6)$\Rightarrow$(7) ($200{,}000$ random parameter triples) showed no violation.
+
+\subsection{Lean status}
+
+The Formal Conjectures file for \#1133 now tags \texttt{erdos\_1133} as solved, credits Yang, and
+links a Lean~4 proof without \texttt{sorry}, registered on Palomar on 13 December 2026 as
+PALOMAR-2026-12-13-000011~\cite{palomar1133}. Its abstract says it takes a different route
+(spectral decomposition, Rademacher sign averaging and convex lifting). We read only the registry
+record, not the Lean source, which we could not download. So the statement is already settled
+formally; our check is a human-directed read of the two written proofs, not the first
+confirmation that the statement is true. The site and Tao's data file still list \#1133 as open.
+
+%======================================================================
+\section{Problem \#1201: largest prime factors of consecutive integers}\label{sec:1201}
+
+This section is the content of the author's earlier note on \#1201, lightly edited.
+
+\subsection{The problem}
+
+For $m\ge 2$ let $\Pp(m)$ be the largest prime factor of $m$, and put $\Pp(1)=1$. For a set
+$A\subseteq\N$ write
+\[
+  \dup(A)=\limsup_{N\to\infty}\frac{|A\cap[1,N]|}{N},\qquad
+  \dlow(A)=\liminf_{N\to\infty}\frac{|A\cap[1,N]|}{N}.
+\]
+Problem \#1201~\cite{erdosproblems}, taken from Erd\H{o}s's 1980
+survey~\cite[p.~107]{erdos1980survey}, reads:
+
+\begin{quote}
+Is it true that for every $\eps,\eta>0$ there exists a $k$ such that the density of $n$ for which
+$\Pp\bigl(n(n+1)\cdots(n+k)\bigr)>n^{1-\eps}$ is at least $1-\eta$?
+\end{quote}
+
+\noindent The site adds that Erd\H{o}s wrote he could prove this for $\eps=1/2$. We write
+\[
+  G_{\eps,k}=\bigl\{n:\Pp\bigl(n(n+1)\cdots(n+k)\bigr)>n^{1-\eps}\bigr\},\qquad
+  B_{\eps,h}=\bigl\{n:\Pp\bigl(n(n+1)\cdots(n+h-1)\bigr)\le n^{1-\eps}\bigr\}.
+\]
+So $G_{\eps,k}$ is exactly the complement of $B_{\eps,k+1}$. The set $B_{\eps,h}$ is the set of $n$
+for which all of $n,\dots,n+h-1$ are $n^{1-\eps}$-smooth. It shrinks as $h$ grows and as $\eps$
+grows.
+
+\paragraph{Which density.} ``Density at least $1-\eta$'' is ambiguous when the density is not
+known to exist. On the forum~\cite{forum1201}, Terence Tao pointed out (30 April 2026) that the
+note proves the lower density is at least $1-\eta$ but not that the natural density exists, so the
+problem is ``technically open'' if existence is required. Will Sawin replied (1 May 2026) that it is
+reasonable to read ``density at least'' as ``lower density at least''. Thomas Bloom, who runs the
+site, agreed: ``I think this is generally how Erd\H{o}s used these terms''. The Formal Conjectures
+statement \texttt{erdos\_1201}~\cite{formalconjectures} takes the $\liminf$ of the counting ratio,
+so it formalises the lower-density reading. We use that reading:
+\begin{equation}\label{eq:target}
+  \forall\,\eps,\eta>0\ \ \exists\,k:\qquad \dlow(G_{\eps,k})\ \ge\ 1-\eta .
+\end{equation}
+
+\subsection{The claimed proof}
+
+The note~\cite{chojecki1201}, ``A note on Erd\H{o}s Problem \#1201'', is five pages long and dated
+30 April 2026. The PDF has no author line. Przemys\l{}aw Chojecki posted it on 30 April 2026 with the
+words ``The note written by GPT-5.5 Pro is here. I haven't found this observation in
+literature''~\cite{forum1201}. Its main result is:
+
+\begin{theorem}[{\cite[Theorem~1]{chojecki1201}}]\label{thm:note}
+For every $\eps>0$, $\displaystyle\lim_{h\to\infty}\dup(B_{\eps,h})=0$. Consequently, for every
+$\eps,\eta>0$ there is a $k$ with $\dlow(G_{\eps,k})\ge 1-\eta$.
+\end{theorem}
+
+\noindent The second sentence is exactly~\eqref{eq:target}. The proof: fix $0<\eps<1$, put
+$\beta=1-\eps/2$, $r=\rho(1/\beta)<1$ (with $\rho$ the Dickman--de Bruijn function), $\gamma=1-r$ and
+$\delta=\gamma/4$. On $[X,2X]$, let $f_X$ be the indicator of $X^\beta$-smooth integers, whose mean
+over $[X,2X)$ is $r+o(1)$. By Matom\"aki--Radziwi\l{}\l{}, for all but a small exceptional set of
+$n\in[X,2X]$ the average of $f_X$ over $n,\dots,n+h-1$ is at most $r+3\delta<1$, so one of these
+integers has a prime factor above $X^\beta$. Every $n\in B_{\eps,h}$ fails this, so it lies in the
+exceptional set, whose relative size tends to $0$ as $h\to\infty$.
+
+\subsection{Verdict}
+
+\textbf{Correct}, under the lower-density reading. Every step checks out, and the cited theorem
+says what the note needs, hypotheses and uniformity included. The same result also follows from
+Matom\"aki--Radziwi\l{}\l{}'s Corollary~6 by a short diagonal argument (\S\ref{sec:cor6}).
+
+\subsection{The cited theorem}\label{sec:mr}
+
+The note's only deep input is its ``Theorem~2'', attributed to~\cite[Theorem~1]{matomaki2016}. We
+compared it with the source of the arXiv version (arXiv:1501.04585v4, October 2017):
+
+\begin{theorem}[{Matom\"aki--Radziwi\l{}\l{}~\cite[Theorem~1]{matomaki2016}}]\label{thm:mr}
+Let $f:\N\to[-1,1]$ be a multiplicative function. There exist absolute constants
+$C,C'>1$ such that for any $2\le h\le X$ and $\delta>0$,
+\[
+  \Biggl|\frac1h\sum_{x\le n\le x+h}f(n)-\frac1X\sum_{X\le n\le 2X}f(n)\Biggr|
+  \ \le\ \delta+C'\,\frac{\log\log h}{\log h}
+\]
+for all but at most
+\[
+  CX\Biggl(\frac{(\log h)^{1/3}}{\delta^2h^{\delta/25}}+\frac{1}{\delta^2(\log X)^{1/50}}\Biggr)
+\]
+integers $x\in[X,2X]$. One can take $C'=20000$.
+\end{theorem}
+
+\noindent Directly after the statement the authors write: ``Note that Theorem~1 allows $h$,
+$\delta$ and $f$ to vary uniformly.''
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.2\textwidth}p{0.36\textwidth}p{0.36\textwidth}@{}}
+\toprule
+ & Matom\"aki--Radziwi\l{}\l{}, Theorem~1 & the note's Theorem~2 \\
+\midrule
+hypotheses & $f$ multiplicative into $[-1,1]$; $2\le h\le X$; $\delta>0$ & the same \\
+constants & absolute; ``$h$, $\delta$ and $f$ vary uniformly'' & ``uniform in $f$, $h$, $X$ and $\delta$'' \\
+exceptional set & as displayed above & identical, term for term \\
+short window & closed, $x\le n\le x+h$ & half-open, $x\le m<x+h$ \\
+long average & closed, $X\le n\le 2X$ & half-open, $X\le m<2X$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The note's $f_X(m)=\mathbf 1[\Pp(m)\le X^\beta]$ is completely multiplicative with
+values in $\{0,1\}$, so it meets the hypotheses. Because the constants are absolute, it does no harm
+that $f_X$ changes with $X$; Matom\"aki and Radziwi\l{}\l{} themselves apply Theorem~1 to exactly this
+family to prove their Corollary~6. The endpoint convention is treated in
+Remark~\ref{rem:endpoints}.
+
+\subsection{Step-by-step check}\label{sec:steps}
+
+\paragraph{Step 0: the case $\eps\ge 1$.} Then $n^{1-\eps}\le 1$, while for $k\ge1$ (or $n\ge2$)
+the product $n(n+1)\cdots(n+k)$ has a prime factor $\ge 2$. So $B_{\eps,h}$ is empty for $h\ge 2$.
+\ok
+
+\paragraph{Step 1: parameters.} For $0<\eps<1$: $\beta=1-\eps/2\in(1/2,1)$, so $u=1/\beta\in(1,2)$
+and $r=\rho(u)=1-\log u=1+\log\beta<1$; hence $\gamma>0$ and $\delta>0$. Then $h$ is chosen with
+$C'\log\log h/\log h\le\delta$. All of $\beta,r,\gamma,\delta$ depend only on $\eps$, and $h$ is
+free to grow. \ok
+
+\paragraph{Step 2: the function.} $f_X(m)=1$ if $\Pp(m)\le Y:=X^\beta$ and $0$ otherwise; it is
+completely multiplicative with values in $\{0,1\}$. \ok
+
+\paragraph{Step 3: the long average.} The note uses
+\begin{equation}\label{eq:dickman}
+  \Psi(tX,X^\beta)=tX\rho(1/\beta)+o(X)\qquad(X\to\infty),\ \text{uniformly in } t\in[1,2],
+\end{equation}
+where $\Psi(x,y)=|\{m\le x:\Pp(m)\le y\}|$, to get
+$M_X:=\frac1X\sum_{X\le m<2X}f_X(m)=r+o(1)$. In the range used this is elementary: since $u<2$,
+every $m\le 2X$ has at most one prime factor above $X^\beta$, so
+\[
+  \Psi(x,X^\beta)=\lfloor x\rfloor-\sum_{X^\beta<p\le x}\Bigl\lfloor\frac xp\Bigr\rfloor
+  = x\Bigl(1-\log\frac{\log x}{\beta\log X}\Bigr)+O\Bigl(\frac{x}{\log X}\Bigr)
+\]
+for $X\le x\le 2X$, by Mertens' theorem~\cite[\S I.1.6]{tenenbaum1995}; with $x=tX$ the main term
+is $tX(1+\log\beta)+O(X/\log X)$, uniformly in $t$ (compare~\cite{dickman1930,hildebrandtenenbaum1993}
+for the general case). \ok
+
+\paragraph{Step 4: short averages.} Apply Theorem~\ref{thm:mr} to $f_X$ ($h\le X$ once $X$ is
+large). Outside the exceptional set,
+\[
+  \frac1h\sum_{j=0}^{h-1}f_X(n+j)\ \le\ M_X+\delta+C'\frac{\log\log h}{\log h}
+  \ \le\ (r+\delta)+\delta+\delta\ =\ 1-\tfrac{\gamma}{4}\ <\ 1 ,
+\]
+so some $n+j$ has a prime factor above $X^\beta$. \ok
+
+\paragraph{Step 5: bad $n$ are exceptional.} If $n\in B_{\eps,h}\cap[X,2X]$, every $n+j$
+($0\le j<h$) has $\Pp(n+j)\le(2X)^{1-\eps}$, and $(2X)^{1-\eps}<X^{1-\eps/2}$ exactly when
+$X>2^{2(1-\eps)/\eps}$. So for large $X$ the window average is $1$, and $n$ is exceptional. \ok
+
+\paragraph{Step 6: the dyadic bound.} Hence, letting $X\to\infty$ with $h$, $\delta$ fixed,
+\begin{equation}\label{eq:kappa}
+  \limsup_{X\to\infty}\frac{|B_{\eps,h}\cap[X,2X]|}{X}\ \le\ \kappa(h):=
+  C\,\frac{(\log h)^{1/3}}{\delta^2h^{\delta/25}} .
+\end{equation}
+\ok
+
+\paragraph{Step 7: from dyadic blocks to upper density.} The note sketches this in two sentences;
+Lemma~\ref{lem:dyadic} writes it out, giving $\dup(B_{\eps,h})\le\kappa(h)$. \ok
+
+\paragraph{Step 8: conclusion.} $\kappa(h)\to0$ as $h\to\infty$, since $h^{\delta/25}$ beats
+$(\log h)^{1/3}$. Given $\eta$, take $k$ with $\kappa(k+1)\le\eta$; then
+$\dlow(G_{\eps,k})=1-\dup(B_{\eps,k+1})\ge 1-\eta$. \ok
+
+\begin{lemma}\label{lem:dyadic}
+Let $B\subseteq\N$ and $\kappa\ge0$ with $\limsup_{X\to\infty}|B\cap[X,2X]|/X\le\kappa$, the limit
+over real $X$. Then $\dup(B)\le\kappa$.
+\end{lemma}
+
+\begin{proof}
+Let $\eta'>0$ and pick $X_0$ with $|B\cap[X,2X]|\le(\kappa+\eta')X$ for all $X\ge X_0$. Given
+$N>2X_0$, let $I$ be the largest integer with $N/2^{I+1}\ge X_0$. The blocks
+$(N/2^{i+1},N/2^i]$, $0\le i\le I$, each lie in some $[X,2X]$ with $X=N/2^{i+1}\ge X_0$, and cover
+$(N/2^{I+1},N]$; the rest lies in $[1,2X_0]$. Hence
+$|B\cap[1,N]|\le 2X_0+\sum_{i=0}^{I}(\kappa+\eta')N/2^{i+1}\le 2X_0+(\kappa+\eta')N$. Divide by $N$
+and let $N\to\infty$, then $\eta'\to0$.
+\end{proof}
+
+\subsection{Presentational points}
+
+\begin{remark}[Endpoints]\label{rem:endpoints}
+The note states Theorem~\ref{thm:mr} with half-open ranges and says this ``follows by changing only
+harmless absolute constants''. For general $f$ and $h$ near $2$ that is not quite accurate, since
+$\log\log h\le0$ there; for $h\ge16$ it is true. But no adjustment is needed: the proof only uses an
+\emph{upper} bound for the short average, and $f_X\ge0$, so the half-open short sum is at most the
+closed one and the closed long average is at most $M_X+1/X$. Theorem~\ref{thm:mr} can be used
+exactly as stated, with $M_X+1/X\le r+\delta$ in Step~4.
+\end{remark}
+
+\begin{remark}[The dyadic step]
+The passage from~\eqref{eq:kappa} to upper density is sketched rather than proved;
+Lemma~\ref{lem:dyadic} is the full argument.
+\end{remark}
+
+\begin{remark}[The smooth-number estimate]
+The note quotes~\eqref{eq:dickman} for general $\beta$ and cites
+Tenenbaum~\cite[Chapter~III.5]{tenenbaum1995}, without addressing uniformity in $t$ or that the
+smoothness parameter is $X^\beta$ rather than $(tX)^\beta$. Both are standard, and in any case
+Step~3 shows only $1<u<2$ is needed.
+\end{remark}
+
+\noindent The blind check found the same three points.
+
+\subsection{A second route: Matom\"aki--Radziwi\l{}\l{} Corollary 6}\label{sec:cor6}
+
+\begin{theorem}[{\cite[Corollary~6]{matomaki2016}}]\label{thm:cor6}
+Let $\psi(x)\to\infty$ and let $u>0$ be given. Then, for almost all $x$, the number of
+$x^{1/u}$-smooth integers in $[x,x+\psi(x)]$ is asymptotically $\rho(u)\psi(x)$.
+\end{theorem}
+
+\begin{proposition}
+Theorem~\ref{thm:cor6} implies $\dup(B_{\eps,h})\to0$ as $h\to\infty$ for every $\eps>0$, and so
+implies~\eqref{eq:target}.
+\end{proposition}
+
+\begin{proof}
+By Step~0 take $0<\eps<1$, and put $u=1/(1-\eps)>1$, so $\rho(u)<1$. The numbers $\dup(B_{\eps,h})$
+decrease in $h$; suppose their limit were $\eta>0$. Choose $N_1<N_2<\cdots$ with
+$N_h>(4/\eta)N_{h-1}$ and $|B_{\eps,h}\cap[1,N_h]|\ge\frac{3\eta}{4}N_h$. Then
+$|B_{\eps,h}\cap(N_{h-1},N_h]|\ge\frac{\eta}{2}N_h$. Define $\psi(x)=h-1$ for $x\in(N_{h-1},N_h]$.
+For $x\in B_{\eps,h}\cap(N_{h-1},N_h]$, all $\psi(x)+1$ integers in $[x,x+\psi(x)]$ are
+$x^{1/u}$-smooth, which is not asymptotic to $\rho(u)\psi(x)$. These $x$ form a set of upper density
+at least $\eta/2$, contradicting Theorem~\ref{thm:cor6}.
+\end{proof}
+
+\noindent This confirms the note's remark that the result is essentially already in the
+Matom\"aki--Radziwi\l{}\l{} paper; what Erd\H{o}s's formulation needs beyond Corollary~6 is only the
+diagonal argument above. We did not find this deduction stated elsewhere, but our search was brief.
+
+\subsection{Numerical checks}\label{sec:numerics}
+
+Two independent sets of programs were used: in the first check, C programs (a segmented prime sieve
+to $2\cdot10^9$ that counts smooth numbers exactly by the one-large-prime identity of Step~3, and a
+largest-prime-factor sieve to $2\cdot10^7$); in the third check, a separate Python program (sieve to
+$4\cdot10^7$). Where they overlap they agree to every digit printed.
+
+\begin{table}[ht]
+\centering
+\caption{The long average (Step~3): share of $X^\beta$-smooth integers in $[X,2X)$, against
+$\rho(1/\beta)=1+\log\beta$. Rows $\beta=0.75$, $0.9$ from the C program; the others and the column
+$2\cdot10^7$ from the Python program.}\label{tab:dickman}
+\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+$\beta$ & $X=10^5$ & $10^6$ & $10^7$ & $2\cdot10^7$ & $10^8$ & $10^9$ & $\rho(1/\beta)$ \\
+\midrule
+0.95 & 0.8678 & 0.8803 & 0.8902 & 0.8928 & -- & -- & 0.9487 \\
+0.90 & 0.8137 & 0.8268 & 0.8362 & 0.8387 & 0.8435 & 0.8490 & 0.8946 \\
+0.75 & 0.6324 & 0.6449 & 0.6541 & 0.6564 & 0.6612 & 0.6667 & 0.7123 \\
+0.60 & 0.4121 & 0.4232 & 0.4319 & 0.4340 & -- & -- & 0.4892 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The shares rise towards $\rho(1/\beta)$, with a gap of roughly $0.94/\log X$ at every scale, the
+expected second-order term.
+
+\begin{table}[ht]
+\centering
+\caption{The bad set: share of $n\le2\cdot10^7$ in $B_{\eps,h}$. In brackets: the naive independence
+model $\rho\bigl(1/(1-\eps)\bigr)^h$.}\label{tab:bad}
+\small
+\begin{tabular}{@{}rllll@{}}
+\toprule
+$h$ & $\eps=0.5$ & $\eps=0.3$ & $\eps=0.2$ & $\eps=0.1$ \\
+\midrule
+ 1 & 0.273 \ (0.307) & 0.607 \ (0.643) & 0.741 \ (0.777) & 0.857 \ (0.895) \\
+ 4 & 0.0039 \ (0.0089) & 0.127 \ (0.171) & 0.288 \ (0.364) & 0.526 \ (0.641) \\
+ 8 & $9\cdot10^{-6}$ \ ($8\cdot10^{-5}$) & 0.0147 \ (0.0293) & 0.078 \ (0.133) & 0.266 \ (0.410) \\
+12 & $<10^{-6}$ & 0.0016 \ (0.0050) & 0.020 \ (0.048) & 0.132 \ (0.263) \\
+16 & $<10^{-6}$ & 0.00017 \ (0.00086) & 0.0052 \ (0.0176) & 0.065 \ (0.168) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The bad share falls quickly as $h$ grows. The blind check's own computation on
+$[10^6,2\cdot10^6)$ shows the same fall (for $\eps=0.3$: $0.357$, $0.071$, $0.0043$ and
+$1.4\cdot10^{-5}$ at $h=2,5,10,20$). The third check found the same pattern on $[X,2X)$ with
+$X=2\cdot10^7$ and $h$ up to $400$, and measured the event that Theorem~\ref{thm:mr} bounds directly,
+a window average of $f_X$ above $1-\gamma/4$: for $\eps=0.1$ its share was $0.30$,
+$1.9\cdot10^{-3}$, $7\cdot10^{-5}$ and $0$ at $h=10,50,100,200$.
+
+\subsection{Formal status and caveats}
+
+\begin{enumerate}
+\item \textbf{Not formalised.} There is no machine-checked proof. Matom\"aki--Radziwi\l{}\l{}
+Theorem~1 is not, as far as we know, in Mathlib, so a formal proof is out of reach for now. The
+Formal Conjectures statement exists and matches the lower-density reading.
+\item \textbf{Which density.} The note proves $\dlow(G_{\eps,k})\ge1-\eta$, not that the natural
+density exists. Under a reading that demands existence, as Tao noted, the problem is not settled.
+A follow-up note by the same author on existence is, by Tao's comment and the author's reply,
+conditional on an unproved hypothesis; it is not covered here.
+\item \textbf{Printed version.} Statements were compared with the arXiv source (version~4), not the
+printed Annals pages. Corollary~6 alone gives the result by \S\ref{sec:cor6}.
+\end{enumerate}
+
+%======================================================================
+\section{Limitations}\label{sec:limits}
+
+\begin{enumerate}
+\item \textbf{AI checks.} All checks were done by AI models under the author's direction
+(\S\ref{sec:methods}). The blind checks are independent of the full checks in what they saw, not in
+how they reason. Agreement between them is evidence, not a substitute for a referee.
+\item \textbf{Not refereed.} No person other than the author has checked these verifications.
+\item \textbf{Sources not obtained.} Erd\H{o}s--Pach 1990 (\#956, upper bound only); the Lean source
+of the Palomar proof for \#1133. The blind check for \#1133 did not see the two cited papers; the
+full check did.
+\item \textbf{Lean not rebuilt.} We built the \#671 Lean proof ourselves. We did not rebuild the
+\#836 package, did not compile the \#956 file (which in any case covers only arithmetic), and did
+not read the \#1133 Lean proof.
+\item \textbf{Literature and intent.} Our literature searches were brief. We did not check
+Erd\H{o}s's original sources for the intent behind \#671.
+\end{enumerate}
+
+%======================================================================
+\section{Credits, AI use and availability}\label{sec:credits}
+
+\paragraph{Credits.} The proofs checked here are by Liam Price (with GPT Pro and GPT-5.5 Pro) for
+\#671 and \#836; QuietMethod (with OpenAI Codex) for \#671; Przemys\l{}aw Chojecki (with GPT-5.5 Pro)
+for \#956, \#1133 and \#1201; and Jia-Qi Yang (with GPT-6) for \#1133. The \#836 Lean proof is
+linrock's; the \#1133 Lean proof is registered on Palomar. The theorems they rest on are due to
+Beurling, Ortega-Cerd\`a and Seip, Olevskii and Ulanovskii, Erd\H{o}s and Pach, and Matom\"aki and
+Radziwi\l{}\l{}; the \#956 construction goes back to Valtr. Thomas Bloom maintains the Erd\H{o}s
+problems site; Terence Tao and others maintain the record of AI contributions; the Formal
+Conjectures project provided formal statements. The forum comments of Terence Tao, Will Sawin and
+Thomas Bloom settled how \#1201 should be read.
+
+\paragraph{AI use.} The checks, the numerical programs, the Lean bridge for \#671 and the first
+draft of this note were produced with Claude Code (Anthropic) under the author's direction. I have
+reviewed the result.
+
+\paragraph{Availability.} The check reports, programs, outputs and Lean files are available from
+the author on request, at
+\href{mailto:support@longlight.games}{\texttt{support@longlight.games}}.
+
+\bibliographystyle{plain}
+\begingroup\sloppy
+\bibliography{kelbo-2026-erdos-verifications}
+\endgroup
+
+\end{document}

@@ -1,0 +1,1025 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\hypersetup{
+  pdftitle={Seven AI-assisted proofs on Erdos problems, volume 2: verifications of Problems 252, 260, 306, 486, 634, 1016 and 1095},
+  pdfauthor={Kelbo},
+  pdfsubject={Verification of AI-assisted proofs of Erdos problems},
+  pdfkeywords={Erdos problems, verification, AI-assisted mathematics, Lean, irrationality, divisor sums, unit fractions, sieves, logarithmic density, triangle tilings, pancyclic graphs, binomial coefficients},
+  pdfcreator={LaTeX with hyperref}
+}
+
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0.2em}
+\setlist{itemsep=0.25em,topsep=0.3em}
+
+\newtcolorbox{summarybox}[1]{enhanced,breakable,colback=white,colframe=black!75,
+  coltitle=white,fonttitle=\bfseries,title={#1},boxrule=0.6pt,arc=1.5mm,
+  left=2.5mm,right=2.5mm,top=1.5mm,bottom=1.5mm}
+\newtcolorbox{checkbox}{enhanced,breakable,colback=black!4,colframe=black!4,
+  boxrule=0pt,arc=1.5mm,left=2.5mm,right=2.5mm,top=1.5mm,bottom=1.5mm,
+  borderline west={0pt}{0pt}{black!4}}
+
+\newtheorem{theorem}{Theorem}[section]
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ok}{\hfill$\checkmark$}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\lstar}{\log^{*}}
+\newcommand{\stdax}{\texttt{[propext, Classical.choice, Quot.sound]}}
+
+\title{Seven AI-assisted proofs on Erd\H{o}s problems, volume 2:\\
+verifications of Problems \#252, \#260, \#306, \#486, \#634, \#1016 and \#1095}
+\author{Kelbo\\[0.2em]
+  {\small Independent}\\
+  {\small\href{mailto:support@longlight.games}{\texttt{support@longlight.games}}}\\[0.3em]
+  {\small\itshape 15 December 2026. Not refereed; the verifications were AI-assisted (see \S\ref{sec:methods}).}\\
+  {\small\itshape Volume~1~\cite{kelbovol1} covered Problems \#671, \#836, \#956, \#1133 and \#1201.}}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{summarybox}{Summary}
+This note continues~\cite{kelbovol1}. We checked seven more proofs of problems on Thomas
+Bloom's Erd\H{o}s problems site~\cite{erdosproblems} that were written with substantial help from
+AI systems and that, as of 15 December 2026, no person had checked in public:
+
+\medskip
+\noindent{\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\# & claimed proof & verdict & formal (Lean) status \\
+\midrule
+252 & Tokengrinder with GPT-6 Astra (September 2026) &
+  \textbf{correct}: $\sum\sigma_k(n)/n!$ is irrational for every $k\ge1$ &
+  built and kernel-replayed by us; our own restatement follows from it \\
+260 & H.~Wang, arXiv:2606.24972v4 (August 2026) &
+  \textbf{correct}: the series is irrational; version~1 was wrong and is superseded &
+  built and kernel-replayed by us; two independent formal proofs; our own restatement \\
+306 & S.~Li, arXiv:2609.32140v1 (September 2026), human--AI collaboration &
+  \textbf{correct}; Y.~Tang's conditional Lean proof has priority &
+  author's current Lean built by us, no \texttt{sorry}; our own restatement \\
+486 & S.~Wang with GPT-5.6 Sol (July 2026) &
+  \textbf{correct}: the answer is \emph{no} &
+  rebuilt by us; our bridge to the Formal Conjectures statement; its key lemma is proved differently from the paper \\
+634 & J.~P.~Harries with GPT-5.6 Pro and Claude (July and October 2026); R.~J.~George (July 2026) &
+  \textbf{prime case only}. Harries' version~2 is correct, given its imported theorems; his version~1 and George's claim are incomplete. Composite $n$ remain open &
+  the claimants' Lean is conditional (arithmetic only); full Lean proofs by others exist, not built by us \\
+1016 & KNT with GPT-6 Astra (September--October 2026) &
+  \textbf{correct}: $h(n)=\log_2n+\lstar n+O(1)$ &
+  statement audited by hand and faithful; not rebuilt by us \\
+1095 & E.~Yang with GPT-6 Astra and GPT-5.6 Sol (September 2026) &
+  \textbf{correct}: $g(k)<\operatorname{lcm}(1,\dots,k)$ for all large $k$. This settles the
+  lcm conjecture, not ``estimate $g(k)$'' &
+  built by us; our own restatement follows from it \\
+\bottomrule
+\end{tabularx}}
+
+\medskip
+\textbf{How.} As in volume~1, each problem had a full check and a separate fully blind check: a
+fresh AI session given only the original sources, with no access to the first check, its verdict
+or our notes. All fourteen checks agree on the verdicts above. We built five of the Lean
+developments ourselves and wrote our own statement bridges for them.
+
+\textbf{Caveats} (each is stated in its own section): \#634 is a partial result and rests on
+imported theorems, four of them unrefereed preprints; \#306 has an earlier conditional formal proof
+by Tang; \#1095 is ineffective and settles only the eventual form; we did not rebuild the \#1016
+Lean proof. No person other than the author has checked these verifications.
+\end{summarybox}
+
+\begin{checkbox}
+\textbf{What a reader should check.} For each problem the section ``Step-by-step check''
+follows the claimed proof in order. The places that most deserve a second human reader are the
+three long arguments: the cancellation grid of \#252 (\S\ref{sec:252}), the interior-window
+counting of \#260 (\S\ref{sec:260}), and the run lemma in the appendix of Harries' \#634 paper
+(\S\ref{sec:634}). For \#634, the list of imported theorems (\S\ref{sec:634imports}) is where the
+proof's weight sits.
+\textbf{Status:} not refereed.
+\end{checkbox}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+
+The Erd\H{o}s problems site~\cite{erdosproblems} collects about a thousand problems of Paul
+Erd\H{o}s. Since spring 2026 many proofs of problems listed as open have been posted on its forum,
+written in large part by AI systems~\cite{taowiki}. Volume~1 of this note~\cite{kelbovol1}
+reported checks of five of them. This volume reports seven more.
+
+We chose problems whose proofs are short enough to read in full and where a clear verdict was
+likely. Several of these problems carry the status ``open (Lean)'' in the community data
+file~\cite{teorthdata}: a Lean proof exists but nobody has read the mathematics. For these the
+point of our check is that human-style read. For \#486, for example, the site's maintainer wrote on
+the claim that he would rather wait for a formal version than check ``a delicate ad hoc
+construction relying on quantitative estimates'' by hand~\cite{forum486}; the Erd\H{o}s Problem a
+Day project~\cite{epad} still describes \#252 and \#486 as formally verified with ``no human reader''.
+Before starting each check we looked at the forum thread, the data file and Erd\H{o}s Problem a Day,
+to avoid duplicating someone else's work. None of the seven had a public human check of the
+mathematics. Posting on the site's forum has been suspended since October 2026.
+
+For each problem we give the statement and how we read it, who claimed it and where, the verdict,
+a step-by-step check, the outside results used, the slips we found, numerical checks, the formal
+status and the caveats. Section~\ref{sec:methods} explains how the checks were done and
+Section~\ref{sec:limits} lists the limitations that apply to all of them.
+
+Six of the seven verdicts are \emph{correct}, and none of the slips we found affects a proof. The
+seventh, \#634, is different in kind: the claim proves what it says, but what it says is the prime
+case of a problem that asks for all~$n$.
+
+%======================================================================
+\section{How the verifications were done}\label{sec:methods}
+
+The verifications were AI-assisted. Each check was carried out by a Claude model (Anthropic)
+working in its own session, under the author's direction. The checks read the claimed proofs, the
+problem statements and the cited papers directly.
+
+\paragraph{The full check.} For each problem one session did a complete check: it fetched the
+statement, forum thread and status, read the claimed proof line by line, compared every cited
+theorem with its source where the source could be obtained, ran numerical checks, built the Lean
+development where it could, wrote its own statement bridge in Lean, and wrote a report.
+
+\paragraph{The blind check.} For each problem a second, separate session started fresh. It was
+given a folder holding only the original sources (the paper, and for \#486 and \#634 the Lean
+files) and fetched the problem statement from the site itself. It had no access to the full check,
+its verdict or the project's notes, and was asked to reach its own verdict, say what it had verified
+directly and what it had inferred, and list any gaps. The folder also held a snapshot of the forum
+thread, which the blind checks were told not to open, and none did. The blind checks did not
+install Lean, so they audited Lean statements by reading only, and only where they had the files.
+For \#306 the blind check fetched the arXiv ancillary Lean files, and for \#1016 it cloned the
+authors' repository.
+
+\paragraph{Reconciling the two checks.} Where the two checks differed we went back to the source.
+Two such cases matter for this note. First, for \#1016 the blind check worked from text extracted
+from the PDF, and queried two formulas that the extraction had garbled; the rendered PDF and its
+\LaTeX{} source are correct, so these are not reported as slips. Second, for \#634 the blind check
+stressed that both claims cover only the prime case of the problem. The full check says the same,
+and we have made the scope the headline of the verdict (\S\ref{sec:634}).
+
+\paragraph{What agreement means.} The full and blind checks agree on every verdict. But all the
+checks were done by AI models of one family, so they are not independent in the way two human
+referees are, and a shared blind spot is possible. For \#634 the point is sharper: Harries
+discloses that Claude models helped write and check his version~2. The author has read every
+report and this note and takes responsibility for the verdicts. No other person has yet checked
+these verifications.
+
+\paragraph{Lean.} For \#252, \#260, \#306, \#486 and \#1095 we built the authors' Lean developments
+from the official release toolchains and the Mathlib caches, ran \texttt{\#print axioms} on the main
+theorems, searched the sources for \texttt{sorry}, \texttt{axiom}, \texttt{native\_decide} and
+similar escape hatches, and wrote our own statement in Lean, with our own definitions, which we
+proved from the author's theorem. For \#252 and \#260 we also replayed the modules through Lean's
+kernel checker \texttt{leanchecker}. ``Standard axioms'' below means exactly \stdax. A kernel replay
+is Lean's own kernel run again, not an independent checker.
+
+\paragraph{Numerics.} Every problem had numerical checks, in C and Python with exact rational or
+high-precision arithmetic. No finite computation proves an asymptotic statement; the point is to
+catch false lemmas, misread definitions and wrong constants.
+
+\paragraph{Sources.} Every source was read on 15 December 2026. Where we give a SHA-256 hash, it is
+the hash of the file we checked.
+
+%======================================================================
+\section{Problem \#252: irrationality of \texorpdfstring{$\sum\sigma_k(n)/n!$}{the sum of sigma\_k(n)/n!}}\label{sec:252}
+
+\subsection{The problem}
+
+Let $k\ge1$ and $\sigma_k(n)=\sum_{d\mid n}d^k$. Is
+\[
+  \alpha_k=\sum_{n\ge1}\frac{\sigma_k(n)}{n!}
+\]
+irrational? This is from Erd\H{o}s and Graham~\cite{erdosgraham1980} (Guy's problem B14). Before
+2026 it was known for $k\le4$: Erd\H{o}s for $k=1,2$, Schlage-Puchta and Friedlander--Luca--Stoiciu
+for $k=3$, and Pratt (2022) for $k=4$; for all $k$ only under Schinzel's hypothesis or the prime
+$k$-tuples conjecture~\cite{erdosproblems}.
+
+\subsection{The claimed proof}
+
+One proof claim, by the anonymous ``Tokengrinder'', written with GPT-6 Astra, posted 8 September
+2026, with no comments~\cite{forum252}. The repository~\cite{tokengrinder252} holds a Lean proof
+(1{,}074 lines, 89 theorems) and a 20-page exposition that states and proves every Lean lemma. The
+data file lists the problem as ``open (Lean)'', and Formal Conjectures marks it solved citing this
+claim~\cite{formalconjectures}. Erd\H{o}s Problem a Day has not reviewed it.
+
+\subsection{Verdict}
+
+\textbf{Correct.} The proof shows that $\alpha_k$ is irrational for every $k\ge1$, and also for
+$k=0$ (already known). It uses no conjecture. Both checks read all 89 lemmas and found no gap. The
+argument is elementary: Stirling numbers, a divisor bound, the Chinese remainder theorem, finite
+differences and mean values of $\sigma_k(n)/n^k$ on arithmetic progressions. The Lean proof
+compiles with standard axioms, and our own restatement follows from it.
+
+\subsection{Step-by-step check}
+
+Write $T_k(n)=(n-1)!\sum_{m\ge n}\sigma_k(m)/m!$ for the scaled tail and
+$\rho_k(n)=\sigma_k(n)/n^k=\sum_{d\mid n}d^{-k}$.
+
+\paragraph{1. Integrality.} If $\alpha_k=a/b$ then $(n-1)!\alpha_k$ and
+$(n-1)!\sum_{m<n}\sigma_k(m)/m!$ are integers for $n>b$, so $T_k(n)\in\Z$ eventually. \ok
+
+\paragraph{2. Tail expansion.} $T_k(n+1)=\sum_{j\ge0}\sigma_k(n+1+j)/((n+1)\cdots(n+1+j))$. For
+$j\le k$ the reciprocal falling factorials are expanded with Stirling numbers of the second kind,
+$1/(x(x-1)\cdots(x-j))=\sum_{i\ge j}S(i,j)/x^{i+1}$, truncated after $i=k$. The truncation error
+satisfies $0\le E\le(k+1)^{k+1}/x^{k+2}$, by induction through the recurrence
+$xD_{j+2}=D_{j+1}+(j+1)D_{j+2}$, which we re-derived. With the crude divisor bound
+$\sigma_k(m)\le2m^k\sqrt m$ the remainder is $O_k(n^{-3/2})$, so $(n+1)R_k(n)\to0$. The crude
+$\sqrt m$ is enough, which is why the argument is uniform in~$k$, including $k=1$ where $\rho_1$
+is unbounded. \ok
+
+\paragraph{3. The dilation grid.} Put $b=k+2$, $F=b^k-1$, $D=F!$, $B=1+kDF$, and for each vertex
+$e\in\{0,\dots,k+1\}^k$ put $p_e=B+DI_e$, $t_e=DJ_e$, $s_{e,j}=(j+1)p_e-t_e$, where
+$I_e=\sum e_ab^a$ and $J_e=\sum(a+1)e_ab^a$. Then $p_e\equiv1\pmod D$; a prime dividing $p_e$ and
+$p_f$ divides $I_f-I_e$, a nonzero integer of size at most $F$, hence divides $D$, which is
+impossible; so the $p_e$ are pairwise coprime. All shifts are positive, the shift $(k+1)B$ occurs
+only at $(e,j)=(0,k)$, and $j+1\mid D$. \ok
+
+\paragraph{4. Alignment.} Take $N\equiv t_e\pmod{p_e^2}$ for all $e$ (CRT). Then
+$n_e=(N-t_e)/p_e$ is an integer divisible by $p_e$, and $p_e(n_e+j+1)=N+s_{e,j}$ with
+$\gcd(p_e,n_e+j+1)=1$, so $\sigma_k(p_e)\sigma_k(n_e+j+1)=\sigma_k(N+s_{e,j})$. This is the key
+idea: every vertex's terms become values of one function at shifts of~$N$. \ok
+
+\paragraph{5. Cancellation.} With weights $w_e=\prod_a(-1)^{k+1-e_a}\binom{k+1}{e_a}$ (an
+order-$(k+1)$ difference in each coordinate), form
+$W_T(N)=\sum_ew_e\sigma_k(p_e)T_k(n_e+1)$. For $j<k$ the coordinate $a=j$ has coefficient $0$ in the
+shift, while $p_e^{i+1}$ is a polynomial of degree $i+1\le k$ in $e_j$; so the order-$(k+1)$
+difference kills every row with $i<k$. For $j=k$, $S(i,k)=0$ when $i<k$. Exactly the row $i=k$
+survives:
+\[
+  S_k(N)=\sum_{e,j}c_{e,j}\frac{\rho_k(N+s_{e,j})}{N+s_{e,j}},\qquad c_{e,j}=w_ep_e^{k+1}S(k,j).
+\]
+This is an exact identity. Both checks verified it in exact arithmetic for $k=1,2,3$ with
+arbitrary rational values in place of the $\sigma_k$ terms. \ok
+
+\paragraph{6. The forced limit.} Along $N=A+Q_kt$, if $\alpha_k$ is rational then $W_T(N)$ is
+eventually an integer tending to $0$, hence eventually $0$. So
+$N S_k(N)=-NW_R(N)\to0$, and therefore $V_k(N)=\sum c_{e,j}\rho_k(N+s_{e,j})\to0$ on the
+progression. \ok
+
+\paragraph{7. The contradiction.} The mean of $\rho_k(Qj+A)$ over $j$ is
+\[
+  \mu_k(Q,A)=\sum_{d\ge1,\ \gcd(d,Q)\mid A}\frac{\gcd(d,Q)}{d^{k+1}}\ge1;
+\]
+the interchange of limit and sum
+is justified by domination of the averaged $d$-th term by $(Q+A)/d^{k+1}$, which also covers $k=1$.
+Refining by a prime $L\nmid Q$ multiplies the mean by $1-L^{-(k+1)}+[L\mid B]L^{-k}$ (re-derived by
+both checks). For a prime $L$ larger than $Q$ and all shifts, one residue makes $L$ divide none of
+the shifted arguments and another makes it divide exactly the one with shift $(k+1)B$. If
+$V_k\to0$ both Ces\`aro means are $0$, but they differ by $c_*\mu_kL^{-k}\neq0$ with
+$c_*=\pm B^{k+1}$. \ok
+
+\paragraph{8. The case $k=0$.} $0<T_0(n)\to0$, so $T_0(n)$ is never eventually an integer. \ok
+
+\noindent Why this was missed before (our reading): earlier proofs looked at one tail and needed
+$n+1,\dots,n+k+1$ to have special prime structure. This proof combines tails at many different
+$n_e$, uses the factor $\sigma_k(p_e)$ to put them on one scale, and lets finite differences cancel
+every large term exactly; what remains needs only an unconditional mean-value fact.
+
+\subsection{Minor points}
+
+None affects correctness. (a) Lemma~2.4 proves $\sigma_k(n)\le2n^k\sqrt n$ and then keeps the
+weaker constant~$64$. (b) In Lemma~5.1 the typesetting makes a power $(n+1)^{r+1}$ hard to tell
+from an ascending factorial; the inequality needs the ascending factorial, and the Lean is
+unambiguous. (c) The grid is astronomically large (for $k=3$ the spacing $D=124!$ has 208 digits);
+only its existence is used.
+
+\subsection{Numerical checks}
+
+The grid facts hold for $k=1,2,3$ (for $k=1$: $p=5,7,9$; $t=0,2,4$; $w=1,-2,1$). The tail error
+$n^{3/2}R_k(n)$ is small and decreasing for $k\le4$ and $n\le10^6$. For $k=1$ we ran the whole
+chain on the real series along the CRT progression up to $N\approx2\cdot10^9$: the multiplicative
+split holds every time, the actual tail combination $W_T(N)$ (to 45 digits) matches $S_1(N)$, and
+$NW_T(N)$ agrees with $V_1(N)$ (for example $26.025760$ against $26.025759$). The blind check found
+the same behaviour independently. The mean formula and the refinement factor agree with empirical
+means to five or six digits.
+
+\subsection{Lean}
+
+We built the repository at its pinned Mathlib with Lean 4.33.1; \texttt{Erdos252.erdos\_252}
+depends only on the standard axioms, and \texttt{leanchecker --fresh} replays the module without
+error. The source hash matches the one printed in the exposition, and every one of the 95 Lean names
+printed there exists. The statement,
+\texttt{Irrational (\(\sum'\) n, (ArithmeticFunction.sigma k n : \(\R\)) / (n.factorial : \(\R\)))},
+is the Formal Conjectures statement extended to $k=0$. Our own restatement uses an explicit divisor
+sum, starts at $n=1$ and is phrased with \texttt{HasSum}, so it does not rely on the value Lean
+assigns to a non-summable \texttt{tsum}; it follows from the author's theorem with standard axioms.
+
+\subsection{Caveats}
+
+We did not search for earlier or parallel proofs, and did not check the statement against the
+original 1980 and 1988 sources; we used the site's wording, which matches Formal Conjectures.
+
+%======================================================================
+\section{Problem \#260: irrationality of \texorpdfstring{$\sum a_n/2^{a_n}$}{the sum of a\_n/2\^{}a\_n}}\label{sec:260}
+
+\subsection{The problem}
+
+Let $a_1<a_2<\cdots$ be integers with $a_n/n\to\infty$. Is $\sum_na_n/2^{a_n}$
+irrational~\cite{erdosproblems}? Erd\H{o}s~\cite{erdos1981} proved this when
+$a_{n+1}-a_n\to\infty$, and Borwein and Loring~\cite{borweinloring1990} under a gap condition.
+
+\subsection{The claimed proof}
+
+Han Wang's arXiv paper~\cite{wang260} has four versions. Version~1 (June 2026, 80 pages, with
+J.~M.~Grau Ribas) was found on the forum to have a gap~\cite{forum260}, and the author agreed and
+replaced it. Versions~2--3 (July 2026, 32 pages) give a ``dyadic'' proof. Version~4 (24 August
+2026, 10 pages) gives a shorter, more general ``polynomial-window'' proof, restructured after a
+simplification by Stijn Cambie. The Lean repository~\cite{wang260lean}, written with GPT-5.6,
+formalises both routes. The data file lists ``open (Lean)''; Erd\H{o}s Problem a Day skipped the
+problem in July because a claim existed.
+
+Version~4 proves more than asked. Fix $b\ge2$, a nonzero $p\in\Q[x]$ and an infinite
+$S\subseteq\N$. If $\eta=\sum_{n\in S}p(n)b^{-n}$ is rational, then for each $0<\theta\le1$ there is
+$c>0$ with $|S\cap(N,N+W]|\ge cW$ for all large $N$ and all $N^\theta\le W\le N$. Taking $b=2$,
+$p(x)=x$, $\theta=1$: a rational value forces positive lower density, while $a_n/n\to\infty$ means
+lower density~$0$. (In fact $\limsup a_j/j=\infty$ already suffices.)
+
+\subsection{Verdict}
+
+\textbf{Correct.} We read version~4 in full by hand and found no gap; the proof uses no outside
+theorem. The Lean development builds with standard axioms and contains two complete proofs, one per
+route, that share only elementary infrastructure. Our own textbook restatement follows from each.
+The blind check, which read version~4 only, also found it correct, with small gaps in the write-up.
+We did not read versions~2--3 by hand (their Lean replay covers them) and did not try to repair
+version~1.
+
+\subsection{Step-by-step check (version 4)}
+
+Notation as in the paper: $d=\deg p$, $s=d(d+1)/2$, $\sigma=1/s$, $I=(N,N+W]$,
+$L=\lceil\log_bN\rceil$, $M=|S\cap I|$, $\delta=M/W$, $m=\lfloor L\sqrt\delta\rfloor$.
+
+\paragraph{1. Normalisation and carries (Lemma 2.1).} After scaling, a sign change and deleting
+finitely many terms, the weight is integer-valued, $w(n)=\sum\omega_j\binom nj$ with $\omega_d>0$.
+The carry $R_N$ is an integer, satisfies $R_{N+1}=bR_N-Qw(N+1)d_{N+1}$, and $1\le R_N\ll(N+1)^d$.
+Across a gap $g$ starting at $x\in S$, $R_{x+g-1}=b^{g-1}R_x$, which forces
+$g\le d\log_bx+C$. \ok
+
+\paragraph{2. Local scale and word counts (Lemmas 2.2, 2.3).} Gaps are $O(L)$, so $\delta\gg1/L$
+and $m\gg\sqrt L$. The window mass $\sum V_k\ge mW-O(m^2L)$ is a correct rearrangement, and the
+number of gap words is $N^{\omega(\rho_0)+o(1)}$ with $\omega\to0$. \ok
+
+\paragraph{3. Short windows and rare prefixes (eqs.~(1)--(4)).} Short windows contribute at most
+$2C_0\sqrt{\delta_0}\,mW$; rare prefixes contribute $o(mW)$ when $\eps_p<\theta$. \ok
+
+\paragraph{4. Polynomial locking (Lemma 2.4).} For $d+2$ occurrences of one prefix, the
+$(d+2)\times(d+2)$ determinant with rows $(1,\binom y1,\dots,\binom yd,R_y)$ is divisible by $b^G$
+after a column operation, and is $\ll N^dW^s<b^G$, so it is $0$. All terminal points lie on one
+polynomial of degree at most $d$, whose denominator is $\ll W^s$ by Cramer's rule. \ok
+
+\paragraph{5. The top-coefficient map and the dichotomy (eq.~(7), Lemma 2.5).} A gap $g$ sends the
+normalised top coefficient $\mu$ to $b^g\mu-1$ (re-derived by both checks). The interior
+$1<b^g\mu<b/(b-1)$ contains at most one power of $b$, $\mu<0$ is invariant, and
+$E=(b-1)\mu-1$ satisfies $E'=b^gE+b^g-b\ge b^gE$. So no orbit returns to the interior. \ok
+
+\paragraph{6. Exterior (Proposition 3.1).} The lattice $\frac1{AT_p}\Z$ keeps the exterior state
+at least $\gg W^{-s}$, each further gap multiplies it by $b^g$, and a sublevel bound leaves
+$O(1)$ terminal points. The code (prefix, record, word, coordinate) is injective, giving
+$o(mW)$. \ok
+
+\paragraph{7. Interior (Lemmas 3.2--3.4, Proposition 3.5).} After an initial span the part $q$ of
+the denominator coprime to $b$ is preserved, $q>1$, and $r_j=b^{g_j}r_{j-1}-q$ gives
+$q\gg b^z$ for the mean gap $z\gg C_0/\sqrt{\delta_0}$. Greedy blocks lose at most half the span.
+Block words are few, and their starting state is unique because the state interval is shorter
+than the spacing of fractions with denominator below $2D$. Integral fibre points are sparse
+(Lemma~3.3), and two graphs with the same block word coalesce (Lemma~3.4): their difference is
+$b^F$ times an integer-valued polynomial bounded by $N^{2s+3d/2}<b^F$, hence zero. Summing gives
+$mW\sum_Zb^{-\sigma Z/2}\to0$ as $\delta_0\to0$. \ok
+
+\paragraph{8. Conclusion.} The constants are fixed in the right order ($C_0$, then $Z_0$, then
+$\delta_0$), every error ratio is a negative power of $N$ uniformly in $W$, and the four classes of
+windows total less than the window mass. \ok
+
+\subsection{Minor points}
+
+None is a gap. (a) In Proposition~3.5 the bound $q_0\ge q/\gcd(A,q)$ is stated without its
+one-line reason, $\gcd(Ar,qd!)\le d!\gcd(A,q)$ because $(r,q)=1$; both checks noticed this.
+(b) Lemma~2.3 drops the $r=0$ term in a word count (factor $m$ for $m+1$). (c) In Lemma~3.2,
+absorbing $(\log D)^3$ into $D^{\tau(Z_0)}$ needs a constant large enough; true, not spelled out
+(blind check). (d) Lemma~2.2's ``first above $3N$'' sentence is a roundabout way to say the gap
+bound is applied at points $\le3N$. (e) ``Endpoint set'' of a cell should be defined (blind check).
+(f) The Lean README still calls the polynomial generalisation ``not yet public''.
+
+\subsection{Numerical checks}
+
+In exact rational arithmetic, on eight rational examples (bases 2, 3, 5; polynomials of degree 1 to
+4), the carry recurrence, the bounds on $R_N$, the polynomial locking of 48 repeated gap words and
+the map $\mu\mapsto b^g\mu-1$ all hold; the dichotomy holds on 20{,}000 random rationals per base;
+the sublevel and integral-fibre bounds hold on thousands of random polynomials. The blind check
+tested $S=q\N$ and found the tail ratio at the fixed point $1/(2^q-1)$ of the map, as the dynamics
+predict.
+
+\subsection{Lean}
+
+We built commit \texttt{e708b58} with Lean 4.32.0 (\texttt{lake build --wfail}); there is no
+\texttt{sorry}, \texttt{axiom}, \texttt{opaque} or \texttt{native\_decide}, and every project module
+replays through \texttt{leanchecker}. The version-2 route's \texttt{Erdos260.erdos\_260} is
+character for character the Formal Conjectures statement. With our own dependency walk we checked
+that the version-4 theorem uses no constant from the version-2 route's main modules, so the result
+is machine-checked twice, by different proofs. Our bridge proves three things with standard axioms:
+the Formal Conjectures statement, copied verbatim; a textbook restatement
+(\texttt{a : \(\N\to\N\)}, \texttt{tsum}, summability proved by us); and the same textbook statement
+from the version-4 theorem alone.
+
+\subsection{Caveats}
+
+Version~1, which some readers will meet first, is wrong and superseded. Formal Conjectures cites the
+version-4 title but links the version-2 proof; both are valid. Our literature search went no further
+than the paper's references.
+
+%======================================================================
+\section{Problem \#306: unit fractions with semiprime denominators}\label{sec:306}
+
+\subsection{The problem}
+
+Let $a/b>0$ with $b$ squarefree. Are there integers $1<n_1<\dots<n_k$, each the product of two
+distinct primes, with $a/b=\sum1/n_i$~\cite{erdosgraham1980,erdosproblems}? The squarefree
+condition is necessary.
+
+\subsection{The claimed proof}
+
+Shisheng Li's paper~\cite{li306} (26 September 2026, 13 pages) describes itself as ``a human--AI
+collaboration''. It credits Yuren Tang, whose Lean development~\cite{tang306} (June 2026) gave the
+first proof, conditional on two axioms transcribing Rosser--Schoenfeld estimates, and whose
+circle-method framework Li adopts. Li replaces Tang's construction with a shorter one that needs
+only Chebyshev-type bounds. Li's arXiv Lean files leave one input, an inequality of Ramanujan, as
+\texttt{sorry}; his current repository~\cite{li306lean} removes it. On the forum Tang welcomed Li's
+proof~\cite{forum306}; nobody reports checking it. Erd\H{o}s Problem a Day skipped the problem in
+July.
+
+\subsection{Verdict}
+
+\textbf{Correct.} Both checks re-derived every lemma and inequality and found no gap. Priority
+belongs to Tang (conditional, formal); Li's is the first short proof readable by hand that we know
+of. The author's current Lean development builds with no \texttt{sorry} and standard axioms only,
+and proves the Formal Conjectures statement verbatim.
+
+\subsection{Step-by-step check}
+
+\paragraph{1. Prime inputs (\S2).} $\prod_{p\le x}p\le4^x$ (Erd\H{o}s~\cite{erdos1932}); and
+$\pi(x)-\pi(x/2)\ge x/(7\log x)$ for large $x$, which the paper derives from Ramanujan's
+$\theta(x)-\theta(x/2)>x/6-3\sqrt x$ for $x>300$~\cite{ramanujan1919}. Each dyadic block in
+$(y^8,y^9]$ contributes at least $1/(7j\log2)$, and the sum tends to
+$\log(9/8)/(7\log2)=0.0243>1/50$. \ok
+
+\paragraph{2. Reduction (\S3).} Pick a prime $q\nmid ab$ with $a/(bq)\le1/400$, and represent
+$a/(bq)$ $q$ times with scales $y_1<\dots<y_q$, $y_{i+1}^8>y_i^9$. The larger prime factor of each
+denominator lies in $(y_i^8,y_i^9]$, so the representations are disjoint. \ok
+
+\paragraph{3. Construction (\S4).} $V=\{2\}\cup B\cup W$ with $W$ the primes in $(y^2,2y^2]$, and
+$U$ an initial segment of the primes in $(y^8,y^9]$, tuned (Lemma~4.1) so that the total mass
+$\mu$ satisfies $0\le\tau-\mu<H_V/(2y^8)$. The total mass is at most $1/200$, so a congruence mod~1
+forces equality. \ok
+
+\paragraph{4. Counting and the table (\S\S5--6).} The number of subgraphs with the right sum is a
+finite Fourier sum $\frac1L\sum_he(-h\tau)\varphi(h)$; frequencies are CRT pairs; the phase
+factorises column by column; the coherent label is unique; Case~I is exactly $|h|\le y^7$; the
+three cases partition all frequencies. \ok
+
+\paragraph{5. Major arcs (\S7).} $|M|/(uv)\le1/(2y)<1/2$ makes $P(M)>0$, and pairing $M$ with $-M$
+gives a non-negative contribution, so the major arcs give at least $1/L$. \ok
+
+\paragraph{6. Column lemmas (\S8).} $|\cos\pi x|\le\exp(-2\|x\|^2)$. An ``invisible'' row $w$ divides
+a nonzero integer $s+u\ell$ of size at most $y^{11}$, which has at most five prime factors above
+$y^2$; so at most $y^2/(20\log y)+10\le|W|/2$ rows are invisible. The two-phase bound and the
+coherence lemma follow. \ok
+
+\paragraph{7. Minor arcs (\S9).} Case~III loses $e^{-\delta_a^2}$ per column against at most
+$2b\cdot16^{y^2}$ row patterns; Case~II is at most $3y^{25}\eps e^{y^{18}\eps}\to0$. So the count is
+at least $1/L-1/(2L)>0$. \ok
+
+\subsection{The Ramanujan input}
+
+The paper as posted on arXiv depends on Ramanujan's 1919 inequality, a published classical result,
+and the arXiv Lean files keep it as their only \texttt{sorry}. Neither check read Ramanujan's
+original page; both confirmed the inequality numerically (on $(300,10^7]$, smallest margin about
+$142$). Only its large-$x$ consequence $\pi(x)-\pi(x/2)\ge x/(7\log x)$ is used, and that also
+follows from Erd\H{o}s's central-binomial argument (constant $(\log2)/3\approx0.231>1/7$). The
+author's current Lean proves it that way, so the formal proof no longer depends on Ramanujan. A
+revised paper should say so. Olson's theorem and the Rosser--Schoenfeld estimates, which belong to
+Li's earlier partial result~\cite{li306early} and to Tang's development, are not used.
+
+\subsection{Minor points}
+
+Presentation only, all also noted in the author's Lean README: eq.~(1) needs $y\ge2^{3.5}$; the
+threshold in Theorem~3.1 depends on $\tau$ (fine, since $\tau\ge1/b$); $Y$ need not be prime.
+
+\subsection{Numerical checks}
+
+Ramanujan's inequality on $(300,10^7]$; $\pi(x)-\pi(x/2)\ge x/(7\log x)$ for every integer
+$2\le x\le10^7$; $\sum_{y^8<p\le y^9}1/p=0.1177$ for $y=4,5$; Lemma~8.1 on a fine grid; the Fourier
+count matches brute force on a toy graph; Lemma~8.2 at $y=40,60$ on random inputs (at most four
+invisible rows, against bounds of $32$ and $54$).
+
+\subsection{Lean}
+
+We built the arXiv ancillary files (\texttt{erdos\_306\_of\_ramanujan} has standard axioms;
+\texttt{erdos\_306} adds \texttt{sorryAx}, for Ramanujan only, as documented) and the author's
+repository at commit \texttt{1314c9a} (no \texttt{sorry}; standard axioms; all 13 modules pass
+\texttt{leanchecker}). The main statement: for every $q\in\Q$ with $q>0$ and \texttt{Squarefree
+q.den} there is a finite set $F$ of products $pr$ of distinct primes with $\sum_{n\in F}1/n=q$.
+Distinctness comes from $F$ being a set, and the reduced-denominator form is equivalent to the
+problem's. Our own restatement, with naturals $a,b$ and a sorted list of semiprimes, and the
+verbatim Formal Conjectures statement both follow with standard axioms. We did not check Tang's
+development or the separate formal proof linked by Formal Conjectures.
+
+%======================================================================
+\section{Problem \#486: logarithmic density of delayed residue sieves}\label{sec:486}
+
+\subsection{The problem}
+
+For $A\subseteq\N$ and sets $X_n\subseteq\Z/n\Z$ ($n\in A$), let
+\[
+  B=\{m\in\N:\ m\bmod n\notin X_n\text{ for every }n\in A\text{ with }n<m\}.
+\]
+Must $L_B(x)=\frac1{\log x}\sum_{m<x,\ m\in B}\frac1m$ converge~\cite{erdosproblems}? Davenport and
+Erd\H{o}s~\cite{davenporterdos1936} proved \emph{yes} for $X_n=\{0\}$. The activation condition
+$n<m$ was added to the site's statement in January 2026, after Liam Price and Terence Tao pointed
+out that without it the problem is trivially false.
+
+\subsection{The claimed proof}
+
+Shouqiao Wang, with GPT-5.6 Sol, posted a paper and a Lean development on 16 July
+2026~\cite{forum486,wang486}. Thomas Bloom commented that he would rather wait for a formal version.
+The Lean has since been replayed by the Pilus project~\cite{pilus486}. The data file lists ``open
+(Lean)'' and Erd\H{o}s Problem a Day says no human reader has digested it.
+
+\subsection{Verdict}
+
+\textbf{Correct; the answer is no.} Wang constructs $A$ and $X$ with
+$\liminf L_B(x)\le177/200<49/50\le\limsup L_B(x)$. Both checks read the ten pages line by line and
+found no gap and no wrong inequality. We rebuilt the Lean development, and our bridge proves the
+negation of the current Formal Conjectures statement with standard axioms.
+
+\subsection{Step-by-step check}
+
+\paragraph{1. Strict versus inclusive activation (Remark 1.2).} With $n\le m$ instead of $n<m$ the
+extra survivors form a primitive set, which has logarithmic density zero by
+Behrend~\cite{behrend1935}. So the answer does not depend on the convention. \ok
+
+\paragraph{2. Periodic recovery (Lemma 2.1).} With finitely many moduli, the survivors agree with a
+union of residue classes mod the lcm up to finitely many $m$, so $L_B$ converges. \ok
+
+\paragraph{3. Arithmetic skeleton (Lemma 3.1).} Primes $p_i\in(4^{k+i},2\cdot4^{k+i})$ by Bertrand;
+$\log_2P<3k^2+2k$; with $k\le\sqrt j/4$, $P^2/Q\le2^{-5j/8+\sqrt j}\to0$. The moduli $q_S$
+($S\subseteq[k]$) are distinct, lie in $[19Q/20,21Q/20]$, and $p_i\mid q_S$ iff $i\in S$. The
+window $J=[11Q/10,19Q/10]$ lies in $(q_S,2q_S]$. \ok
+
+\paragraph{4. Endpoint abundance (Lemma 3.2).} Chebyshev gives expected density at least $3/4$;
+McDiarmid~\cite{mcdiarmid1989} with differences $2/p_i$ and $\sum c_i^2<k/4^k$ gives failure
+probability $\exp(-4^k/(8k))$. \ok
+
+\paragraph{5. Small periodic footprint (Lemma 3.3), the heart of the paper.} The equivalence
+(3.2) holds because each class mod $q_S$ has one representative in $J$. The collision set has
+measure at most $k/2^{k+2}$ by CRT and is independent of the random labels. Off it, the queried bits
+for $i\notin S$ are fresh fair bits, so each candidate $S$ has conditional probability at most
+$2^{-(k-|S|)}$ and needs $S\subseteq T$. Hoeffding~\cite{hoeffding1963} bounds $|T|$, an entropy
+bound counts at most $e^{0.29k}$ candidates (using $(3/5)H(1/6)\approx0.2703<0.28$), each costing
+$e^{-0.33k}$ (using $0.49\log2>0.33$). Tonelli and Markov finish. \ok
+
+\paragraph{6. Finite block (Lemma 3.4).} Failure probability below $1$; at least $3Q/8$ endpoints;
+each endpoint's own modulus is active at it; $\eta_j\le e^{1/50}e^{-\sqrt j/400}$ is summable. \ok
+
+\paragraph{7. Global construction (\S4).} Epochs $I_t=\{a_t,\dots,2a_t\}$ are disjoint, and moduli
+at different scales lie in disjoint ranges. \emph{Recovery}: later moduli are inactive below
+$x_t=2^{a_t-1}$, so $L_B(x_t)\ge49/50$ for $a_t$ large. \emph{Deletion}: at $y_t=2^{2a_t+1}$, the
+$a_t+1$ scales each remove harmonic mass at least $15/76$ from disjoint ranges, so
+$L_B(y_t)<1+\frac1{100}-\frac{15}{152\log2}<1+\frac1{100}-\frac18=\frac{177}{200}$. \ok
+
+\subsection{Minor points}
+
+``Sufficiently large'' hides different thresholds in different lemmas; the global $j_0$ is their
+maximum. Lemma~3.2 uses $|J|\ge p_i$ in passing. Neither matters.
+
+\subsection{Numerical checks}
+
+Every constant was checked exactly or to 50 digits, and we computed explicit thresholds: the
+candidate count first fits under $e^{0.29k}$ at $k=5{,}526$, but the binding condition is
+$\sqrt k\le k/100$, that is $k\ge10{,}000$ and $j\ge1.6\times10^9$. So the construction starts
+around $Q=2^{1.6\cdot10^9}$. It cannot be run; only its estimates can be tested, and they hold.
+
+\subsection{Lean}
+
+We built commit \texttt{61325b1} (identical to the current main branch) with Lean 4.27.0: all 27
+modules, no warnings, and \texttt{erdos486\_negative} and the quantitative version use standard
+axioms. The 55-line statement file defines survivors with strict activation and positive moduli and
+$L_B$ with a real cutoff, exactly as in the problem. Our bridge copies the current Formal
+Conjectures definition of logarithmic density verbatim (integer cutoff, $X_n=\emptyset$ outside
+$A$) and proves the negation of its \texttt{erdos\_486} statement from Wang's theorem, with standard
+axioms. Earlier defects in the Formal Conjectures statement, reported by Pilus, have been fixed
+upstream.
+
+\textbf{The formal proof of the key lemma differs from the paper.} The global argument (\S4) is
+formalised closely. The finite block lemma, however, is proved in Lean by a different argument: a
+biased four-colouring with black probability exactly $1/4$, finite averaging and a finite Markov
+bound, valid from scale $j\ge400$. So the paper's McDiarmid--Hoeffding--entropy proof of the block
+lemma is checked only by human reading (ours and the blind check's). The theorem is machine-checked
+either way.
+
+\subsection{Caveats}
+
+The construction has $\sum|X_q|/q=\infty$, so it is consistent with the known positive results, and
+it does not settle Problem \#25 (one residue per modulus), as the paper says. We did not search the
+literature for an earlier counterexample; the forum, Formal Conjectures and Erd\H{o}s Problem a Day
+treat Wang as first.
+
+%======================================================================
+\section{Problem \#634: cutting a triangle into a prime number of congruent triangles}\label{sec:634}
+
+\subsection{The problem}
+
+Problem \#634 (\$25) reads: ``Find all $n$ such that there is at least one triangle which can be cut
+into $n$ congruent triangles''~\cite{erdosproblems}. The page adds that perhaps no prime of the form
+$4n+3$ has this property, and that the case $n=19$ is open. Every $n$ of the forms $m^2$, $2m^2$,
+$3m^2$, $6m^2$ and $m^2+l^2$ is known to occur, and Beeson had excluded $7$ and~$11$.
+
+\subsection{The claimed proofs and their scope}
+
+Two proof claims are filed~\cite{forum634}, with no comments on either:
+\begin{itemize}
+\item R.~J.~George, 17 July 2026~\cite{george634}, which calls itself a partial solution, with a
+Lean repository.
+\item Jan Philipp Harries, 24 July 2026~\cite{harries634v1}, written with GPT-5.6 Pro and checked
+with Claude. A version~2 (25 October 2026)~\cite{harries634v2}, written with further help from
+Claude models, replaces it. The forum still links to version~1.
+\end{itemize}
+Both claim the \textbf{prime case only}: for a prime $p$, some triangle can be cut into $p$
+congruent triangles if and only if $p=2$, $p=3$ or $p\equiv1\pmod4$. Harries' Theorem~1 is the
+hard direction: no triangle can be cut into $p$ congruent triangles for a prime $p>3$,
+$p\equiv3\pmod4$, so in particular not into~19. Neither claim says anything about composite $n$, and
+the problem as stated (``find all $n$'') remains open. The full check and the blind check agree on
+this; the blind check made it the headline, and so do we.
+
+\subsection{Verdict}
+
+\begin{itemize}
+\item \textbf{Harries, version~2: correct for the prime case, given its imported theorems.} The full
+check read every step, including the appendix, and found no gap. The blind check read everything
+except the long run lemma of the appendix and also found no error, and calls the paper correct
+``relative to imported preprint results''. The imported theorems are used as black boxes; four of
+them are unrefereed preprints (\S\ref{sec:634imports}).
+\item \textbf{Harries, version~1: incomplete.} It imports two results that have since gone: Beeson's
+theorem that no isosceles triangle has a prime tiling (withdrawn 24 September
+2026~\cite{beesonprime}), and Beeson's claim that $N$ is never prime when $3\alpha+2\beta=\pi$
+(retracted for two of five shapes in version~4 of~\cite{beeson2229}). Harries says the same in
+version~2.
+\item \textbf{George: incomplete as written.} His general prime theorem cites the same retracted
+claims for all five $3\alpha+2\beta=\pi$ shapes. His $N=19$ case is repairable with Harries'
+residue lemma (19 is neither $2k^2-m^2$ nor $3k^2-m^2$), but as written it still rests on the
+retracted theorems. His Lean is conditional: its main theorems take the needed geometric
+classification as a hypothesis.
+\end{itemize}
+In short: the prime case of \#634, and with it the question about 19, is settled by Harries'
+version~2 if its imports hold; the problem as a whole is not.
+
+\subsection{Step-by-step check of version 2}
+
+Numbers are those printed in the version-2 PDF.
+
+\paragraph{1. Tools (\S3).} Lemma~12 (boundary decomposition) and Lemma~14 (boundary character:
+the sum over tiles of a character-weighted boundary value equals that of the target) are proved
+carefully for tilings that need not be edge-to-edge. Lemma~13 is the standard algebraic-integer
+fact. \ok
+
+\paragraph{2. Tiles with a $2\pi/3$ angle (\S4).} Lemma~16: for the four scalene shapes, the side
+vectors and counts $3m^2(a+2b)(a+b)$, $m^2(2a+b)(a+b)$, $m^2(a+b)/b$, $m^2(a+2b)(2a+b)$ were
+recomputed; three are products of two factors above~1, and the fourth is prime only if $p=a+b$,
+which forces $c=a$ or $c=b$, impossible. Lemma~17 is the new boundary-character argument: the
+evaluation $z\mapsto-dc^{-1}$ into $\Z/3ab\Z$ kills both generators, and the identity
+$(a-b)(a+2b)+c^2+(a-b)^2=3a^2$ gives $b\mid k$, so the count $m^2b(a+2b)$ is composite (and
+$m^2ab$ in the equilateral case). The paper's example $(39,16,49)$, where the count formula alone
+would allow the prime $71$, checks out. \ok
+
+\paragraph{3. Tiles with $3\alpha+2\beta=\pi$ (\S5).} The tile is $(mk,k^2-m^2,k^2)$ with
+$\sin(\alpha/2)=m/2k$ (Lemma~19). The counts are $j^2h$, $j^2g$, $j^2hg$ with $h=2k^2-m^2$,
+$g=3k^2-m^2$ and integer $j$ (Lemma~21). An odd $h$ is $\pm1\bmod8$ and $g\not\equiv1\bmod3$, so a
+prime count $\equiv3\pmod4$ is $7\bmod8$ or $11\bmod12$, never $19\bmod24$ (Lemma~23). Lemma~24
+(shape $(\alpha+\beta,\alpha+\beta,\alpha)$) uses an angle count: $n$ angles $\gamma$ would need
+$n$ distinct points but only $n-1$ are available; the paper's tile $(90,19,100)$ shows this step is
+needed even for~19. Lemma~26: a prime count is a sum of two squares. Corollary~28: only two shapes
+at scale one survive, with $p\equiv7\bmod8$ or $p\equiv11\bmod12$. \ok
+
+\paragraph{4. Main proof (\S6).} Equilateral targets: five tile kinds, each excluded. Isosceles
+targets: the seven lines of Beeson's classification, each excluded, one of them by the
+Beeson--Ro\c{s}u scale-one theorem. Reptile counts $M^2$, $M^2+K^2$, $3M^2$ are never a prime
+$\equiv3\pmod4$ above~3. Scalene targets with commensurable tiles reduce to reptilings; the rest
+fall into Laczkovich's Groups~1 and~2, handled by \S\S4--5. For $p\equiv19\pmod{24}$, including
+$p=19$, Corollary~28 already excludes both surviving shapes, so the scale-one theorem is not needed
+(Theorem~3). \ok
+
+\paragraph{5. Appendix A (self-contained proof of the Beeson--Ro\c{s}u scale-one theorem).} Needed
+only for $p\equiv7,11,23\pmod{24}$. The full check followed the angle facts, the lattice and edge
+decompositions (also brute-forced for $k\le25$), the pigeonhole lemma, the run lemma (Claims~0--3
+and the induction) and the two final targets, and found no gap. The blind check read all of it
+except the run lemma and the doubly-stopped-run lemma, which it found coherent but did not check
+line by line. So the run lemma has one reader, not two; it mirrors Beeson and Ro\c{s}u's own
+argument~\cite{beesonrosu}, which they report as formalised in Lean. \ok
+
+\subsection{Imported theorems}\label{sec:634imports}
+
+Version~2 rests on the following, used as black boxes and not re-proved by us. We compared each
+statement with the cited version and with the newest arXiv version (several were revised after 25
+October 2026): all still say what Harries uses, none is withdrawn, and theorem numbers are
+unchanged. In Beeson's equilateral paper, Theorem~3 dropped its part~(i) in version~4; Harries uses
+only part~(ii).
+\begin{itemize}
+\item \emph{Refereed:} Laczkovich's classifications~\cite{laczkovich1995,laczkovich2012} (Laczkovich
+1995 was behind a paywall, so we compared three independent restatements, which agree);
+Snover--Waiveris--Williams on reptiles~\cite{sww1991}; Beeson's isosceles paper~\cite{beesoniso}
+(accepted by \emph{Integers}), for the isosceles classification and two non-primality results.
+\item \emph{Unrefereed preprints:} Beeson--Zhang's rationality theorem for $2\pi/3$
+tiles~\cite{beesonzhang}; Beeson's rationality theorem for $3\alpha+2\beta=\pi$ (Theorem~9 of
+version~4 of~\cite{beeson2229}, new in September 2026, and needed even for $p=19$, so the weakest
+import); Beeson's equilateral Theorem~3~\cite{beesonequi}; and the restatement of Laczkovich in the
+\#633 paper~\cite{blz633}.
+\end{itemize}
+
+\subsection{Numerical checks}
+
+Our own script, written from the paper's statements without running the author's: all 104 primitive
+$2\pi/3$ triples with $a,b\le300$ (side vectors, counts, primitivity); the character criterion
+``$\eps=0$ iff $b\mid k$'' for every $k\le3ab$; no primitive triple with $a+b=p$ for the 1{,}135
+primes $p\equiv3\bmod4$ below $20{,}000$; the Group-1 parametrisation, counts and primitivity for
+coprime $m<k\le60$; Lemmas~24 and~26 on all prime instances with $k\le60$; the residue facts up to
+$20{,}000$ (and every prime $7\bmod8$ or $11\bmod12$ does have the relevant form, so the congruences
+cannot replace the appendix, as the paper says); and consistency with the known tilings $28$, $44$,
+$63$, $88$, $99$ and $143$. The blind check ran the author's two scripts, which pass. A
+supplementary check in the paper on six exact tilings cannot be reproduced, since the tilings are
+not in the repository.
+
+\subsection{Lean status}
+
+Harries' Lean formalises only the integer arithmetic and case analysis, with the geometry and all
+imports as hypotheses; George's Lean is conditional in the same way. Neither is a formal proof of
+the prime case, and we did not build them. Two full formal developments of the prime case exist
+independently of these claims, by Beeson and Ro\c{s}u~\cite{beesonrosu} and by
+Bonfioli~\cite{bonfioli634}; both say nobody outside their projects has audited them, and we did not
+build them. Building one would be the strongest next check.
+
+\subsection{Caveats}
+
+The verdict is about the prime case only. The proof depends on unrefereed preprints. Claude models
+helped write and check version~2, so our Claude-based checks are less independent here than
+elsewhere. The forum link points to the incomplete version~1.
+
+%======================================================================
+\section{Problem \#1016: minimal pancyclic graphs}\label{sec:1016}
+
+\subsection{The problem}
+
+Let $n+h(n)$ be the least number of edges of an $n$-vertex graph with cycles of every length
+$3,\dots,n$. Bondy~\cite{bondy1971} stated $\log_2(n-1)-1\le h(n)\le\log_2n+\lstar n+O(1)$
+without proof; the upper bound is in George--Khodkar--Wallis~\cite{gkw2016}. Erd\H{o}s asked whether
+$h(n)\ge\log_2n+\lstar n-O(1)$, and could not show even $h(n)-\log_2n\to\infty$. The site also
+asks to estimate~$h(n)$.
+
+\subsection{The claimed proof}
+
+``KNT'', with GPT-6 Astra, filed a claim on 24 September 2026~\cite{forum1016}. The claim's summary
+describes an earlier, roughly 40-page version, now archived; we checked the current 9-page paper
+(PDF of 2 October 2026) and the Lean development at commit \texttt{a38913e}~\cite{knt1016}. No human
+check exists on the forum or on Erd\H{o}s Problem a Day.
+
+\subsection{Verdict}
+
+\textbf{Correct.} The paper proves
+\[
+  \log_2n+\lstar n-A\le h(n)\le\lfloor\log_2n\rfloor+\lstar n+1\qquad(n\ge3),
+\]
+so $h(n)=\log_2n+\lstar n+O(1)$. This answers both questions and estimates $h(n)$ up to an additive
+constant. Both checks found no mathematical gap. The paper is very compressed, and the full check
+wrote out each step the paper sketches. The Lean statement is faithful (audited by hand; there is
+no Formal Conjectures statement), but we could not rebuild it.
+
+\subsection{Step-by-step check}
+
+\paragraph{1. Second moment (2.1).} $P(Z=0)\le1-\mu/(2\mu+K)=\frac12+K/(4\mu+2K)$. \ok
+
+\paragraph{2. Zero-cut identity (2.2) and Lemma 2.1.} For two regions with $\ell$ links, the
+probability that both cuts are zero is $2^{\ell-1}$ times the product of the separate probabilities,
+for $\xi$ uniform on the cycle space. Both checks derived this by counting independent parity
+constraints; it needs $\ell\ge1$, which is where connectivity is used. A region with cut $d$ has
+fewer than $d$ ``exceptional'' partners ($\ell\ge3$), by a branch count in a pruned forest. \ok
+
+\paragraph{3. Degree reduction (\S3.1).} Vertex splitting gives a cycle-space bijection; a forest
+stays a forest when the splitting trees are added back, so the forest probability can only grow;
+pruning and suppressing vertices preserve the law. \ok
+
+\paragraph{4. Short cycles and girth (\S3.2).} Either many short cycles give the bound via
+Corollary~2.2, or a maximal packing leaves a subgraph of large girth with few deficient vertices. \ok
+
+\paragraph{5. Cycle weight (\S3.3).} With $M(t)=t^2I-tA+\Delta-I$: $M(2)\succeq0$ and
+$\mathbf1^{\mathsf T}M(t)\mathbf1$ has roots $1$ and $2-d_J/v$, so some $M(t)$ with
+$t\in[2-d_J/v,2]$ is singular, and $f(i,j)=tu_j-u_i$ is an eigenvector of the nonbacktracking
+matrix with eigenvalue~$t$. Nonreal eigenvalues have modulus at most $\sqrt2$, by the standard
+Ihara--Bass correspondence~\cite{bass1992,kotanisunada2000}. The trace bound gives total cycle weight
+$(1/8+o(1))\ln y$. The non-simple walks are controlled by an injective encoding that the paper
+states in two sentences and the full check wrote out. \ok
+
+\paragraph{6. Indicators and the link bound (\S\S3.4--3.5).} At cubic vertices ``$C$ is a component
+of $\xi$'' is the affine condition $\xi\supseteq E(C)$. The correlation identity holds even when the
+region spanned by $C$ has chords, because the inner factor cancels. Two disjoint short cycles are
+linked by at most $c+o(x)$ components. \ok
+
+\paragraph{7. Second moment and the forest estimate (\S3.6).} Exceptional pairs contribute $o(a_C)$,
+so $EZ^2\le2\mu^2+(1+o(1))\mu$ and $P\le\frac12+(2+o(1))/\ln y\approx\frac12+2.9/z<\frac12+20/z$,
+a comparison the paper leaves implicit. \ok
+
+\paragraph{8. Near-halving and iteration (\S4, Corollary 4.2).} The greedy witness, the length
+counts and the hypotheses of the forest estimate all check, giving
+$\Phi(2^{256R})\le(\frac12+20/\log^{(2)}R)\Phi(R)+2^{2-R}$. Iterating gives $\Phi(R_j)=O(2^{-j})$
+and, since a pancyclic graph is Hamiltonian and so connected, the lower bound. \ok
+
+\paragraph{9. Construction (Proposition 5.1).} Binary subset sums of shortcut chords plus repeated
+low chords give the upper bound. \ok
+
+\subsection{Minor points}
+
+None affects correctness. (a) Several steps (the zero-cut identity, the branch count, the forest
+lift, the walk encoding, the final $2.9/z<20/z$) are one sentence each; a referee would ask for
+them to be written out. (b) The identity (2.2) needs $\ell\ge1$, which the paper does not say. (c)
+In (3.5) the region spanned by a cycle can contain chords; the argument still works, but the paper
+does not flag it. (d) Proposition~5.1 allows ``one additional chord'' without saying where it goes
+(blind check). In the full check's runs the extra chord was never needed; the bound holds either
+way. (e) The forum claim's summary describes the archived long version.
+
+\subsection{Numerical checks}
+
+In exact arithmetic: the zero-cut ratio $2^{\ell-1}$ on 1{,}573 region pairs (and about 3{,}000
+graphs in the blind check), with no failure; Lemma~2.1 on 1{,}495 regions; the eigenvector
+construction and the $\sqrt2$ bound on 200 random subcubic graphs (residual at most
+$1.2\times10^{-14}$); the correlation identity (3.5) on 3{,}930 disjoint cycle pairs in random cubic
+graphs. The construction is pancyclic with excess at most $\lfloor\log_2n\rfloor+\lstar n+1$ for
+every $n\le6{,}000$ and at the boundary values up to $n=32{,}783$ (and $n\le298$ in the blind
+check).
+
+\subsection{Lean status}
+
+The top-level theorem \texttt{Erdos1016.mainTheorem : Problem1016.MainTheorem} states: there are
+real $A_-,A_+$ with $\log_2n+\lstar n-A_-\le h(n)\le\log_2n+\lstar n+A_+$ for all $n\ge3$, where
+$h(n)$ is the least edge excess over pancyclic simple graphs on \texttt{Fin n}, cycles are Mathlib's
+\texttt{Walk.IsCycle}, and $\lstar$ is defined honestly by an exponential tower. Both checks read
+this by hand and found it faithful: the candidate set is non-empty (the complete graph is proved
+pancyclic), natural-number subtraction cannot truncate, and the statement is two-sided. Static
+search of all 246 modules found no \texttt{sorry}, \texttt{axiom}, \texttt{native\_decide} or
+custom syntax. \textbf{We did not rebuild it}: our session's tool permissions blocked installing
+the Lean 4.19.0 toolchain and Mathlib cache, and we could not open the authors' CI run. The formal
+evidence is therefore our reading plus the authors' report.
+
+\subsection{Caveats}
+
+Lean not rebuilt by us. We did not check novelty beyond the site's references, and did not recheck
+Ihara--Bass, of which only the standard nonreal-eigenvalue consequence is used.
+
+%======================================================================
+\section{Problem \#1095: the Ecklund--Erd\H{o}s--Selfridge function}\label{sec:1095}
+
+\subsection{The problem}
+
+For $k\ge2$ let $g(k)>k+1$ be the least $n$ such that every prime factor of $\binom nk$ exceeds
+$k$. Ecklund, Erd\H{o}s and Selfridge~\cite{ees1974} proved $k^{1+c}<g(k)\le\exp((1+o(1))k)$ and
+conjectured $g(k)<L_k=\operatorname{lcm}(1,\dots,k)$ for large $k$ (on the forum, for all $k\ge7$).
+The site's problem is ``Estimate $g(k)$'', and it records this conjecture, the conjectured order
+$\log g(k)\asymp k/\log k$, and conjectures on $g(k+1)/g(k)$~\cite{erdosproblems}.
+
+\subsection{The claimed proof}
+
+Ethan Yang (University of Michigan) posted an 8-page paper and a Lean development on 26 September
+2026~\cite{forum1095,yang1095}. The paper discloses that GPT-6 Astra wrote the proof, GPT-5.6 Sol
+wrote the Lean, and the author did not check the proof by hand. The one forum comment says
+explicitly that it is not a correctness verdict.
+
+\subsection{Verdict}
+
+\textbf{Correct, for what it claims:} there is $K$ with $g(k)<L_k$ for all $k\ge K$. Both checks
+found no gap. This settles the eventual form of the Ecklund--Erd\H{o}s--Selfridge lcm conjecture.
+It does \emph{not} settle the problem's ``estimate $g(k)$'': the order of magnitude of $g(k)$, the
+ratio conjectures and the form ``for all $k\ge7$'' remain open, as the paper itself says. The proof
+gives no explicit $K$, and its own inequalities need at least $k\ge2\cdot10^{18}$. The Lean proof
+builds with standard axioms, and our own restatement follows from it.
+
+\subsection{Step-by-step check}
+
+Let $\eps=1/1000$, $y=\eps^2k$, $T=\lfloor e^{\eps k/2}\rfloor$,
+$M=L_k\prod_{p\le y}p\big/\prod_{(1-\eps)k<p\le k}p$, and candidates $n=Mt-1$, $1\le t\le T$.
+
+\paragraph{1. Valuations and size (Lemma 2.1).} Once $y^2>2k$ the valuations are as claimed, and
+the prime number theorem at fixed multiples of $k$ gives $\log(M/L_k)=(\eps^2-\eps)k+o(k)$. So
+$k+1<n<MT<L_k$. \ok
+
+\paragraph{2. Local conditions (Lucas, Lemma 3.1).} Small primes never divide $\binom nk$, because
+$n\equiv-1\pmod{p^{a_p+1}}$. A middle prime $y<p\le(1-\eps)k$ forbids $\lfloor k/p\rfloor$ classes
+mod $p$, so $\delta_p\le k/p^2$. A removed prime $p>(1-\eps)k$ forbids $b_p=pv+p-v$ classes mod
+$p^2$ (we checked the algebra), so $\delta_p\le2\eps$. \ok
+
+\paragraph{3. Total density (Proposition 3.2).} The middle sum is at most $2/(\eps^4\log k)$ and
+the removed sum at most $4\eps^2k/\log k$, so $\lambda\le A=5\eps^2k/\log k$. \ok
+
+\paragraph{4. Finite sieve (Lemma 4.1).} Truncated inclusion--exclusion at odd depth $J$, a CRT
+discrepancy bound valid even when the modulus exceeds $T$, comparison with the independent model,
+and $\log(1-x)\ge-2x$ on $[0,1/2]$. \ok
+
+\paragraph{5. A survivor (\S5).} With $J$ the least odd integer $\ge10A$, the truncation term is at
+most $e^{-10A}$ (since $e/10<e^{-1}$), the main term is at least $\frac14\exp(\eps k/2-2A)$, and the
+error is $\exp(150\eps^2k+7\log k)$. Since $150\eps^2<\eps/2$ the main term wins for large $k$. \ok
+
+\noindent The proof uses only the prime number theorem at proportional scales and Lucas's
+theorem; the other citations are background.
+
+\subsection{Minor points}
+
+The threshold is ineffective and huge, which the paper says. Section~1.2 writes
+$T=\exp(\eps k/2+o(1))$, true but loose.
+
+\subsection{Numerical checks}
+
+Brute-force $g(k)$ for $2\le k\le40$ matches OEIS A003458; $g(k)<L_k$ for $7\le k\le40$ and fails
+exactly at $k=2,3,6$. With a toy $\eps=0.3$ and $k\in\{300,500,800,1200\}$, using Kummer's carry
+criterion (independent of Lucas), the valuations, the exact forbidden counts, the small-prime claim
+and the whole construction check out; at $k=1200$ the first surviving $t$ is $258{,}835$ and
+$\log_{10}(L_k/n)\approx102$. The blind check found 0 mismatches in 533{,}822 residue predictions
+whenever $p^2>k$, the regime the paper assumes.
+
+\subsection{Lean}
+
+We built commit \texttt{e06b3e6} from scratch with Lean 4.27.0 (7{,}925 jobs). The only warnings
+are two \texttt{sorry}s in a prime-number-theorem dependency, outside the proof's dependency
+closure; \texttt{erdos1095\_main} and \texttt{erdos1095\_target} use standard axioms. The author's
+$g$ is copied from Formal Conjectures, which has no statement of the lcm conjecture itself. One
+subtlety: ``$g(k)<L_k$'' alone would hold vacuously if the defining set were empty, since Lean's
+infimum of the empty set is~0; the author also proves an explicit-witness form, which rules this
+out. Our own restatement uses its own $L_k$, defines admissibility by ``no prime $p\le k$ divides
+$\binom nk$'', proves the defining set non-empty for large $k$, and shows our $g$ and $L_k$ agree
+with the author's. All of it uses standard axioms.
+
+\subsection{Caveats}
+
+Eventual and ineffective; ``estimate $g(k)$'' remains open. We could not open the 1974 and 1993
+papers (publisher access refused) and took the conjecture's wording from the site.
+
+%======================================================================
+\section{Limitations}\label{sec:limits}
+
+\begin{enumerate}
+\item \textbf{AI checks.} All checks were done by AI models under the author's direction
+(\S\ref{sec:methods}). The blind checks are independent of the full checks in what they saw, not in
+how they reason. For \#634 the claimed proof was itself checked during writing by models of the same
+family. Agreement is evidence, not a substitute for a referee.
+\item \textbf{Not refereed.} No person other than the author has checked these verifications.
+\item \textbf{Imported theorems not re-proved.} For \#634 the proof rests on Laczkovich's
+classification and on four unrefereed preprints, which we compared but did not re-prove. Ramanujan's
+1919 paper (\#306) and the 1974 Ecklund--Erd\H{o}s--Selfridge paper (\#1095) were not read in the
+original.
+\item \textbf{Lean.} We did not rebuild the \#1016 development or any \#634 development, did not
+rebuild Mathlib from source, and did not run a checker independent of Lean's own kernel. We did not
+read the proof bodies of the Lean developments line by line; we audited statements, axioms and
+escape hatches.
+\item \textbf{Earlier versions.} For \#260 we read version~4 by hand and rely on Lean for versions
+2--3; we did not check Tang's \#306 development.
+\item \textbf{Literature.} Our searches for earlier or parallel proofs were brief.
+\end{enumerate}
+
+%======================================================================
+\section{Credits, AI use and availability}\label{sec:credits}
+
+\paragraph{Credits.} The proofs checked here are by Tokengrinder with GPT-6 Astra (\#252); Han Wang,
+with J.~M.~Grau Ribas on the first version and a simplification by Stijn Cambie (\#260); Shisheng Li,
+building on Yuren Tang's framework (\#306); Shouqiao Wang with GPT-5.6 Sol (\#486); Jan Philipp
+Harries and R.~J.~George (\#634); KNT with GPT-6 Astra (\#1016); and Ethan Yang with GPT-6 Astra and
+GPT-5.6 Sol (\#1095). The \#634 work rests on theorems of Laczkovich, Snover, Waiveris and Williams,
+Beeson, Zhang and Ro\c{s}u. Thomas Bloom maintains the Erd\H{o}s problems site; Terence Tao and others
+maintain the record of AI contributions; the Formal Conjectures project provided formal statements;
+the Pilus project replayed the \#486 Lean proof; Erd\H{o}s Problem a Day tracks which claims have
+been read.
+
+\paragraph{AI use.} The checks, the numerical programs, the Lean bridges and the first draft of this
+note were produced with Claude Code (Anthropic) under the author's direction. I have reviewed the
+result.
+
+\paragraph{Availability.} The check reports, programs, outputs and Lean files are available from the
+author on request, at \href{mailto:support@longlight.games}{\texttt{support@longlight.games}}.
+
+\bibliographystyle{plain}
+\begingroup\sloppy
+\bibliography{kelbo-2026-erdos-verifications-vol2}
+\endgroup
+
+\end{document}
