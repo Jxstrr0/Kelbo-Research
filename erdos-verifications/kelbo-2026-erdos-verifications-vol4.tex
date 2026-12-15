@@ -1,0 +1,970 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\hypersetup{
+  pdftitle={Five AI-assisted proofs on Erdos problems, volume 4: verifications of Problems 786, 1002, 1039, 1040 and 1070},
+  pdfauthor={Kelbo},
+  pdfsubject={Verification of AI-assisted proofs of Erdos problems},
+  pdfkeywords={Erdos problems, verification, AI-assisted mathematics, Lean, multiplicative sets, Cauchy law, continued fractions, polynomial lemniscates, logarithmic capacity, unit-distance graphs, fractional chromatic number},
+  pdfcreator={LaTeX with hyperref}
+}
+
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0.2em}
+\setlist{itemsep=0.25em,topsep=0.3em}
+
+\newtcolorbox{summarybox}[1]{enhanced,breakable,colback=white,colframe=black!75,
+  coltitle=white,fonttitle=\bfseries,title={#1},boxrule=0.6pt,arc=1.5mm,
+  left=2.5mm,right=2.5mm,top=1.5mm,bottom=1.5mm}
+\newtcolorbox{checkbox}{enhanced,breakable,colback=black!4,colframe=black!4,
+  boxrule=0pt,arc=1.5mm,left=2.5mm,right=2.5mm,top=1.5mm,bottom=1.5mm,
+  borderline west={0pt}{0pt}{black!4}}
+
+\newtheorem{theorem}{Theorem}[section]
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ok}{\hfill$\checkmark$}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\D}{\mathbb D}
+\newcommand{\Leb}{\operatorname{Leb}}
+\newcommand{\chif}{\chi_{\mathrm f}}
+\newcommand{\chigf}{\chi_{\mathrm{gf}}}
+\newcommand{\stdax}{\texttt{[propext, Classical.choice, Quot.sound]}}
+
+\title{Five AI-assisted proofs on Erd\H{o}s problems, volume 4:\\
+verifications of Problems \#786, \#1002, \#1039, \#1040 and \#1070}
+\author{Kelbo\\[0.2em]
+  {\small Independent}\\
+  {\small\href{mailto:support@longlight.games}{\texttt{support@longlight.games}}}\\[0.3em]
+  {\small\itshape 15 December 2026. Not refereed; checked with assistance from Claude (Anthropic), see \S\ref{sec:methods}.}\\
+  {\small\itshape Volumes~1--3~\cite{kelbovol3,kelbovol1,kelbovol2} covered seventeen other problems.}}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{summarybox}{Summary}
+This note continues~\cite{kelbovol3,kelbovol1,kelbovol2}. We checked the proofs claimed for five
+more problems on Thomas Bloom's Erd\H{o}s problems site~\cite{erdosproblems}. All were written
+with substantial help from AI systems, and none had a public human check on the site's forum or on
+Erd\H{o}s Problem a Day as of 15 December 2026. For \#1002 we later found an earlier third-party
+audit elsewhere (\S\ref{sec:1002}).
+
+\medskip
+\noindent{\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\# & claimed proof & verdict & formal (Lean) status \\
+\midrule
+786 & S.~Li, with GPT and Claude (September 2026); D.~Gessel with GPT-6 Astra (September 2026) &
+  \textbf{correct}, for products of distinct elements: both questions have answer \emph{no}
+  (Li); Gessel proves density at most $7/8$, which answers the first &
+  Li's statement matches Formal Conjectures word for word; not built by us \\
+1002 & S.~Kwon with GPT-5.6 Sol Pro (July, revised August 2026); S.~Wang with GPT-5.6 Sol (July
+  2026) &
+  \textbf{correct}: $S_n(\alpha)/\log n$ tends to the Cauchy law of scale $1/(2\pi)$. Kwon checked
+  in full, Wang in part. An earlier audit by Mian and Siddique exists &
+  Wang's Lean was built from source by Mian and Siddique, not by us; Kwon's Lean statement audited \\
+1039 & Y.~Geng and D.~Qiu with ChatGPT, arXiv:2609.06461v1 (September 2026) &
+  \textbf{correct}: $nR_n\to\pi/2$, the sharp constant &
+  statement audited and faithful; not built by us \\
+1040 & I.~Tzachristas, arXiv:2609.06050v1; D.~Gessel; shlummi; K.~Kitamura (Lean only); all
+  September 2026 &
+  \textbf{correct}: $\mu(F)=0$ whenever the transfinite diameter is at least $1$ &
+  three Lean statements audited and faithful; none built by us \\
+1070 & \'A.~D\'ucz and D.~Varga, arXiv:2606.28157v1 (June 2026), with GPT-5.5 for code &
+  \textbf{correct}: some unit-distance graph has independence ratio below $1/4$ &
+  certificate re-checked by our own exact program; Lean audited, not built \\
+\bottomrule
+\end{tabularx}}
+
+\medskip
+\textbf{How.} As in volumes 1--3, each problem had a full check and a separate fully blind check:
+a fresh Claude session given only the original sources, with no access to the first check, its verdict
+or our notes. All ten checks agree on the verdicts above. For \#1070 we wrote our own exact
+checker for the computer certificate that the proof rests on.
+
+\textbf{Caveats} (each is stated in its own section):
+\begin{itemize}
+\item We built none of the Lean developments in this volume. We audited their statements by
+reading only.
+\item For \#1002 we read about 25 pages of Wang's paper only at the level of statements, and
+Mian and Siddique checked \#1002 before us.
+\item \#1070 uses two theorems from an unrefereed preprint, which we re-derived.
+\item No person other than the author has checked these verifications.
+\end{itemize}
+\end{summarybox}
+
+\begin{checkbox}
+\textbf{What a reader should check.} For each problem the section ``Step-by-step check'' follows
+the claimed proof in order. The places that most deserve a second human reader are:
+\begin{itemize}
+\item the canonical $Q$-part coupling in Li's Lemma~8 for \#786 (\S\ref{sec:786});
+\item the resonance-scale estimates in Kwon's \S4 for \#1002 (\S\ref{sec:1002});
+\item the exponential-tangent argument in Geng and Qiu's Theorem~6.2 for \#1039
+(\S\ref{sec:1039});
+\item the realisation of a separating function by a signed measure in Tzachristas' Lemma~4.1 for
+\#1040 (\S\ref{sec:1040}).
+\end{itemize}
+For \#1070 the weight is in the certificate, and our checker is short enough to read
+(\S\ref{sec:1070}).
+\textbf{Status:} not refereed.
+\end{checkbox}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+
+The Erd\H{o}s problems site~\cite{erdosproblems} collects about a thousand problems of Paul
+Erd\H{o}s. Since spring 2026 many proofs of problems listed as open have been posted on its forum,
+written in large part by AI systems~\cite{taowiki}. Volumes~1 to~3 of this
+note~\cite{kelbovol3,kelbovol1,kelbovol2} reported checks of seventeen of them. This volume
+reports five more.
+
+We chose problems whose proofs are short enough to read in full and where a clear verdict was
+likely. Before starting, we re-read each forum thread and the matching page of Erd\H{o}s Problem a
+Day~\cite{epad}, to avoid duplicating someone else's work. None of the forum claims had a comment
+checking the mathematics. Erd\H{o}s Problem a Day had skipped \#1002, \#1039 and \#1070, and for
+\#786 and \#1040 had made only partial attempts of its own, without reviewing the claims. Posting
+on the site's forum has been suspended since October 2026. One search was not thorough enough: for
+\#1002 a third-party audit published on GitHub in August 2026~\cite{millennium1002} predates ours,
+and we found it only while checking Kwon's acknowledgements. We report it in \S\ref{sec:1002} and
+count our check of \#1002 as a confirmation.
+
+For each problem we give the statement and how we read it, the claimed proofs and their sources,
+the verdict, a step-by-step check, numerical checks, the formal status, the slips we found, the
+blind check and the caveats. Section~\ref{sec:methods} explains how the checks were done and
+Section~\ref{sec:limits} lists the limitations that apply to all of them.
+
+All five verdicts are \emph{correct}, and none of the slips we found affects a proof. Two results
+are especially clean: \#1039 determines the sharp constant $\pi/2$ that Erd\H{o}s, Herzog and
+Piranian identified in 1958, and \#1070 also shows that the fractional chromatic number of the
+plane exceeds~$4$.
+
+%======================================================================
+\section{How the verifications were done}\label{sec:methods}
+
+The verifications were done with assistance from Claude (Anthropic). Each check was carried out by
+Claude working in its own session, under the author's direction. The checks read the claimed proofs, the
+problem statements and the cited papers directly.
+
+\paragraph{The full check.} For each problem one session did a complete check. It fetched the
+statement, forum thread and status, and read the claimed proof line by line. It compared every
+cited theorem with its source where the source could be obtained, ran numerical checks, audited the
+Lean statements, and wrote a report.
+
+\paragraph{The blind check.} For each problem a second, separate session started fresh. It was
+given a folder holding only the original sources: the papers, and for \#786 and \#1040 Gessel's
+Lean files. It fetched the problem statement from the site itself. It had no access to the full
+check, its verdict or the project's notes. It was asked to reach its own verdict, say what it had
+verified directly and what it had inferred, and list any gaps. The folder also held a snapshot of
+the forum thread, which the blind checks were told not to open. The blind checks did not install
+Lean or run any of the authors' code.
+
+\paragraph{Reconciling the two checks.} Where the two checks differed we went back to the source.
+Four cases matter for this note.
+\begin{itemize}
+\item For \#1070 the blind check did not run the certificate, because the authors' own verifier
+loads a pickled data file, which we do not execute. Our checker does not need that file
+(\S\ref{sec:1070}).
+\item For \#1039 and \#1070 some formulas were garbled in the text extracted from the PDFs. We
+compared the rendered pages, which are correct, so these are not reported as slips.
+\item For \#1002 the blind check read only parts of Wang's paper. The full check read more of it
+(\S\ref{sec:1002}), but not all.
+\item The earlier \#1002 audit~\cite{millennium1002} was found by the full check after the blind
+check had finished.
+\end{itemize}
+
+\paragraph{What agreement means.} The full and blind checks agree on every verdict. But all the
+checks were done by Claude, so they are not independent in the way two human
+referees are, and a shared blind spot is possible. The point is sharper where the claimants also used
+Claude: Li thanks Claude for help with the \#786 proof, and shlummi's \#1040 records
+include reports attributed to Claude. The author has read every report and this note and takes
+responsibility for the verdicts. No other person has yet checked these verifications.
+
+\paragraph{Lean.} Unlike volume~2, we built none of the Lean developments in this volume: the
+environment the checks ran in did not allow downloading and compiling third-party Lean code. For
+each development we read the main statement and the definitions it uses, compared them with the
+problem and, where one exists, with the Formal Conjectures file~\cite{formalconjectures}, and
+searched every source file for \texttt{sorry}, \texttt{axiom}, \texttt{native\_decide} and similar
+escape hatches. ``Standard axioms'' below means exactly \stdax; where we report them, they are the
+authors' or a third party's report, not ours.
+
+\paragraph{Numerics.} We ran numerical checks for \#786, \#1002 and \#1039, and a full exact
+re-check of the \#1070 certificate, in Python with exact rational, algebraic or high-precision
+arithmetic. No finite computation proves an asymptotic statement; the point is to catch false
+lemmas, misread definitions and wrong constants. The \#1040 proofs contain no finite computation.
+
+\paragraph{Sources.} Every source was read on 15 December 2026. Commit hashes identify the
+versions we checked.
+
+%======================================================================
+\section{Problem \#786: sets whose equal products have equal length}\label{sec:786}
+
+\subsection{The problem}
+
+Call $A\subseteq\N$ \emph{admissible} if, whenever $S,T\subseteq A$ are finite with
+$\prod_{s\in S}s=\prod_{t\in T}t$, we have $|S|=|T|$. Erd\H{o}s asked: (i) is there, for every
+$\eps>0$, an admissible set of density greater than $1-\eps$; and (ii) does $\{1,\dots,N\}$ always
+contain an admissible subset of size $(1-o(1))N$? See~\cite{erdosproblems} and
+\cite[p.~114]{erdos1980survey}. We read the products as products of \emph{distinct} elements, as
+the Formal Conjectures statement does (\texttt{Set.IsMulCardSet}). The variant in which factors may
+repeat was settled long ago, as Tao and Bloom note on the forum~\cite{forum786}. Known examples
+include the integers $\equiv2\pmod4$ (density $1/4$), Selfridge's sets (density $1/e-\eps$) and
+Tao's construction of size about $0.8285N$. Erd\H{o}s attributes negative answers to Ruzsa, but no
+proof appeared.
+
+\subsection{The claimed proofs}
+
+Two claims, neither with comments~\cite{forum786}.
+\begin{itemize}
+\item Declan Gessel (6 September 2026, GPT-6 Astra with Codex) proves that an admissible set with a
+natural density $\delta$ has $\delta\le7/8$. This is a two-page note with a Lean proof of the
+same statement~\cite{gessel786}.
+\item Shisheng Li (28 September 2026, ``with substantial assistance from AI systems (OpenAI's GPT
+models and Anthropic's Claude)'') answers both questions negatively~\cite{li786}. The 6-page paper
+comes with a Lean development of about 4{,}500 lines. Li cites Gessel.
+\end{itemize}
+
+\subsection{Verdict}
+
+\textbf{Correct.} Both claims are right, for products of distinct elements.
+
+Li proves two theorems.
+\begin{itemize}
+\item Theorem~1: every admissible $A\subseteq\{1,\dots,N\}$ has
+$\sum_{a\in A}1/a\le\frac12\log N+(\log\log N+2)^2$ for $N\ge286$. So an admissible set with a
+natural density has density at most $1/2$, and question~(i) has answer \emph{no}.
+\item Theorem~2: there is an absolute $\eta>0$ (for example $\eta=e^{-5000}$ for
+$N\ge e^{200000}$) with $|A|<(1-\eta)N$ for every admissible $A\subseteq\{1,\dots,N\}$. So
+question~(ii) also has answer \emph{no}.
+\end{itemize}
+Gessel's $7/8$ answers question~(i) first, by a different, shorter argument.
+
+\subsection{Step-by-step check}
+
+\paragraph{Li, Lemma~2 (lifting).} Write $a=q_1\cdots q_t$ with rationals $q_j\ne1$. Suppose each
+$q_j$ has a matching of at least $2t$ pairs $(x,y)$ in $A$ with $y/x=q_j$. At step $j$, the
+integers already used are $a$ and $2(j-1)$ endpoints, $2j-1$ in all. Each lies in at most one pair
+of the matching, so a free pair exists. Then $\{a,x_1,\dots,x_t\}$ and $\{y_1,\dots,y_t\}$ are
+disjoint, have equal products and have sizes $t+1\ne t$. \ok
+
+\paragraph{Lemmas~3 and~4.}
+\begin{itemize}
+\item For fixed $q>1$ the ratio-$q$ graph on $A$ is a union of paths, so taking alternate edges
+gives a matching of at least half the edges.
+\item Packing: for $m\le N$, the divisors of $m$ split into boxes indexed by the $P$-free part.
+Each box can be paired along a coordinate with an odd exponent, or along its first nonzero
+coordinate. Paired divisors differ by one step, so at most $\tau(m)/2$ divisors of $m$ lie in a
+set $S$ that contains no two such divisors.
+\item Summing over $m\le N$ gives $N\sum_{s\in S}1/s\le\frac N2H_N+\frac N2$. \ok
+\end{itemize}
+
+\paragraph{Theorem~1.}
+\begin{itemize}
+\item A prime is \emph{bad} if it has fewer than $4\lfloor\log_2N\rfloor$ pairs. By the lemmas,
+every element of $A$ has a bad prime factor.
+\item Removing the elements $px$ with $p$ bad leaves a set satisfying Lemma~4. The removed part
+has harmonic sum at most $H_{4h-1}\sum_{p\le N}1/p$.
+\item With Rosser and Schoenfeld~\cite{rosserschoenfeld1962},
+$\sum_{p\le N}1/p\le\log\log N+1$ for $N\ge286$, and $H_{4h-1}<\log\log N+3$. This gives the
+stated bound.
+\item Partial summation turns it into density at most $1/2$. \ok
+\end{itemize}
+
+\paragraph{Theorem~2.}
+\begin{itemize}
+\item Lemma~5 (heavy primes, by a second-moment bound) gives $S\le3\delta/(1/16-\delta)^2\le3072\delta$
+for $\delta\le1/32$, with equality at $\delta=1/32$.
+\item Lemma~6 counts smooth numbers using Mertens' theorem with explicit error. We recomputed all
+its constants: $\log(111/110)-2/25^2=0.00585>1/200$, and $\log(3\cdot89600^{112})=1278.2<1400$.
+\item Lemma~7 bounds the $Q$-part by Markov's inequality.
+\item Lemma~8 is the new idea: a coupling $z=k_Q(z)\cdot u$ through the full $Q$-smooth part of
+$z$, so that each $b$ is reached through one $m$ only. This yields a matching of
+$pk/m$-pairs of size at least $N^{57/64}/4$. We checked the three failure probabilities
+($\le1/10$, $<1/8$, $\le8e^{-3600}$) and the averaging over at most $y^{40}$ values of $k$.
+\item Lemma~9 bounds the word length of a rich ratio by $16(\log p)^2$, by induction.
+\item Step~7 combines these: a smooth $a\in A$ with a short word gives, by Lemma~2, a violation
+of admissibility. \ok
+\end{itemize}
+
+\paragraph{Gessel.}
+\begin{itemize}
+\item Every element of an admissible set has a bad prime factor $p$, meaning that
+$A\cap pA$ is finite. The proof is the lifting argument with infinitely many choices.
+\item If $C(N)\ge7N/8$ eventually, there is a finite set $S$ of bad primes with
+$\lambda=\sum_{p\in S}1/p\in[1/2,1]$.
+\item The counting inequality $3\sum|F_p|\le2|U|+\sum_{p,q}|F_p\cap F_q|$ holds element by
+element, because $3r\le2+r^2$ for $r\ge1$.
+\item With $F_p=pA\cap[1,N]$ this gives $N(\lambda-\frac12)(\frac98-\lambda)+\frac{5N}{16}\le2K$.
+We expanded the identity by hand. It is impossible for large $N$. \ok
+\end{itemize}
+
+\subsection{Numerical checks}
+
+Every explicit constant in Li's paper (Theorem~1, Lemmas~5--8, Step~7) was recomputed with 50-digit
+arithmetic; all inequalities hold, most with a wide margin.
+
+\subsection{Lean}
+
+In Li's development, the file \texttt{Statement.lean} defines \texttt{Set.IsMulCardSet},
+\texttt{PartIStatement} and \texttt{PartIIStatement}. These match the bodies of \texttt{erdos\_786.parts.i} and
+\texttt{.parts.ii} in the live Formal Conjectures file character for character, and
+\texttt{Final.lean} resolves both answers to \texttt{False}. We read \texttt{Reduction.lean}, which
+derives both statements from the main counting theorem; it is correct, including the shift from
+$[1,N]$ to the \texttt{Icc 1 (N+1)} used by Formal Conjectures. A text scan found no escape hatches.
+Gessel's \texttt{proof} unfolds to the negation of the Formal Conjectures part~(i) body. Neither
+development was built by us; both authors report standard axioms.
+
+\subsection{Errata and minor points}
+
+None affects correctness.
+\begin{itemize}
+\item In Li's Lemma~8 and Step~7, ``at most $pkS$ (resp.\ $NS$) are divisible by a heavy prime''
+ignores a $+1$ rounding per prime. It still holds, because $\sum_h(pk/(2h)+1)\le pkS/2+yS\le pkS$
+when $pk\ge2y$.
+\item Li quotes Rosser and Schoenfeld in a combined two-sided form; that is correct as used.
+\item One interval for $m$ is written once as $[pk/2,pk]$ and once as $[pk/2,pk)$. This is
+harmless, because $pk$ is not $Q$-smooth.
+\end{itemize}
+
+\subsection{Blind check}
+
+The blind check reached the same verdict for both claims. It found the same rounding point and the
+interval notation, and noted, as we do, that Gessel's bound needs the natural density to exist.
+
+\subsection{Caveats}
+
+Gessel's $7/8$ is for sets with a natural density, and says nothing about upper density. We did
+not re-run Li's small-$N$ computations, which the proof does not use.
+
+%======================================================================
+\section{Problem \#1002: the sawtooth sum at a fixed starting point}\label{sec:1002}
+
+\subsection{The problem}
+
+For $0<\alpha<1$ let
+\[
+  f(\alpha,n)=\frac1{\log n}\sum_{k=1}^n\Bigl(\frac12-\{\alpha k\}\Bigr).
+\]
+Does $f(\alpha,n)$ have an asymptotic distribution function $g$, so that
+$\Leb\{\alpha\in(0,1):f(\alpha,n)\le c\}\to g(c)$ for every~$c$~\cite{erdos1964,erdosproblems}?
+Kesten~\cite{kesten1960} proved a Cauchy limit when the starting point is also random, and
+Dolgopyat and Sarig~\cite{dolgopyatsarig2020} proved a Cauchy limit when the time is random. The
+fixed-start, fixed-time question stayed open.
+
+\subsection{The claimed proofs}
+
+Two independent claims, both giving the same answer~\cite{forum1002}.
+\begin{itemize}
+\item Sangyoon Kwon (13 July 2026, GPT-5.6 Sol Pro and Codex). A 16-page manuscript; we checked
+the revision of 25 August 2026~\cite{kwon1002}.
+\item Shouqiao Wang (21 July 2026, GPT-5.6 Sol). A 44-page paper with a Lean development of about
+146{,}000 lines~\cite{wang1002}.
+\end{itemize}
+The forum comments on both claims are about priority only.
+
+\paragraph{An earlier audit.} Ibrahim Mian and Shayaan Siddique (Millennium Research) published
+an audit of both claims on 1 August 2026~\cite{millennium1002}.
+\begin{itemize}
+\item They built Wang's Lean development from source and kernel-checked it.
+\item They proved the Formal Conjectures statement verbatim from it, with standard axioms.
+\item They refereed an earlier version of Kwon's manuscript and found no gap.
+\item They also sampled $S_n/\log n$ exactly up to $n=10^{1000}$.
+\end{itemize}
+After publishing, they began a joint Lean formalisation with Kwon~\cite{kwon1002lean}. The audit
+is not linked from the forum, which is why our pre-check missed it. It is the first third-party
+check of \#1002; ours confirms it.
+
+\subsection{Verdict}
+
+\textbf{Correct.} For $\alpha$ uniform on $(0,1)$,
+\[
+  \frac{S_n(\alpha)}{\log n}\Longrightarrow\mathrm{Cauchy}\Bigl(0,\frac1{2\pi}\Bigr),\qquad
+  \text{so}\qquad g(c)=\frac12+\frac1\pi\arctan(2\pi c),
+\]
+where $S_n(\alpha)=\sum_{k\le n}(\frac12-\{k\alpha\})$. Erd\H{o}s used the opposite sign, which
+makes no difference because $S_n(1-\alpha)=-S_n(\alpha)$.
+\begin{itemize}
+\item We checked Kwon's revised manuscript line by line and found no gap.
+\item We checked parts of Wang's paper (listed below) and found no error in them.
+\end{itemize}
+The two proofs are independent and reach the same L\'evy measure $dx/(2\pi^2x^2)$ from different
+objects.
+
+\subsection{Step-by-step check}
+
+\paragraph{Kwon, \S2: exact renormalisation.}
+\begin{itemize}
+\item Reciprocity: $S_N(x)=-S_m(Tx)+\Phi(x,u)$, where $\Phi(x,u)=u(1-u)/(2x)-u/2$, $T$ is the
+Gauss map, $m=\lfloor Nx\rfloor$ and $u=\{Nx\}$. We checked the lattice-point count by hand and
+the remaining polynomial identity symbolically.
+\item The heights $C_j=n\beta_{j-1}$ and errors $E_{j+1}=x_jE_j+u_j$ satisfy
+$0\le E_j\le\sum_\ell F_\ell^{-1}\approx3.36$.
+\item Principal term: $\Phi(x_j,u_j)=a_{j+1}W(\theta_j)+O(1)$ with $W(t)=\{t\}(1-\{t\})/2$ and
+$\theta_j=\{nq_j\alpha\}$ up to sign. \ok
+\end{itemize}
+
+\paragraph{Kwon, \S3: Gauss estimates.}
+\begin{itemize}
+\item The spectral-gap facts are standard. We did not re-derive the analytic perturbation behind
+the bound for $\log q_r$.
+\item Anti-concentration by word reversal: reversing a word changes cylinder length by at most a
+factor~$2$.
+\item Descendant-cylinder estimate: there are $O(R^2/q(w)^2)$ descendants, and each complete
+cylinder contributes at most $1/(\pi n|Q|)$.
+\item Phase freezing follows from $|J|\le q_k^{-2}$. \ok
+\end{itemize}
+
+\paragraph{Kwon, \S4: marked factorisation.} The resonance depth is $(m_n+j_s)/2$, where
+$q_k^2\approx n|Q|$; at depth $k_\pm$ we get $q_{k_\pm}^2\approx e^{\pm80\lambda H}n|Q|$.
+\begin{itemize}
+\item Before resonance, the phase cancels on complete cylinders. After it, the phase freezes and
+conditional mixing replaces later blocks by their means.
+\item Every cut is a union of complete cylinders, so no indicator sits inside an oscillatory
+integral.
+\item For the two-block estimate we re-derived
+$\log(q_{t_-}^2/(n|Q|))\le-(80\lambda-\kappa-3\delta)H+O(1)$. \ok
+\end{itemize}
+
+\paragraph{Kwon, \S\S5--7.}
+\begin{itemize}
+\item Poisson limit:
+\begin{itemize}
+\item The stationary tail is $P(AW(\Theta)>t)\sim c_0/t$ with $c_0=1/(12\log2)$.
+\item Each parity class has about $L/(2\lambda)$ bulk times, with $\lambda=\pi^2/(12\log2)$.
+\item Together these give intensity $c_0/(2\lambda)=1/(2\pi^2)$ on each side.
+\item The characteristic exponent is then
+$\int(\cos tx-1)\,dx/(2\pi^2x^2)=-|t|/(2\pi)$.
+\end{itemize}
+\item Bounded remainder:
+\begin{itemize}
+\item The endpoint-controlled continuant lemma makes the Gauss--torus skew product mixing.
+\item On the reset set the carry is forced to~$0$; the pullback carry is a measurable graph.
+\item An $L^2$ density bridge to finite monomials gives the weak law, with limits taken in the
+order $n$, $M$, $R$.
+\end{itemize}
+\item Assembly:
+\begin{itemize}
+\item The stopping time is $\tau_n=L/\lambda+O_P(H)$, and the end terms vanish after dividing by
+$L$.
+\item The centring constants are removed by the exact symmetry $S_n(1-\alpha)=-S_n(\alpha)$, so
+they never need to be computed. \ok
+\end{itemize}
+\end{itemize}
+
+\paragraph{Wang: what we checked.}
+\begin{itemize}
+\item \S2.1, the Fourier transform of the periodised shot: each $k$ contributes $-i/(2\pi k^2)$
+exactly when $kN>s$. \ok
+\item \S2.2, the M\"obius collapse and the exact identity $Z_{N,\infty}=S_N-\frac12\psi(N\alpha)$.
+\ok
+\item \S2.3, the window estimate: the cotangent decomposition, the weighted Cauchy--Schwarz
+inequality and the divisor sums. \ok
+\item \S4.1, the statement and intensity $1/\zeta(2)$ of the marked Poisson theorem.
+\item \S\S4.2--4.4: the exponent $(2/\zeta(2))(-\pi|t|/2)\int V=-|t|/(2\pi)$ and the final assembly.
+\ok
+\end{itemize}
+
+\paragraph{Wang: what we did not check line by line.} The natural cutoff (\S2.4), the minor-arc
+square-function bounds (\S3), and the body of the proof of the marked Poisson theorem. Together
+these are about 25 pages. For these parts the evidence is the Lean development, as built by Mian
+and Siddique.
+
+\subsection{Numerical checks}
+
+\begin{itemize}
+\item The iterated reciprocity identity $S_n=\sum_j(-1)^j\Phi(x_j,u_j)$ agrees with the direct sum
+in exact rational arithmetic for 300 random pairs $(n,\alpha)$.
+\item We sampled 20{,}000 uniform $\alpha$ at $n=10^{40}$, using the exact descent in 300-digit
+arithmetic.
+\begin{itemize}
+\item The empirical distribution function is within $0.007$ of $g$ at eleven test points.
+\item The quartiles are $-0.157$ and $+0.155$, against $\pm1/(2\pi)=\pm0.159$.
+\end{itemize}
+\item The small deficit matches the slow convergence that Mian and Siddique report.
+\end{itemize}
+
+\subsection{Lean}
+
+\paragraph{Kwon, Mian and Siddique.} In their joint formalisation~\cite{kwon1002lean}, the
+file \texttt{Challenge.lean} states the theorem \texttt{Erdos1002.erdos\_1002}. Its statement is token for token the
+live Formal Conjectures statement. It also states the explicit Cauchy limit. \texttt{Solution.lean}
+proves both. A text scan found no escape hatches in the code; several comments still describe
+earlier unfinished states. The development reuses 31 of Wang's modules, so it is not independent
+of Wang's.
+
+\paragraph{Wang.} The Lean development has not changed since the commit audited by Mian and
+Siddique. We confirmed this, but did not repeat their build.
+
+\subsection{Errata and minor points}
+
+None in either paper affects correctness.
+\begin{itemize}
+\item In Kwon, the analytic-perturbation step behind the large-deviation bound is only
+sketched; it is standard.
+\item In Kwon, some $\kappa,\delta$ bookkeeping is stated rather than tracked. It is consistent
+wherever we checked it.
+\item We found no slip in the parts of Wang's paper that we checked.
+\end{itemize}
+
+\subsection{Blind check}
+
+The blind check reached the same verdict. It checked Kwon's manuscript in full. It read Wang's
+\S\S2.1--2.2, the Poisson statement and \S\S4.2--4.4, and said plainly that it could not vouch
+for the rest. Our full check adds the window estimate (\S2.3) to the parts of Wang that were read.
+
+\subsection{Caveats}
+
+\begin{itemize}
+\item Mian and Siddique checked \#1002 before us. Their later collaboration with Kwon postdates
+their audit.
+\item We did not compare Kwon's original manuscript with the revision line by line.
+\end{itemize}
+
+%======================================================================
+\section{Problem \#1039: the inradius of polynomial lemniscates}\label{sec:1039}
+
+\subsection{The problem}
+
+Let $f(z)=\prod_{i=1}^n(z-z_i)$ with all $|z_i|\le1$, and let $\rho(f)$ be the radius of the
+largest disc contained in $\{z:|f(z)|<1\}$. Determine the behaviour of $\rho(f)$; in particular,
+is $\rho(f)\gg1/n$~\cite{ehp1958,erdosproblems}? Erd\H{o}s, Herzog and Piranian noted that
+$z^n-1$ gives $\rho\le(\pi/2)/n$. The best results before 2026 were Pommerenke's
+$1/(2en^2)$~\cite{pommerenke1961} and the bound $\gg1/(n\sqrt{\log n})$ of Krishnapur, Lundberg
+and Ramachandran~\cite{klr2025}. In May 2026 Price posted a proof of $(\log2)/n$ on the forum,
+which Sothanaphan and Bloom checked there~\cite{forum1039}. That answers ``is $\rho(f)\gg1/n$'';
+it is not the claim checked here.
+
+\subsection{The claimed proof}
+
+Yujian Geng and Dong Qiu (arXiv, 6 September 2026; forum claim 9 September, no comments) prove
+the sharp asymptotic~\cite{gengqiu1039}. Their 17-page paper was written with ChatGPT, and they
+also provide a Lean development of 72 files.
+
+\subsection{Verdict}
+
+\textbf{Correct, no gap.} With $R_n=\inf\rho(f)$ over all such $f$ of degree $n$,
+\[
+  \lim_{n\to\infty}nR_n=\frac\pi2 .
+\]
+Uniformly: for every $\eps>0$ there is $N_\eps$ with $\rho(f)\ge(\pi/2-\eps)/n$ for all $n\ge
+N_\eps$. The upper bound comes from $z^n-1$, so the constant of Erd\H{o}s, Herzog and Piranian is
+optimal. We re-derived every lemma and proposition.
+
+\subsection{Step-by-step check}
+
+\paragraph{\S2: the product bound.}
+\begin{itemize}
+\item Kernel product $\prod_{i,j}|1-au_i\bar u_j|\le(1-a^n)^n$ for $|u_j|=1$. The proof uses a
+Hardy-space Cauchy--Schwarz inequality and a differential inequality in~$a$.
+\item Separation product: we expanded the identity
+$\lambda^2|1-au_i\bar u_j|^2-(|u_i-u_j|^2+\eta^2)=(1-a)(D_i+D_j)+aD_iD_j$ by hand, together with
+the identity for $\sinh(n\gamma)/\sinh\gamma$.
+\item Matched products: $\prod_i|p(w_i)|\le((1+t)^n-1)^n$ when $|w_i-z_i|\le t$. We checked the
+exponents $A^{n(n-1)/2}\cdot A^{3n(n-1)/2}$ and the identity $tA^{n-1}J=A^n-1$.
+\item Consequently some zero-centred disc of radius $2^{1/n}-1$ lies in the lemniscate, and this
+radius is sharp for zero-centred discs. \ok
+\end{itemize}
+
+\paragraph{\S3: radial stability.} Assume $\rho(p)\le C/n$.
+\begin{itemize}
+\item The variance disc gives $\sum_j(1-|z_j|^2)\le C^2/n$.
+\item Harnack's inequality on $\{|z|<r_0\}$ halves $\max(-\log|p|)$ at every step of length
+$3C/n$.
+\item We checked the constants: $q\le1/256$, $r_0\ge7/8$, the margin $31/256$, and the step
+counts $\lfloor n/(4C)\rfloor$ and $\lfloor n/(12C)\rfloor$.
+\item Borel--Carath\'eodory and Cauchy's estimates then give
+$|\sum_jz_j^{-k}|\le96Ck(2/3)^K$ for $k\le K=\lfloor n/(24C)\rfloor$. \ok
+\end{itemize}
+
+\paragraph{\S4: the analytic logarithm.}
+\begin{itemize}
+\item The normalised logarithmic derivative satisfies
+$\mathrm{Re}(-u/(1-u))=\frac12-(1-|u|^2)/(2|1-u|^2)\le\frac12$; we checked this identity.
+\item After the first $K$ terms are removed, a Schwarz lemma for functions vanishing to order
+$K+1$ bounds the analytic logarithm $G$ on $|z|=e^{-a/n}$ by
+$o(1)+De^{-(a-1)/(24C)}$, uniformly in the zeros. \ok
+\end{itemize}
+
+\paragraph{\S5: the first rescaling.}
+\begin{itemize}
+\item Put $Q_n(w)=\omega_np_n(\xi_ne^{w/n})$. We re-derived the exact product formula
+$|e^{w/n}-re^{it/n}|^2=2re^{x/n}[\cosh((x-s)/n)-\cos((y-t)/n)]$, and the comparisons that follow
+from it.
+\item Montel's theorem gives an entire limit $F$ with $F(0)=0$, bounded on vertical strips, with
+$|F(-a+iy)-1|\le K_0e^{-a/(24C)}$.
+\item The limit satisfies the exact reflection $|F(x+iy)|=e^x|F(-x+iy)|$.
+\item The substitution $\psi_n(w)=n\log(1+w/n)$ transfers a closed sublevel disc of $F$ back to
+radius $r/n$ for $p_n$. \ok
+\end{itemize}
+
+\paragraph{\S6: the exponential tangent.}
+\begin{itemize}
+\item The left slope of a convex function exists and lies in $[\delta,1]$. We checked the bound
+by $\delta-1$, both contradiction arguments, and the mirror-secant identity.
+\item By the three-lines theorem, $\log\sup_y|F(x+iy)-1|$ is convex in~$x$.
+\item Normalised translates far to the left converge to $H=ce^{\lambda w}$ with $|c|=1$ and
+$\lambda\le1$.
+\item The bound $\lambda\le1$ comes from the factor $e^x$ in the reflection, and it is what makes
+the constant exactly $\pi/2$. For $|z|\le r<\pi/2$,
+$\mathrm{Re}(-e^{\lambda z})\le-e^{-\lambda r}\cos(\lambda r)<0$, and so
+$|1+mH_j|^2\le1-\eta_rm+B_r^2m^2<1$. \ok
+\end{itemize}
+
+\paragraph{\S7: assembly and the upper bound.}
+\begin{itemize}
+\item The contradiction argument with $C=\pi/2$ is sound.
+\item For $z^n-1$, each lobe lies in a strip $|\mathrm{Im}\,z|<H_n=(2\sin\alpha_n)^{1/n}\sin\alpha_n$,
+where $\alpha_n=\pi/(2(n+1))$. This uses concavity of $\sin$ and the weighted AM--GM inequality.
+\item Finally $nH_n\to\pi/2$. \ok
+\end{itemize}
+
+\subsection{Numerical checks}
+
+\begin{itemize}
+\item The kernel-product inequality held on 5{,}000 random configurations and the matched-product
+inequality on 20{,}000, apart from rounding at the equality cases $n=1$.
+\item $nH_n=1.134$, $1.359$, $1.502$, $1.560$ and $1.5706$ at $n=5$, $20$, $100$, $1000$ and
+$10^5$.
+\end{itemize}
+
+\subsection{Lean}
+
+The main theorem \texttt{main\_positive\_radius\_stepwise} states, in Mathlib terms, that
+\[
+  n\cdot\inf_{z:\mathrm{Fin}\,n\to\C,\ |z_i|\le1}\ \sup\{s>0:\exists a,\ B(a,s)\subseteq\{w:
+  |\textstyle\prod_i(w-z_i)|<1\}\}\ \to\ \pi/2 .
+\]
+This is exactly the claim: zeros in the closed disc with repeats allowed, open balls with any
+centre, and the strict sublevel set. A text scan of all 72 files found no escape hatches. The
+authors report standard axioms. The tagged snapshot cited in the paper has the same Lean files as
+the current version. We did not build it.
+
+\subsection{Errata and minor points}
+
+None affects correctness.
+\begin{itemize}
+\item Lemma~5.4 and Theorem~6.2 write $B(c,r)$ for a closed disc, while~(1.1) defines $B$ as open.
+The proofs supply the closed disc, and the open reading would also suffice.
+\item In the proof of Proposition~4.3 the displayed bound on $|T|$ is a detour: the bound on $|H|$
+follows directly from~(4.6).
+\end{itemize}
+
+\subsection{Blind check}
+
+The blind check reached the same verdict, found the same two presentational points, and checked
+the product inequalities and $nH_n$ numerically on its own.
+
+\subsection{Caveats}
+
+We did not compare the paper's step index with the Lean sources line by line.
+
+%======================================================================
+\section{Problem \#1040: lemniscate area at transfinite diameter one}\label{sec:1040}
+
+\subsection{The problem}
+
+Let $F\subseteq\C$ be closed and infinite, and let $\mu(F)$ be the infimum of the area of
+$\{z:|f(z)|<1\}$ over all $f=\prod(z-z_i)$ with all $z_i\in F$. Is $\mu(F)$ determined by the
+transfinite diameter of $F$? In particular, is $\mu(F)=0$ whenever the transfinite diameter is at
+least $1$~\cite{ehp1958,erdosproblems}?
+\begin{itemize}
+\item The first question was answered \emph{no} by Feng and others with Gemini
+(``Aletheia'')~\cite{feng2026}.
+\item For the second, Ghosh and Ramachandran proved $\mu(F)=0$ for capacity greater than
+one~\cite{ghoshramachandran2026}.
+\item Krishnapur, Lundberg and Ramachandran proved it for compact sets of capacity one with $C^2$
+boundary~\cite{klr2025}.
+\item An unbounded $F$ is easy: take two far-apart roots.
+\end{itemize}
+What remained was compact sets of capacity exactly one with no regularity assumption.
+
+\subsection{The claimed proofs}
+
+Four claims appeared within a few days, all AI-assisted~\cite{forum1040}.
+\begin{itemize}
+\item Ioannis Tzachristas, arXiv 5 September 2026, with GPT-6 Astra through Codex: a
+9-page paper~\cite{tzachristas1040}.
+\item shlummi, 6 September 2026, with Codex: a 12-page paper and a Lean
+development~\cite{shlummi1040}.
+\item Declan Gessel, 6 September 2026, with GPT-6 Astra and Codex: a note and a Lean
+development~\cite{gessel1040}.
+\item Kenta Kitamura, 6 September 2026: a Lean development only, with no forum
+claim~\cite{kitamura1040}.
+\end{itemize}
+The forum claims have no comments.
+
+\subsection{Verdict}
+
+\textbf{Correct.} $\mu(F)=0$ for every closed infinite $F$ of transfinite diameter at least one, so
+the second question has answer \emph{yes}.
+\begin{itemize}
+\item We checked Tzachristas' paper line by line and found no gap.
+\item We checked Gessel's note section by section; it is correct and takes a genuinely different
+route.
+\item For shlummi's paper we checked the Fekete monotonicity of its \S2 and only skimmed the rest;
+the blind check read it in full.
+\item For all three Lean developments we audited the statements.
+\end{itemize}
+
+\subsection{Step-by-step check}
+
+Write $U_\rho(z)=\int\log|z-t|\,d\rho(t)$. Let $K$ be compact with capacity one, $H$ its
+polynomial hull, $\Omega=\C\setminus H$, and $\mu$ the equilibrium measure.
+
+\paragraph{Tzachristas.}
+\begin{itemize}
+\item Potentials:
+\begin{itemize}
+\item By Frostman's theorem and the extended maximum principle, $U_\mu=0$ quasi-everywhere on~$H$.
+\item The balayage formula $U_{\nu_w}(z)=\log|z-w|-g_\Omega(w,\infty)$ holds quasi-everywhere on
+$H$, by~\cite[II.4.4]{safftotik1997} with the sign convention adjusted.
+\item Polar sets have zero area.
+\end{itemize}
+\item Lemma~2.1: Harnack's inequality bounds the harmonic measures from far points by $(R+r)/(R-r)$
+times~$\mu$. \ok
+\item Lemma~3.1:
+\begin{itemize}
+\item The Cauchy transform of $\mu$ has a Taylor series at a far point with a finite radius, and
+hence a singular boundary point.
+\item If $\int Q\,d\mu$ were dominated by $\sup_E|Q|$ on the hull minus a neighbourhood of a
+segment, Hahn--Banach would give a measure on $E$ with the same Cauchy transform near infinity,
+which would continue the series across the singular point.
+\item This yields a real polynomial part $h$ with $\int h\,d\mu=0$ and $h>1/2$ on~$E$. \ok
+\end{itemize}
+\item Lemma~4.1: $h$ is realised on $H$ as the potential of a signed measure $\sigma$ with
+$\sigma(K)=0$ and $|\sigma|\le C\mu$, by averaging balayages over a far circle. The key fact is
+that the average of $\mathrm{Re}(Ae^{ik\theta})\mathrm{Re}(Be^{-ij\theta})$ is $\mathrm{Re}(AB)/2$
+for $j=k$ and $0$ otherwise. \ok
+\item Lemma~5.1 and Proposition~5.2: we recomputed
+$\int_{|u|<e^{-L}}(-L-\log|u|)\,dm=(\pi/2)e^{-2L}$. Empirical measures then discretise any
+probability measure $\rho$ with $\Leb\{U_\rho\le0\}=0$. \ok
+\item Theorem~1.1: $\mu+t\sigma$ is a probability measure for small $t$ with potential $th>t/2$ off
+a small set. \ok
+\item \S7: the cases of capacity greater than one and of unbounded $F$. \ok
+\end{itemize}
+
+\paragraph{Gessel.}
+\begin{itemize}
+\item \S2: Fekete polynomials with $|p_n'(z_i)|\ge e^{-1}$, together with Lagrange interpolation,
+give $|p_n|\ge e^{-1}/n^2$ off $n$ discs of radius $1/n$. The weak limit has potential $\ge0$
+almost everywhere and $>0$ on~$\Omega$.
+\item \S3: a Hilbert-space argument shows that every annihilator of the potentials is a multiple
+of one fixed function, modulo mass-zero annihilators.
+\item \S4: the separator $r(z)=\alpha^2/(z^2+\alpha^2)$, with $|r|\le1/225$ on the caps, is
+averaged over roots of unity.
+\item \S5: a positive perturbation. The blind check noted that this section does not say why the
+perturbing potential $V=U_{h\mu}$ is controlled. It is in $L^2$ of a disc because $h$ is bounded,
+and that is all the argument uses. \ok
+\end{itemize}
+
+\subsection{Numerical checks}
+
+None: these proofs contain no finite computation that could be checked numerically.
+
+\subsection{Lean}
+
+All three statements say that for closed infinite $F\subseteq\C$ of transfinite diameter at least
+$1$, and every $\eps>0$, there is a monic polynomial with all roots in $F$ whose sublevel set
+$\{|p|<1\}$ has area less than $\eps$ (Gessel: the infimum is~$0$). They differ in the definition
+of transfinite diameter.
+\begin{itemize}
+\item shlummi uses the infimum over $N$ of the Fekete diameters, and proves separately that this
+equals the limit.
+\item Gessel uses the $\limsup$.
+\item Kitamura uses the infimum.
+\end{itemize}
+All agree with the classical limit. Text scans found no escape hatches. We built none of them.
+
+\subsection{Errata and minor points}
+
+None affects correctness.
+\begin{itemize}
+\item Gessel \S5 omits the sentence explaining why $V$ is controlled, as noted above.
+\item In Tzachristas' Lemma~2.1, the removable-singularity step could say explicitly that the
+harmonic measure lies between $0$ and $1$.
+\end{itemize}
+
+\subsection{Blind check}
+
+The blind check read all three papers and found all three correct. Its only remark was the
+sentence missing from Gessel's \S5.
+
+\subsection{Caveats}
+
+\begin{itemize}
+\item We did not read shlummi's proof line by line.
+\item Priority among the four is a matter of hours, and we do not try to settle it.
+\end{itemize}
+
+%======================================================================
+\section{Problem \#1070: a unit-distance graph with independence ratio below 1/4}\label{sec:1070}
+
+\subsection{The problem}
+
+Let $f(n)$ be the largest number such that any $n$ points in the plane contain $f(n)$ points with
+no two at distance $1$. Estimate $f(n)$; in particular, is $f(n)\ge n/4$~\cite{erdosproblems}?
+Known bounds include $f(n)\ge0.22936\,n$ (Croft) and $f(n)\le\frac27n$ (the Moser spindle).
+Matolcsi, Ruzsa, Varga and Zs\'amboki~\cite{mrvz2023} found finite unit-distance graphs with
+independence ratio arbitrarily close to $1/4$.
+
+\subsection{The claimed proof}
+
+\'Akos D\'ucz and D\'aniel Varga (arXiv, 26 June 2026) wrote an 11-page paper~\cite{duczvarga1070}.
+They used GPT-5.5 and Codex for language editing and for code that searched the linear program;
+the mathematics is theirs. Certificate data and a Lean formalisation by Beatrix Benk\H{o} are in the
+repository~\cite{duczvarga1070code}. The forum claim has no comments apart from Varga's
+own~\cite{forum1070}.
+
+\subsection{Verdict}
+
+\textbf{Correct.} Some finite unit-distance graph in the plane has independence ratio strictly
+below $1/4$. So $f(n)\ge n/4$ fails, for infinitely many~$n$ by taking far-apart copies, and the
+fractional chromatic number of the plane exceeds~$4$. ``Estimate $f(n)$'' remains open, as the
+authors say.
+
+\subsection{Step-by-step check}
+
+\paragraph{Lemma~1: $\chigf(G_{29})>4$.} The graph $G_{29}$ is the 27-point configuration of
+Matolcsi and others plus two new points $p$ and~$q$. The paper's evidence is a rational dual
+solution of a linear program. We wrote our own checker. It does not use the authors' verifier,
+which unpickles a data file.
+\begin{itemize}
+\item \emph{Field.} All coordinates lie in $\Q(\sqrt3,\sqrt5,\sqrt{11})(r)$ with
+$r^2=(415+79\sqrt{33})/8$. This is a field of degree~16, and we do exact arithmetic in it.
+\item \emph{Points.} We built $p$ and $q$ from the paper's formulas; they agree exactly with the
+Lean file's vertices. The other 27 points are read from the Lean source as text.
+\item \emph{Edges.} We found exactly $51$ unit distances. Every other pair is at least $0.0231$
+from distance one, at 60-digit precision. $p$ and $q$ each have one neighbour, as stated.
+\item \emph{Independent sets.} There are $498{,}167$ nonempty independent sets, matching the
+paper's constraint count.
+\item \emph{Congruences.} All $16{,}859$ listed congruences, of sizes $1$ to $12$, preserve every
+squared distance exactly.
+\item \emph{Dual.} With the file's integers,
+$1000000018+\sum_ry_r([S_r\subseteq I]-[T_r\subseteq I])-4000716307\,[p\in I]\ge0$ for every
+independent set~$I$; the minimum slack is~$0$. Weak duality then gives
+\[
+  \chigf(G_{29})\ \ge\ \frac{4000716307}{1000000018}=4.0007162\ldots>4.
+\]
+\item \emph{Soundness.} Using only some of the congruences only lowers the primal minimum, so the
+bound is valid. \ok
+\end{itemize}
+
+\paragraph{The first blow-up (Theorem~1 of~\cite{mrvz2023}).} The group generated by the
+finitely many congruences is a subgroup of the plane's isometry group. That group is solvable,
+hence amenable, so Følner sets exist. Averaging an optimal fractional colouring of the union of
+the translates $\sigma G$ over a Følner set gives a fractional colouring of $G$. Its congruent
+shapes differ by at most the Følner defect. With our fixed dual certificate, weak duality turns
+this into $\chif>4$ for a finite graph. \ok
+
+\paragraph{The second blow-up (Theorem~2 of~\cite{mrvz2023}).} Write the vertices in a
+$\Q$-basis with integer coordinates. Translating a maximum independent set of a large lattice cube
+gives a fractional colouring of weight at most $(1+o(1))/\alpha_1$, where $\alpha_1$ is the
+infimum of independence ratios. Hence $\chif>4$ forces $\alpha_1<1/4$. \ok
+
+\subsection{Numerical checks}
+
+The certificate check above is exact. It runs in about 20 seconds.
+
+\subsection{Lean}
+
+The main theorem \texttt{exists\_independenceRatio\_lt\_quarter} states that some nonempty finite
+set of points in $\C$ has independence ratio less than $1/4$, where two points are adjacent when
+they are at distance~$1$. This is faithful to the question. The fractional chromatic numbers are
+defined as in~\cite{mrvz2023}, with congruence given by isometries of~$\C$. \texttt{native\_decide}
+appears only in the certificate file. It trusts the compiler, and our checker covers exactly that
+part. A text scan found no other escape hatches. We did not build it.
+
+\subsection{Errata and minor points}
+
+\begin{itemize}
+\item \S6.2 refers to ``the algorithm described in section~4.1''; the algorithm is in \S6.1.
+\item Not an error: \S6.2 restricts the search to congruences of two or three points, while the
+final certificate uses sizes $1$ to $12$. The restriction belongs to the search, not the proof.
+\end{itemize}
+
+\subsection{Blind check}
+
+The blind check found the logic correct and the same cross-reference slip. It did not re-run the
+certificate, because the data file it was given is pickled; our checker closes that gap.
+
+\subsection{Caveats}
+
+\begin{itemize}
+\item The two theorems of~\cite{mrvz2023} are from an unrefereed preprint. Both are short, and we
+re-derived them.
+\item This is the least AI-generated claim in the volume: the authors are professional
+mathematicians and used AI for code and editing.
+\end{itemize}
+
+%======================================================================
+\section{Limitations}\label{sec:limits}
+
+\begin{enumerate}
+\item \textbf{AI checks.} All checks were done with assistance from Claude (Anthropic), under the author's direction
+(\S\ref{sec:methods}). The blind checks are independent of the full checks in what they saw, not
+in how they reason. Li (\#786) and shlummi (\#1040) also used Claude while writing their claims. Agreement is evidence, not a substitute for a referee.
+\item \textbf{Not refereed.} No person other than the author has checked these verifications.
+\item \textbf{Lean.} We built none of the Lean developments in this volume. Where we report axioms
+or builds, they are the authors' reports, or for Wang's \#1002 development, that of Mian and
+Siddique.
+\item \textbf{Partial reads.} We read about 25 pages of Wang's \#1002 paper and most of
+shlummi's \#1040 paper only at the level of statements. In each case another complete proof was
+checked line by line.
+\item \textbf{Imported theorems.} Standard results were taken as cited, not re-proved. These
+include the Gauss transfer-operator spectral gap (\#1002), Saff and Totik's balayage formula
+(\#1040) and the Rosser--Schoenfeld bounds (\#786). The two preprint theorems used for \#1070 were
+re-derived.
+\item \textbf{Literature.} Our search for earlier checks missed the \#1002 audit at first; other
+earlier work may exist that we did not find.
+\end{enumerate}
+
+%======================================================================
+\section{Credits, AI use and availability}\label{sec:credits}
+
+\paragraph{Credits.} The proofs checked here are by Shisheng Li and Declan Gessel (\#786); Sangyoon
+Kwon and Shouqiao Wang (\#1002); Yujian Geng and Dong Qiu (\#1039); Ioannis Tzachristas, Declan
+Gessel, shlummi and Kenta Kitamura (\#1040); and \'Akos D\'ucz and D\'aniel Varga, with Beatrix
+Benk\H{o}'s formalisation (\#1070). The \#1070 proof builds on Matolcsi, Ruzsa, Varga and
+Zs\'amboki. Ibrahim Mian and Shayaan Siddique did the first third-party check of \#1002. Thomas
+Bloom maintains the Erd\H{o}s problems site. Terence Tao and others maintain the record of AI
+contributions. The Formal Conjectures project provided formal statements. Erd\H{o}s Problem a Day
+tracks which claims have been read.
+
+\paragraph{AI use.} The checks, the numerical programs and the first draft of this note were
+produced with assistance from Claude (Anthropic), under the author's direction. I have reviewed the result.
+
+\paragraph{Availability.} The check reports, programs and outputs, including the \#1070
+certificate checker, are available from the author on request, at
+\href{mailto:support@longlight.games}{\texttt{support@longlight.games}}.
+
+\bibliographystyle{plain}
+\begingroup\sloppy
+\bibliography{kelbo-2026-erdos-verifications-vol4}
+\endgroup
+
+\end{document}

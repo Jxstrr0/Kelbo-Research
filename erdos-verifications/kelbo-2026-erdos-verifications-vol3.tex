@@ -1,0 +1,779 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\hypersetup{
+  pdftitle={Five more AI-assisted proofs on Erdos problems, volume 3: verifications of Problems 327, 521, 788, 809 and 906},
+  pdfauthor={Kelbo},
+  pdfsubject={Verification of AI-assisted proofs of Erdos problems},
+  pdfkeywords={Erdos problems, verification, AI-assisted mathematics, Lean, unit fractions, random polynomials, sum-free sets, extractors, anti-Ramsey, flag algebras, entire functions},
+  pdfcreator={LaTeX with hyperref}
+}
+
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0.2em}
+\setlist{itemsep=0.25em,topsep=0.3em}
+
+\newtcolorbox{summarybox}[1]{enhanced,breakable,colback=white,colframe=black!75,
+  coltitle=white,fonttitle=\bfseries,title={#1},boxrule=0.6pt,arc=1.5mm,
+  left=2.5mm,right=2.5mm,top=1.5mm,bottom=1.5mm}
+\newtcolorbox{checkbox}{enhanced,breakable,colback=black!4,colframe=black!4,
+  boxrule=0pt,arc=1.5mm,left=2.5mm,right=2.5mm,top=1.5mm,bottom=1.5mm,
+  borderline west={0pt}{0pt}{black!4}}
+
+\newtheorem{theorem}{Theorem}[section]
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ok}{\hfill$\checkmark$}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\stdax}{\texttt{[propext, Classical.choice, Quot.sound]}}
+
+\title{Five more AI-assisted proofs on Erd\H{o}s problems, volume 3:\\
+verifications of Problems \#327, \#521, \#788, \#809 and \#906}
+\author{Kelbo\\[0.2em]
+  {\small Independent}\\
+  {\small\href{mailto:support@longlight.games}{\texttt{support@longlight.games}}}\\[0.3em]
+  {\small\itshape 15 December 2026. Not refereed; checked with assistance from Claude (Anthropic), see \S\ref{sec:methods}.}\\
+  {\small\itshape Volumes~1~\cite{kelbovol1} and~2~\cite{kelbovol2} covered Problems \#252, \#260, \#306, \#486, \#634, \#671,}\\
+  {\small\itshape \#836, \#956, \#1016, \#1095, \#1133 and \#1201.}}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{summarybox}{Summary}
+This note continues~\cite{kelbovol1,kelbovol2}. We checked nine more proofs, on five problems of
+Thomas Bloom's Erd\H{o}s problems site~\cite{erdosproblems}. Eight were written with substantial help
+from AI systems; the ninth, Sawin's, is a human proof that used ChatGPT for pattern-finding. As of
+15 December 2026 no person had checked any of them line by line in public:
+
+\medskip
+\noindent{\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\# & claimed proofs & verdict & formal (Lean) status \\
+\midrule
+327 & D.~Della Pietra with GPT 5.6 Sol (July 2026); W.~Sawin, arXiv:2607.15419 (July 2026) &
+  \textbf{both correct}. Question~1: \emph{yes}, $f_1(N)\ge(\tfrac12+\eps)N$. Question~2: \emph{no},
+  $f_2(N)\ge cN$ &
+  Della Pietra's Lean (both questions) built by us, standard axioms; its targets are the Formal
+  Conjectures statements verbatim \\ \addlinespace
+521 & V.~Lin and X.~An with GPT~5.5 Pro; R.~Sneiderman with GPT-5.6 Pro and Codex (July--August 2026) &
+  \textbf{both correct}: $\liminf R_n/\log n=1/\pi$ almost surely, so the answer is \emph{no} &
+  an independent Lean proof (Star Fleet Math) built by us; our bridge to the Formal Conjectures statement \\ \addlinespace
+788 & S.~Wang with GPT-5.6 Sol (July 2026) &
+  \textbf{correct}: $c\sqrt{n\log n}\le f(n)\le n^{1/2+o(1)}$, so Choi's conjecture holds &
+  built by us, standard axioms; statement audited by hand (no Formal Conjectures file) \\ \addlinespace
+809 & A.~Shahab with GPT-6 Astra, Claude and Aristotle; Plasma AI with GPT-6 Astra and Claude (September 2026) &
+  \textbf{both correct}: $\chi_S(n,\lfloor n^2/4\rfloor+1,C_7)=(\tfrac18+o(1))n^2$, completing the
+  conjecture with Buci\'c--Chen--Ma &
+  both built by us, standard axioms; each proves the whole conjecture ($k\ge3$); Shahab's includes a
+  bridge to the Formal Conjectures statement and checks the certificate in the kernel \\ \addlinespace
+906 & E.~Hou with ChatGPT 5.6 Sol (July 2026); Z.~He with GPT-5.6 Sol, GPT-6 Astra and Aristotle (September 2026) &
+  \textbf{both correct}: \emph{yes}. Hou's paper is a complete proof; He's paper is a sketch whose
+  key estimates are proved only in Lean &
+  both built by us, standard axioms; neither proves the Formal Conjectures statement verbatim (one
+  classical lemma missing) \\
+\bottomrule
+\end{tabularx}}
+
+\medskip
+\textbf{How.} As in the earlier volumes, each problem had a full check and a separate fully blind
+check: a fresh Claude session given only the original sources, with no access to the first check, its
+verdict or our notes. All ten checks agree on the verdicts above. We built seven Lean developments
+ourselves, wrote one statement bridge, and re-ran the computer certificate on which Shahab's proof
+of \#809 depends.
+
+\textbf{Caveats} (each is stated in its own section): \#327 and \#809 rest on standard published
+theorems that we used as black boxes (de la Bret\`eche--Tenenbaum; the regularity and removal
+lemmas); He's \#906 paper is not a self-contained proof; neither \#906 Lean development proves the
+Formal Conjectures statement verbatim. No person other than the author has checked these
+verifications.
+\end{summarybox}
+
+\begin{checkbox}
+\textbf{What a reader should check.} For each problem the section ``Step-by-step check'' follows the
+claimed proof in order. The places that most deserve a second human reader are three: the two
+analytic estimates of Della Pietra's \#327 paper (his Propositions~4.2 and~5.2, see \S\ref{sec:327}),
+the extractor argument of Wang's \#788 paper (\S\ref{sec:788}), and the reading of Shahab's
+flag-algebra certificate for \#809 (\S\ref{sec:809shahab}).
+\textbf{Status:} not refereed.
+\end{checkbox}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+
+The Erd\H{o}s problems site~\cite{erdosproblems} collects about a thousand problems of Paul
+Erd\H{o}s. Since spring 2026 many proofs of problems listed as open have been posted on its forum,
+written in large part by AI systems~\cite{taowiki}. Volumes~1 and~2 of this
+note~\cite{kelbovol1,kelbovol2} reported checks on twelve problems. This volume reports five more
+problems, with nine proofs between them.
+
+We chose the five from a scrape, on 15 December 2026, of all 140 problems that are still listed as
+open and carry at least one proof claim. We kept problems whose proofs are short enough to read in
+full and where a clear verdict was likely, and dropped problems that Erd\H{o}s Problem a
+Day~\cite{epad} had already refereed, claims that the forum had relabelled as partial, and claims
+whose sources we could not download. Before starting each check we looked at the forum thread, the
+community data file~\cite{teorthdata}, Formal Conjectures~\cite{formalconjectures} and Erd\H{o}s
+Problem a Day. None of the five had a public line-by-line human check of the claimed proofs. Posting
+on the site's forum is currently suspended.
+
+Four of the five problems have two independent claimed proofs, and we checked both. For \#327 the
+two claims answer different questions; for \#521, \#809 and \#906 they answer the same question by
+different routes.
+
+For each problem we give the statement, the claims, the verdict, a step-by-step check, the slips we
+found, numerical checks, the formal status and the caveats. Section~\ref{sec:methods} explains how
+the checks were done and Section~\ref{sec:limits} lists the limitations that apply to all of them.
+All nine verdicts are \emph{correct}, and none of the slips we found affects a proof.
+
+%======================================================================
+\section{How the verifications were done}\label{sec:methods}
+
+The verifications were done with assistance from Claude (Anthropic). Each check was carried out by
+Claude working in its own session, under the author's direction. The checks read the claimed proofs, the
+problem statements and the cited papers directly.
+
+\paragraph{The full check.} One session did a complete check of all five problems: it fetched the
+statements, forum threads and status, read each claimed proof line by line, compared cited theorems
+with their sources where the sources could be obtained, ran numerical checks, built the Lean
+developments, wrote a statement bridge where one was needed and possible, and wrote a report per
+problem.
+
+\paragraph{The blind check.} For each problem a second, separate session started fresh. It was
+given a folder holding only the original papers and fetched the problem statement from the site
+itself. It had no access to the full check, its verdict or the project's notes, and was asked to
+reach its own verdict, say what it had verified directly and what it had inferred, and list any
+gaps. The folder also held a snapshot of the forum thread, which the blind checks were told not to
+open. The blind checks did not install Lean; the \#809 blind check cloned the authors' repository
+to read Shahab's certificate verifier but was not permitted to run it.
+
+\paragraph{Reconciling the two checks.} Where the two checks differed we went back to the source.
+Three cases matter. First, the blind check could not run Shahab's certificate and so called the
+\#809 proof correct ``conditional on the certificate''; the full check ran it (\S\ref{sec:809shahab}),
+which removes the condition. Second, the blind check judged He's \#906 paper correct in outline with
+a gap in the exposition, without looking at the Lean; the full check agrees about the paper and
+built the Lean, which closes the gap formally (\S\ref{sec:906}). Third, the blind checks worked from
+text extracted from the PDFs and flagged a few garbled formulas; where the rendered PDF is correct
+(Shahab's $383936867/10^9$, Plasma's $q/2$, a square root in Hou's Lemma~2.1) we do not report a
+slip. One flagged line, in Sawin's Lemma~4, is garbled in the printed PDF too, and is listed.
+
+\paragraph{What agreement means.} The full and blind checks agree on every verdict. But all the
+checks were done by Claude, so they are not independent in the way two human
+referees are, and a shared blind spot is possible. For \#809 the point is sharper: both Shahab and
+Plasma AI disclose that Claude helped write their proofs. The author has read every report
+and this note and takes responsibility for the verdicts. No other person has yet checked these
+verifications.
+
+\paragraph{Lean.} We built the authors' Lean developments from their pinned toolchains and the
+Mathlib caches, ran \texttt{\#print axioms} on the main theorems, searched the sources for
+\texttt{sorry}, \texttt{axiom}, \texttt{native\_decide} and similar escape hatches, and audited each
+main statement against the problem and, where one exists, against the Formal Conjectures
+statement~\cite{formalconjectures}. ``Standard axioms'' below means exactly \stdax. We did not read
+the proof bodies of the Lean developments line by line.
+
+\paragraph{Numerics.} For four problems the full check ran numerical or exact computational checks,
+in C and Python; for \#906 the Lean development and the blind check's numerics take that role. No finite computation proves an asymptotic statement; the point is to catch false lemmas, misread
+definitions and wrong constants.
+
+\paragraph{Sources.} Every source was read on 15 December 2026. The check reports record the SHA-256
+hash of every paper we checked and the commit of every Lean development we built.
+
+%======================================================================
+\section{Problem \#327: sets of unit fractions with no unit-fraction sums or averages}\label{sec:327}
+
+\subsection{The problem}
+
+Call $A\subseteq\{1,\dots,N\}$ \emph{$k$-admissible} if $a+b\nmid kab$ for all distinct $a,b\in A$,
+and let $f_k(N)$ be the largest size of such a set. Since $a+b\mid ab$ exactly when $1/a+1/b$ is a
+unit fraction, a 1-admissible set gives unit fractions no two of which sum to a unit fraction, and a
+2-admissible set gives unit fractions no two of which average to a unit fraction. The odd numbers are
+1-admissible. Erd\H{o}s and Graham~\cite[p.~37]{erdosgraham1980} asked: (1)~can a 1-admissible set be
+``substantially more'' than the odd numbers? (2)~must every 2-admissible set have size $o(N)$?
+Formal Conjectures~\cite{formalconjectures} reads (1) as $f_1(N)\ge(\frac12+\eps)N$ for infinitely
+many $N$ (\texttt{parts.i}), with the stronger ``for all large $N$'' as a variant.
+
+\subsection{The claimed proofs}
+
+Will Sawin's paper~\cite{sawin327} (arXiv, July 2026, 9~pages) answers Question~2. It is a human
+proof; the paper says ChatGPT was used for pattern-finding, reference search and proofreading. The
+forum claim~\cite{forum327} drew short comments from Della Pietra and Xiao Hu (``looks good'') and
+Sawin's own note that it covers only the second part.
+Donald Della Pietra's paper~\cite{dp327} (29 July 2026, 14~pages, written with GPT 5.6 Sol) answers
+Question~1 and re-proves Sawin's result; it comes with a Lean formalization of both. Neither claim
+has been checked line by line in public; Erd\H{o}s Problem a Day skipped the problem in July.
+
+\subsection{Verdict}
+
+\textbf{Both correct.} Question~1: \textbf{yes}. Della Pietra proves $f_1(N)\ge(\frac12+\eps)N$ for
+every large $N$, the strong reading. Question~2: \textbf{no}. Sawin proves $f_2(N)\ge cN$ for all large
+$N$. Both checks read both papers in full and found no gap. Both papers use two published analytic
+theorems as black boxes (\S\ref{sec:327inputs}). Della Pietra's Lean development builds with standard
+axioms and states exactly the Formal Conjectures propositions.
+
+\subsection{Step-by-step check: Sawin}
+
+\paragraph{1. Coordinates (Lemmas 2, 3).} $a+b\mid2ab$ iff there are coprime $u,v$ with
+$u(u+v)\mid2a$ and $b=av/u$: with $g=\gcd(a,b)$, $u+v$ is coprime to $uv$, so the condition is
+$u+v\mid2g$. The construction $A_N=\{a\le N:$ no $b\le N$, $b\neq a$, $\Omega(b)\le\Omega(a)$ has
+$a+b\mid2ab\}$ is 2-admissible because one of $\Omega(a)\le\Omega(b)$, $\Omega(b)\le\Omega(a)$
+always holds. \ok
+
+\paragraph{2. Regular rough numbers (Lemma 4).} The set $S$ of $a\in[\delta N,N]$ with no prime
+factor below $L$ and $\Omega(a,x)\le(1+\eps)\log\log x$ for all $x$ has $|S|\ge(\frac12+o(1))(1-\delta)
+N\prod_{p<L}(1-p^{-1})$. Along $x_k=\exp\exp((1+\bar\eps)^k)$, Rankin's trick with base $1+\bar\eps$
+and Tenenbaum's Theorem~III.3.5 bound the exceptions by $N(\log L)^{-1-(1+\bar\eps)\log(1+\bar\eps)}$;
+this uses $(1+\bar\eps)^2<1+\eps$ and $\bar\eps-(1+\bar\eps)\log(1+\bar\eps)<0$. \ok
+
+\paragraph{3. One pair $(u,v)$ (Lemma 5).} Writing $2a=u(u+v)d$, Rankin with base~4 at the cut
+$x=u+v$ and Theorem~III.3.5 give the stated bound; $u+v\ge L$ because $u+v>2$ has no odd prime factor
+below $L$ and is not divisible by~4. \ok
+
+\paragraph{4. Three linear forms (Lemma 6).} With $Q=X_1X_2(X_1+X_2)$, $\rho^+_Q(p)=3p-2$. We
+recomputed the local densities: $(1-p^{-1})^2p^{-e}$ when exactly one valuation is positive, zero when
+two are. The local factor is $1+\frac{5}{4p}+O(p^{-2})$ for $p\ge L$ and $1+\frac1{2p}+O(p^{-2})$ for
+$2<p<L$, giving $X^2(\log X)^{-7/4}(\log L)^{-3/4}$ on dyadic blocks. \ok
+
+\paragraph{5. Summation (Lemma 7).} After dropping $2^{\Omega(v)-\Omega(u)}\le1$ (the one use of
+$\Omega(v)\le\Omega(u)$), the dyadic sums converge because $(1+\eps)\log4-\frac52<-1$, that is
+$\log4<\frac32$. Replacing $\log(3N/u(u+v))$ by $\log(3N/X^2)$ is legitimate since $u(u+v)\le2N$ keeps
+the former bounded below. Both ranges of the second term are $(\log N)^{(1+\eps)\log4-3/2}\to0$.
+So $|A_N|>|S|/2\ge cN$. \ok
+
+\subsection{Step-by-step check: Della Pietra}
+
+\paragraph{1. Reduction.} Theorem~1.2 builds a 1-admissible $A_N\subseteq\{1,\dots,2N\}$ with
+$|A_N|\ge(1+\eta)N$; with $N=\lfloor X/2\rfloor$ this gives $f_1(X)\ge(\frac12+\frac\eta4)X$. \ok
+
+\paragraph{2. Centred anatomy (Lemma 3.1).} For $1<z<2$ and $A\log z>z-1$, at most
+$\ll Yz^{-K}$ integers $n\le Y$ (and $\ll Y\rho_Lz^{-K}$ rough ones) violate
+$\Omega_L(n,x)\le A\log(\log x/\log L)+K$ for some $x\ge L$, uniformly in $L$ and $K$. The Euler factor
+is $(p-1)/(p-z)=1+(z-1)/(p-z)$ and the geometric grid $r_j=(1+\theta)^j$ makes the Markov bounds
+summable. \ok
+
+\paragraph{3. The even layer (Lemma 4.1, Proposition 4.2).} The rough, centred-regular source
+$S\subseteq[\delta N,N]$ has density $\ge\frac{1-\delta}2\rho_L$, and the number of ``bad'' $b$
+(those with a conflict partner $c$ of no larger $\Omega$) is
+$\ll N\rho_L\{4^K(\log L)^{-3/2}+(\log L)^{1/4-M}(\log N)^{M-3/2}\}$ with $M=A\log4<\frac32$. This is
+Sawin's argument with centred budgets. Deleting bad elements leaves a 2-admissible $B_N$. \ok
+
+\paragraph{4. Mixed conflicts (Lemma 5.1, Proposition 5.2).} For odd $a,b$, $a+2b\mid ab$ iff
+$a=tw(2u+w)$, $b=tu(2u+w)$ with $\gcd(u,w)=1$; here $\gcd(2u+w,uw)=1$ because $w$ is odd. Majorising
+the two regularity indicators gives weights $\alpha^{\Omega(u)}\beta^{\Omega_{\ge L}(w)}s^{\Omega(x)}
+s^{\Omega_L(t,x)}$ with $\alpha=q_b^{-1}$, $\beta=q_o^{-1}$, $s=(q_bq_o)^{-1}$. We recomputed the
+local factors (15) and (16), the bound (17), and the exponent bookkeeping: a block contributes
+$(\log X)^E(\log L)^{-E-3}$ with $E=M+\alpha+\beta+2s-4$, and when $E<-1$ the dyadic sum from
+$X\gg L$ leaves $(\log L)^{-2}$. The residual range (18) is right. \ok
+
+\paragraph{5. Parameters (Section 6).} We recomputed the five margins of Della Pietra's Table~1 to
+30 digits: $A_b\log4-\frac52=-1.1137\ldots$, $A_o\log z_o-(z_o-1)=4.273\times10^{-6}$,
+$c\log z_o-1=2.112\times10^{-4}$, $1-c\log q_o=2.181\times10^{-4}$, $E=-1.000408\ldots$. All have the
+required sign and match the table. \ok
+
+\paragraph{6. Assembly (Section 7).} Odd--odd pairs never conflict (even sum, odd product);
+$2b,2d$ conflict iff $b+d\mid2bd$, excluded in $B_N$; a mixed conflict $a+2b\mid2ab$ is the same as
+$a+2b\mid ab$ because $a+2b$ is odd. The odd-host loss is $\ll N(\log L)^{-c\log z_o}=o(N\rho_L)$ and the
+mixed loss is $\ll N(\log L)^{c\log q_o-2}+o_L(N)=o(N\rho_L)$, using $c\log z_o>1>c\log q_o$. The
+order of choices (parameters, $K_b$, $L$, $K_o=\lceil c\log\log L\rceil$, $N$) is legal, and
+$|A_N|\ge N+N\rho_L/16$. \ok
+
+\subsection{Imported theorems}\label{sec:327inputs}
+
+Both papers use Tenenbaum's upper bound for mean values of nonnegative multiplicative
+functions~\cite[Theorem~III.3.5]{tenenbaum2015} and de la Bret\`eche and Tenenbaum's upper bound for
+multiplicative functions of three binary linear forms~\cite[Theorem~3.1]{dlbt2025}. We checked that
+each application meets the hypotheses as the papers state them, including the uniformity in~$L$ that
+lets the multiplicative function depend on the cutoff; we did not re-derive either theorem or compare
+Della Pietra's paraphrase (his equation~(1)) with the original. Della Pietra's Lean development does
+not assume either theorem: it proves the special cases it needs.
+
+\subsection{Minor points}
+
+In Sawin's Lemma~4 the printed line ``$(1+\bar\eps^2)<(1+\eps)$'' should read
+$(1+\bar\eps)^2<1+\eps$, and the displayed Euler factors there are garbled; Lemma~6 lacks a closing
+bracket in $X\ge L/(2(1+\delta^{-1}))$ (also noted on the forum). None affects the argument. The
+constants are inexplicit ($\eta=\rho_L/16$ for a large fixed $L$), which the problem allows.
+
+\subsection{Numerical checks}
+
+The parameter margins above (30-digit arithmetic). The blind check brute-forced Lemma~5.1 for all odd
+$a,b<600$ and Sawin's coordinates for $b,c<400$ with no mismatch, and computed Sawin's set $A_N$ for
+$N=500$, $2000$, $4000$: densities $0.574$, $0.559$, $0.548$, each set 2-admissible.
+
+\subsection{Lean}
+
+Della Pietra's development~\cite{dp327} (about 30{,}700 lines, Lean 4.33.0-rc1, Mathlib from a fork
+of Tao's at commit \texttt{da1f94df}) built from scratch (8{,}757 jobs). The fork commit is not on any
+branch, so the build failed until we fetched the commit by its hash; nothing else was changed.
+\texttt{Erdos327.Analytic.erdos327FullConclusion\_unconditional} and the two one-question theorems
+depend only on the standard axioms, and the sources contain no \texttt{sorry}, project axiom or
+\texttt{native\_decide}. The definitions of admissibility, of $\{1,\dots,N\}$ and of the two
+conclusions are, up to names, the Formal Conjectures definitions \texttt{Admissible1},
+\texttt{Admissible2}, \texttt{Question1} and \texttt{PositiveDensity2}; Formal Conjectures itself
+proves that these give \texttt{parts.i} and refute \texttt{parts.ii}. We did not write a
+cross-project bridge because the toolchains differ, but the match is literal.
+
+\subsection{Caveats}
+
+The two analytic inputs were not re-derived (\S\ref{sec:327inputs}). We did not search for other
+proofs beyond the forum and Della Pietra's own literature note.
+
+%======================================================================
+\section{Problem \#521: real roots of random \texorpdfstring{$\pm1$}{±1} polynomials}\label{sec:521}
+
+\subsection{The problem}
+
+Let $\eps_0,\eps_1,\dots$ be independent uniform signs, $f_n(x)=\sum_{k\le n}\eps_kx^k$, and $R_n$ the
+number of real roots of $f_n$. It is known that $\mathbb E R_n\sim\frac2\pi\log n$. Is
+$\lim R_n/\log n=2/\pi$ almost surely~\cite{erdosproblems}? The site notes that Erd\H{o}s's wording
+could also mean $\{0,1\}$ coefficients; both claims, and Formal Conjectures, use $\pm1$.
+
+\subsection{The claimed proofs}
+
+Two claims, both on the forum~\cite{forum521} with no comments: Vincent Lin and XianJun An (5~pages,
+written with GPT~5.5 Pro, submitted 1~August 2026)~\cite{anlin521}, and Rob Sneiderman (6~pages,
+21~July 2026, written with GPT-5.6 Pro and Codex)~\cite{sneiderman521}, a zero--one strengthening of a working note
+posted to the forum in April~\cite{kovac521}. Both rest on Do's strong law~\cite{do2024}: almost surely
+$R_n([-1,1])/\log n\to1/\pi$. Formal Conjectures links a separate Lean proof by Star Fleet
+Math~\cite{starfleet521}; the data file lists the problem as ``open (Lean)''.
+
+\subsection{Verdict}
+
+\textbf{Both correct.} Each proves that almost surely $f_n$ has no real root outside $[-1,1]$ for
+infinitely many $n$, so $\liminf R_n/\log n=1/\pi$ almost surely and the limit $2/\pi$ fails. The answer
+is \textbf{no}. Both checks found no gap. Sneiderman also proves $\limsup R_n/\log n\ge2/\pi$; that part
+rests on two further cited results (Can--Nguyen~\cite{cannguyen2025}; Do--Nguyen--Vu~\cite{dnv2015}) that we
+did not re-read, and is not
+needed for the answer.
+
+\subsection{Step-by-step check}
+
+\paragraph{1. Do's theorem.} Do~\cite[Theorem~1.1]{do2024}: for iid coefficients with mean~0,
+variance~1 and a bounded $(2+\eps)$ moment, $R_n([-1,1])/\log n\to1/\pi$ almost surely. Do's
+Section~7 notes that the $x\mapsto1/x$ symmetry does not carry over almost surely, because $f_n$ and its
+reversal are different sequences. Both claims exploit exactly this. \ok
+
+\paragraph{2. Lin--An: Abel criterion and records.} By summation by parts,
+$\sum a_jy^j=(1-y)\sum_{m<n}A_my^m+A_ny^n$, so non-positive prefix sums with $A_0<0$ force a negative
+value on $(0,1)$. With $S_n=\sum\eps_k$, $T_n=\sum(-1)^k\eps_k$ and $Y_m=(S_{2m-1},T_{2m-1})$, the steps
+of $Y$ are uniform on $\{(\pm2,0),(0,\pm2)\}$; the walk minus its coordinatewise running minimum is a
+reversible chain on $\N_0^2$, recurrent by Nash--Williams (the level-$r$ cut has conductance $(r+1)/2$
+and $\sum2/(r+1)=\infty$). A conditional Borel--Cantelli step adds a fresh $\eps_{2m}=-1$, and at such
+$n=2m$ the pair $(S_n,T_n)$ is a simultaneous record minimum; we checked every index range. Then the
+reversed polynomial has non-positive prefix sums on both sides, so $f_n$ has no root outside
+$[-1,1]$. \ok
+
+\paragraph{3. Sneiderman: cone records.} $P(x)=\frac{1+x}2(E+O)(x^2)+\frac{1-x}2(E-O)(x^2)$, so prefix
+pairs in the cone $\{u\ge|v|\}$ make $P>0$ on $0<|x|<1$. For the reversed $f_{2m+1}$ the prefix pairs
+are increments of a planar walk; the record events $A_m$ satisfy
+$P(A_m\cap A_\ell)=q_mq_{\ell-m-1}$ exactly, because the cone is closed under addition. With
+$q_m\asymp1/m$ (quadrant persistence), $\sum q_m=\infty$, Kochen--Stone~\cite{kochenstone1964} gives probability $\ge\frac12$
+of infinitely many records, and a tail argument gives probability~1. \ok
+
+\subsection{Minor points}
+
+None. (The blind check noted that a ``D,e'' in Lin--An's text is an extraction artefact.)
+
+\subsection{Numerical checks}
+
+With certified real-root isolation (FLINT/Arb, exact roots at $\pm1$ removed first), over 20 random sign
+sequences with $n\le400$, all 43 Lin--An times and all 122 cone-record times give an $f_n$ with no real
+root outside $[-1,1]$; in one control run, $f_n$ has such a root for 513 of 599 values of $n$, so the
+record times are genuinely special. The blind check found the same with floating-point roots (1{,}027
+and 1{,}817 times, 300 sequences).
+
+\subsection{Lean}
+
+The Star Fleet development~\cite{starfleet521} (commit \texttt{4f915a3}, about 23{,}000 lines, Lean
+4.31.0) built from scratch (3{,}774 jobs); \texttt{Erdos521.erdos\_521\_negative} uses standard axioms
+and the sources contain no escape hatch. It proves the result by its own route and does not cite Do. Its
+fair coin is Mathlib's Bernoulli measure, while Formal Conjectures uses $\frac12(\delta_{\rm true}+
+\delta_{\rm false})$; our bridge proves the two measures equal and derives the negation of the Formal
+Conjectures statement, copied verbatim, with standard axioms.
+
+\subsection{Caveats}
+
+Neither claim addresses the $\{0,1\}$ reading. Neither determines $\limsup R_n/\log n$. We did not
+re-check Do's proof.
+
+%======================================================================
+\section{Problem \#788: sum-avoiding sets in \texorpdfstring{$(n,2n)$}{(n,2n)}}\label{sec:788}
+
+\subsection{The problem}
+
+For $B\subseteq(2n,4n)$ call $C\subseteq(n,2n)$ admissible if no sum of two distinct elements of $C$
+lies in~$B$, and let $f(n)$ be the largest $t$ such that every $B$ has an admissible $C$ with
+$|B|+|C|\ge t$. Choi~\cite{choi1971} proved $f(n)\ll n^{3/4}$ and conjectured $f(n)\ll_\eps
+n^{1/2+\eps}$; the problem page records the later bound $n^{3/5+o(1)}$, which comes from work of Alon and
+Pham~\cite{erdosproblems,alonpham2025}.
+
+\subsection{The claimed proof}
+
+One claim, by Shouqiao Wang with GPT-5.6 Sol (19~July 2026, 15~pages)~\cite{wang788}, with a Lean
+formalization linked in the author's only comment. No human comments; Erd\H{o}s Problem a Day skipped
+the problem; Formal Conjectures has no statement for it.
+
+\subsection{Verdict}
+
+\textbf{Correct.} Wang proves $c\sqrt{n\log n}\le f(n)\le n^{1/2+C(\log\log n/\log n)^{1/3}}$ for all
+large $n$, so $f(n)=n^{1/2+o(1)}$ and Choi's conjecture holds. Both checks read every step and found no
+gap. The Lean development builds with standard axioms and states more than the problem asks.
+
+\subsection{Step-by-step check}
+
+\paragraph{1. Min--max identity (Proposition 2.1).} $C$ is admissible iff it is independent in
+$G_B=\bigcup_{s\in B}M_s$, where $M_s$ is the matching $\{c,c'\}$, $c+c'=s$. So
+$f(n)=\min_B(|B|+\alpha(G_B))$. After shifting, $H_A$ lives on $[N]_0$ with $A\subseteq\{1,\dots,2N-3\}$
+and $\Delta(H_A)\le|A|$. \ok
+
+\paragraph{2. Lower bound (Section 3).} If the edges of a graph use $b$ distinct sums of distinct
+labels then $\chi\le(b+3)/2$ (extreme labels in a critical subgraph). Triangles inject into
+3-subsets of $A$, so $\sum_vt_v\le b^3/2$, and at least $N/2$ vertices have neighbourhoods spanning
+$\le b^3/N$ edges. The Alon--Krivelevich--Sudakov theorem~\cite{aks1999} then gives
+$\alpha\ge c_0(N/b)\log\min(b^2,N/b)$, and the three ranges of $b$ give
+$|A|+\alpha(H_A)\gg\sqrt{N\log N}$. \ok
+
+\paragraph{3. A linear extractor (Section 4).} Theorem~4.1 asks for surjective linear maps
+$F_y:\F_p^{2r}\to\F_p^r$, $|Y|\le p^d$, extracting from every source of min-entropy $\ge r+s$ with
+average distance $<\frac13$, with $d,s=o(r)$. It is a mixed-alphabet version of Trevisan's
+extractor~\cite{trevisan2001} with the Raz--Reingold--Vadhan analysis~\cite{rrv2002}. We checked the
+short linear list-decodable code (Lemma~4.2, list size $2/\eta^2+1$), the suffix-slack weak design
+(Lemma~4.3, overlap excess $e_i\le r-i$), the hybrid and reconstruction argument (Proposition~4.4,
+count $\le J\,p^{d+r-1}$), and the pruning of rank-deficient seeds (fraction $\le3/40$, final
+average $\le2/37<\frac13$). \ok
+
+\paragraph{4. From kernels to a sum palette (Sections 5--6).} With $S=\bigcup_y\ker F_y$,
+$|S|\le p^{r+d}$, and an independent set $A$ of the sum graph has $|A|<p^{r+s}$: for each seed, $z$ and
+$-z$ cannot both lie in $F_y(A)$ ($p$ odd) and the zero fibre holds at most one point, so
+$|F_y(A)|\le(p^r+1)/2$ and the uniform distribution on $A$ is $\frac13$-far from uniform under every
+seed. The carry closure (Lemma~6.1, at most $2^{2r}$ carry patterns) lifts this to integer sums. \ok
+
+\paragraph{5. Parameters and translation (Sections 7--8).} $D$ is dominated by
+$\lambda^2\log\lambda\sim L^{2/3}(\log L)^{1/3}$ and $d/r=O((\log L/L)^{1/3})$, giving the stated exponent
+for every large $n$, not only along a subsequence; the translation back to $(n,2n)$ and $(2n,4n)$ is
+exact. \ok
+
+\subsection{Minor points}
+
+None affecting the proof. The method gives the exponent, not the order of $f(n)$; the paper says so.
+
+\subsection{Numerical checks}
+
+Exact $f(n)$ by brute force over all $B$ for $2\le n\le12$: $1,2,3,3,4,4,5,5,6,6,7$. This is far from
+the asymptotic range but confirms our reading of the definition (open intervals, distinct summands).
+The blind check verified $\min_{q\ge2}(2q-3+\lceil N/q\rceil)=\lceil\sqrt{8N}\rceil-3$ for
+$4\le N<20{,}000$ and Lemma~6.1's bound, which is tight, for three small $(p,2r)$.
+
+\subsection{Lean}
+
+Wang's development~\cite{wang788} (commit \texttt{b43def8}, about 10{,}500 lines, Lean 4.27.0)
+built from scratch (7{,}928 jobs); \texttt{Erdos788.erdos788 : Erdos788.MainTheorem} uses standard
+axioms and the sources contain no escape hatch. With no Formal Conjectures file, we audited the
+statement by hand: the intervals are \texttt{Ioo n (2n)} and \texttt{Ioo (2n) (4n)}, admissibility
+forbids sums of distinct elements, $f$ is the greatest threshold with the universal property (with a
+proved lemma that this is the integer maximum of the problem), and \texttt{MainTheorem} includes
+$\forall\eps>0$, eventually $f(n)\le n^{1/2+\eps}$, which is Choi's question verbatim, together with the
+explicit lower bound $\frac1{2000}\sqrt{n\log n}$ for $n\ge3$.
+
+\subsection{Caveats}
+
+We did not re-derive the Alon--Krivelevich--Sudakov theorem, which is needed only for the lower bound.
+
+%======================================================================
+\section{Problem \#809: anti-Ramsey numbers of the seven-cycle}\label{sec:809}
+
+\subsection{The problem}
+
+Let $\chi_S(n,e,H)$ be the least number of colours in an edge-colouring of some $n$-vertex graph with
+$e$ edges in which every copy of $H$ is rainbow. Burr, Erd\H{o}s, Graham and S\'os~\cite{begs1989}
+conjectured $\chi_S(n,\lfloor n^2/4\rfloor+1,C_{2k+1})\sim n^2/8$ for every fixed $k\ge3$, and proved a
+quadratic lower bound. Buci\'c, Chen and Ma~\cite{bcm2026} proved the cases $k\ge4$, so only $C_7$ was
+open.
+
+\subsection{The claimed proofs}
+
+Two claims, both posted on 27~September 2026 with no comments~\cite{forum809}: Asad
+Shahab~\cite{shahab809} (20~pages, with GPT-6 Astra, Claude Opus~5.5 and Aristotle), and Plasma
+AI~\cite{plasma809} (12~pages, with GPT-6 Astra and Claude Fable~5.1), posted as an independent proof.
+Both come with Lean developments registered on Palomar~\cite{palomar}. Formal Conjectures marks the
+$C_7$ case solved via Shahab.
+
+\subsection{Verdict}
+
+\textbf{Both correct.} Each proves $\chi_S(n,\lfloor n^2/4\rfloor+1,C_7)=(\frac18+o(1))n^2$; with
+Buci\'c--Chen--Ma this settles the conjecture for all $k\ge3$. The two proofs are different. Plasma's
+is entirely human-checkable. Shahab's has one computer-assisted step, a flag-algebra
+certificate; we re-ran it, checked its interpretation, and built his Lean development, which checks it
+again in the kernel. Both checks found no gap.
+
+\subsection{Step-by-step check: Shahab}\label{sec:809shahab}
+
+\paragraph{1. Weighted palettes (Sections 2--3).} Two edges are \emph{compatible} if no orientation
+joins them by complementary walks of lengths 2 and~3. When the weighted minimum degree $\delta$
+exceeds $\frac13$, no three neighbourhoods are disjoint; hence compatible pairs never mix triangular
+($T$) and non-triangular ($F$) edges, compatible triples lie in $F$ (Lemma~2.3), the palette cost
+splits as $\Phi=\Phi_F+c(T)-\nu$ with $\nu$ a fractional matching value (Proposition~2.4), and the
+private resources give $\Phi_F\ge\max_wq(w)$ (Lemma~2.5). The matching satisfies a root budget and a
+union bound $x(N(u)\cup N(v))\le\frac23$ (Lemmas~3.1, 3.2). \ok
+
+\paragraph{2. The certificate (Section 4).} Theorem~4.1 states
+$L=2B+(\frac12-m-2f-M)\Delta\ge0$ when $m\ge\frac14$, and $L\ge-a^*\xi$ when $m\ge\frac14-\xi$. In a
+five-position sampling space the objective (4.4) has $\mathbb E\,o=4L$; we checked each moment
+($\mathbb Et=2\Delta$, $\mathbb E(tT_{03}F_{34})=2B$, and so on). Lemma~4.2 asserts an exact identity
+$\sum_\pi o(H^\pi)=\sum_\pi(g+d+h+r+u)(H^\pi)+s_H$ for every admissible five-vertex coloured graph,
+with positive semidefinite Gram blocks and nonnegative multipliers. We checked by hand that every term
+on the right has nonnegative expectation under the stated hypotheses except the density term, whose
+expectation is $(m-\frac14)\sum_\theta\alpha_\theta P(\theta)$. We read the author's verifier line by
+line against (4.4)--(4.11), and \textbf{re-ran it}: all 117{,}916 admissible labelled graphs are covered
+by 1{,}436 disjoint orbits; the 15 Gram blocks pass exact elimination with 456 positive pivots; all
+1{,}436 identities hold with nonnegative slacks (39 zero); and $\max\alpha_\theta=383936867/10^9<1$.
+The output matches the author's recorded output exactly. \ok
+
+\paragraph{3. Finite palette bounds (Section 5).} $B/\Delta\ge f+\nu+\frac m2-\frac14$ gives
+$\Phi\ge\frac32m-\frac14$ (Theorem~5.2); averaging the cut through $N(w)$ gives $mc\ge4m^2-2\Delta$,
+so $\Delta\ge\rho/4$ (Lemma~5.3), and the stable form (Theorem~5.4) follows. \ok
+
+\paragraph{4. Transfer to graphs (Sections 6--9).} Regularity and triangle removal give a cleaned
+subgraph whose 2-, 3- and 5-walks lift to paths of the original graph avoiding a few vertices
+(Lemma~6.3); same-coloured wedges and incompatible same-coloured pairs then close into rainbow-violating
+$C_7$'s, so $r/h^2\ge\Phi(H)$ (Lemma~7.1). Far from bipartite, the stable bound applies
+(Proposition~7.2); near a cut, we checked the three explicit seven-cycles (8.7)--(8.9) and the count
+$\ge(\frac18-\frac98\tau)n^2$ (Lemma~8.1); the peeling Lemma~9.1 keeps one surplus edge. The upper bound
+is two cliques. \ok
+
+\subsection{Step-by-step check: Plasma AI}
+
+\paragraph{1. Joint cliques (Theorem 2.1).} Call $K$ a joint clique if every pair in $K$ (including
+equal pairs) is joined by walks of lengths 2 and~3. If every joint clique has weight $\le s$ then
+$Q\le\frac12(s^2+(W-s)^2)$. We checked the maximisation over the polyhedron, the first-order condition,
+the bound $d_p\le s$ (positive-weight neighbours of $p$ form a joint clique), the KKT identity
+$2Q-uW=sL$, and the weighted Hajnal lemma, which places a vertex of positive weight in every binding
+clique and gives the contradiction $d_p=u+L>s$. \ok
+
+\paragraph{2. Fractional colouring (Lemma 3.1, Theorem 3.2).} The savings bounds $\frac14$ and
+$p(1-p)$ (Cauchy--Schwarz with coefficients $c_i$; $(1-p+pk)^2\ge k$ for $p\ge\frac12$) are right.
+For a joint clique $K$ of mass $m\ge\frac12+\sqrt{Q-\frac14}$, edges inside $K$ conflict with each
+other and with every crossing edge; crossing edges project to an auxiliary graph on the outside, whose
+independent sets have disjoint neighbourhoods in $K$; both cases $Q_U\le u^2/4$ and $Q_U>u^2/4$ give
+$C\ge Q-\frac{1-m}4\ge Q-\frac18+\frac14\sqrt{Q-\frac14}$. \ok
+
+\paragraph{3. Walks to cycles (Lemma 4.1).} After regularity cleaning, two edges on a common closed
+seven-walk lie on a common $C_7$ of the original graph. We checked every case: disjoint edges with gaps
+$(1,4)$ and $(2,3)$ (including the subcases where the middle vertex is an endpoint) and the
+shared-endpoint parity cases, which need walks of length 3 to~5 only. \ok
+
+\paragraph{4. Nearly regular graphs and the main proof (Sections 5--6).} Lemma~5.1 (nearly bipartite)
+and Lemma~5.2 (minimum degree $n/2-o(n)$) build $C_7$-compatible families of $(\frac18-o(1))n^2$ edges;
+we checked their explicit seven-cycles. Lemma~5.3 removes $o(n)$ low-degree vertices when the degree
+variance vanishes; the bookkeeping uses that the current order $N$ shrinks. When the variance stays
+positive, reweighting $w_i=\frac1n+\gamma z_i$ raises the weighted density above $\frac14$: the linear
+term is exactly $\gamma\sigma_H^2$ and $|z^{\mathsf T}Az|\le\sigma_H^2$; then
+$(1+\gamma)^2(\frac18-\gamma)<\frac18$ gives the contradiction. \ok
+
+\paragraph{5. Beyond the threshold (Theorems 1.2, 1.3).} Not needed for the problem. We verified
+symbolically that the five-clique construction has edge density $\frac12-3s^2+4s^3$ and colour count
+$q-s^3$, and that $q-\frac14-(q-2s^3)^2=s^3(1-2s)^2(2-s)>0$, so the Buci\'c--Chen--Ma formula fails for
+$C_7$ at interior densities; at $q=\frac38$ the coefficients are $0.3384$, $23/64$ and $0.3643$, as
+stated. \ok
+
+\subsection{Minor points}
+
+None in either paper. Shahab's $383936867/10^9$ and Plasma's $q/2$ are printed correctly; the versions
+``/109'' and ``3q/2'' are text-extraction artefacts.
+
+\subsection{Numerical checks}
+
+The certificate re-run above (8~seconds, exact rational and integer arithmetic) and the symbolic
+identities of Theorem~1.3 (step~5 of the Plasma check).
+
+\subsection{Lean}\label{sec:809lean}
+
+\emph{Plasma AI.} The development~\cite{plasma809} (commit \texttt{bc0cc9f}, about 28{,}800 lines,
+Lean 4.35.0-rc3) built from scratch (2{,}477 jobs); \texttt{Erdos809.main\_result :
+Erdos809.Statement} uses standard axioms, and the sources contain no \texttt{sorry} (apart from the
+deliberate hole in the challenge file that Palomar's Comparator fills), project axiom or
+\texttt{native\_decide}. \texttt{Statement} is $\forall k\ge3$, $\chi_S(n,\lfloor n^2/4\rfloor+1,
+C_{2k+1})\sim n^2/8$: the development also formalizes the Buci\'c--Chen--Ma theorem for $k\ge4$, so it
+proves the whole conjecture, not only the $C_7$ case. Its definitions (rainbow copies of Mathlib's
+\texttt{cycleGraph}, palette \texttt{Fin c}, \emph{at least} $e$ edges) are the same in the challenge
+file and in the proof. Formal Conjectures asks for \emph{exactly} $e$ edges; the two minima agree
+because deleting edges destroys copies and keeps every remaining copy rainbow, but we did not
+formalize this.
+
+\emph{Shahab.} The development~\cite{shahab809} (commit \texttt{78c7f1a}, about 113{,}000 lines,
+Lean 4.35.0-rc2) built from scratch (3{,}568 jobs, about 40 minutes here, most of it in the
+certificate files). \texttt{Erdos809Palomar.main\_result}, \texttt{Erdos809.erdos\_809\_C7} and the
+author's bridge theorems \texttt{Erdos809.FormalConjecturesBridge.c7} and \texttt{.full} use standard
+axioms, and the sources contain no \texttt{sorry}, project axiom or \texttt{native\_decide}. The
+flag-algebra certificate of Lemma~4.2 is itself checked in Lean, by the kernel
+(\texttt{decide +kernel}), in 334 certificate files; so the one computer-assisted step of the paper
+is checked twice, by the author's Python verifier and by the Lean kernel. The bridge's definitions of
+\texttt{strongChromaticNum} and \texttt{IsRainbow} are, character for character, those of Formal
+Conjectures (commit \texttt{3bc39c3}), and \texttt{full} is the Formal Conjectures statement for all
+$k\ge3$; like Plasma's, this development also formalizes the Buci\'c--Chen--Ma cases.
+
+\subsection{Caveats}
+
+Both proofs use the regularity lemma and (Shahab) the triangle removal lemma in qualitative form, so the
+$o(n^2)$ is ineffective. The \#809 claims were written with help from Claude, which also did these
+checks.
+
+%======================================================================
+\section{Problem \#906: dense zeros of high derivatives}\label{sec:906}
+
+\subsection{The problem}
+
+Is there a nonzero entire function $f$ such that, for every strictly increasing $(n_k)$, the union of
+the zero sets of $f^{(n_k)}$ is dense in $\C$~\cite{erdosproblems}? Polynomials qualify trivially, so the
+question is about transcendental $f$. The condition is equivalent to: for every nonempty open $U$,
+$f^{(n)}$ has a zero in $U$ for all large $n$ (Hou's Lemma~1.1; both directions are elementary).
+
+\subsection{The claimed proofs}
+
+Eric Hou~\cite{hou906} (12~pages, with ChatGPT 5.6 Sol, 21~July 2026; also arXiv:2607.20816) uses the
+random Fock series $f(z)=\sum\xi_kz^k/\sqrt{k!}$ with $\xi_k$ uniform on the closed unit disk. ZhiJie
+He~\cite{he906} (6~pages, with GPT-5.6 Sol, GPT-6 Astra and Aristotle, September 2026) uses the explicit
+sparse series $F(z)=\sum_{j\ge1}z^{\nu_j}/\sqrt{\nu_j!}$, $\nu_j=\lfloor j^{3/2}\rfloor$. Both come
+with Lean developments. No comments on the forum~\cite{forum906}; Formal Conjectures marks the problem
+solved, citing Hou.
+
+\subsection{Verdict}
+
+\textbf{Both correct; the answer is yes.} Hou's paper is a complete and careful proof, and both checks
+found no gap in it. He's paper is a summary: its decisive estimates (the crossing-radius bound (2.11)
+and the tail domination (3.2), with the Rouch\'e step built on them) are only sketched, and it says the proofs are in
+Lean. As a paper it is not a complete proof; with its Lean development, which builds with standard
+axioms, the claim is correct. One formal point is open for both (\S\ref{sec:906lean}).
+
+\subsection{Step-by-step check: Hou}
+
+\paragraph{1. Setup.} The series converges normally on compacts uniformly in $\omega$, so every sample
+is entire, $F_n=f^{(n)}$ is jointly continuous in $(\omega,z)$, all coefficients are nonzero almost
+surely (so $f$ is not a polynomial), $|f(z)|\le\sqrt2\,e^{|z|^2}$, and the order is exactly two. \ok
+
+\paragraph{2. Estimates (Lemmas 2.1--2.3).} The saddle lower bound at $m=\lfloor r\sqrt n\rfloor$ and
+the upper bound $\log S_n(r)\le\frac12\log n!+r\sqrt n+\frac{r+r^2}2$ (Cauchy--Schwarz with
+$t=r/(r+\sqrt n)$); the pointwise tail $P(p_n(z)-\log|F_n(z)|>s+L_n)\le e^{-2s}$ by isolating one
+coefficient and using the area of a disk; and the circle-average tail $P(\bar Y\ge t)\le2e^{-t/8}$ by
+the layer-cake formula. We re-derived each inequality. \ok
+
+\paragraph{3. Holes are rare (Section 3).} The circular mean of $|c+re^{i\theta}|$ exceeds $|c|$
+strictly (Lemma~3.1); on a zero-free disk $\log|F_n|$ is harmonic (Lemma~3.2); so on the hole event the
+averaged shortfall is at least $\gamma(c,r)\sqrt n-C(c)-L_n$, which has probability
+$\le2\exp(-\gamma\sqrt n/16)$, summable. Borel--Cantelli over the countable basis of rational disks
+$B(c,R)$, $0<R<|c|$, finishes the proof. The hole events are measurable (Lemma~3.3). \ok
+
+\paragraph{4. Boas--Reddy (Corollary 4.1).} The function also contradicts Theorem~1 of Boas and
+Reddy~\cite{boasreddy1973} as printed; the deduction is immediate. This is not needed for the problem, and
+we did not check the wording of the Boas--Reddy source.
+
+\subsection{Step-by-step check: He}
+
+He's paper states its key estimates and refers to the Lean development for their proofs, so a
+step-by-step check of the paper alone is not possible. We checked what the paper does prove: the
+support gaps $q_j\asymp n^{1/3}$, the majorant, the termwise derivative, the discrete concavity
+(2.6)--(2.9) with $\frac1{4(m+1)}\le d(k)-d(k+1)\le\frac1{m+1}$, and the zeros
+$z_{j,\ell}=\rho_je^{(2\ell+1)\pi i/q_j}$ of the two-term model. The scalings are consistent (covering
+radius $\asymp n^{-1/6}$). The crossing-radius bound (2.11) and the tail bound (3.2) are only sketched, and so is the Rouch\'e
+step that uses them (the blind check verified that step given (3.2)). All three are proved in the
+Lean development (\S\ref{sec:906lean}). \ok
+
+\subsection{Minor points}
+
+None in Hou. In He, the exposition gap above; it is not an error.
+
+\subsection{Numerical checks}
+
+The full check ran no separate numerics for \#906; for He's construction the Lean development is
+the check. The blind check counted the zeros of He's $F^{(n)}$ by the argument principle on disks of
+radius $0.25$ for $n=200$, $1000$ and $3000$: a disk centred on a predicted crossing circle
+($\rho_j\approx2.52$ at $n=3000$) held exactly one zero, as predicted.
+
+\subsection{Lean}\label{sec:906lean}
+
+Hou's development~\cite{hou906lean} (tag v1.0.0, about 3{,}400 lines, Lean 4.28.0) and He's~\cite{he906}
+(commit \texttt{1710a80}, about 6{,}700 lines, Lean 4.28.0) both built from scratch (2{,}967 and
+8{,}061 jobs). Hou's main theorem gives a nonzero, differentiable, non-polynomial $f$ with the growth
+bound, the cofinite zero property and density along every \texttt{StrictMono} sequence; He's gives, for
+the explicit $F_{3/2}$, a zero of $F^{(n)}$ in every nonempty open set for all large $n$, plus the
+quantitative results of his paper. All use standard axioms and contain no escape hatch.
+
+\emph{The open formal point.} Formal Conjectures states \#906 with
+\texttt{Transcendental (Polynomial $\C$) f}, where $\C[z]$ acts on functions by evaluation: $f$ satisfies
+no nonzero polynomial equation with polynomial coefficients. Both developments prove only that $f$ is
+not a polynomial. For entire functions the two agree (an entire function algebraic over $\C(z)$ has
+polynomial growth, hence is a polynomial), and the density part transfers directly, but that classical
+lemma is not formalised by either author or by us. So neither Lean development proves the Formal
+Conjectures statement verbatim; each proves its mathematics.
+
+\subsection{Caveats}
+
+He's paper alone does not prove his theorem. The formal point above.
+
+%======================================================================
+\section{Limitations}\label{sec:limits}
+
+\begin{enumerate}
+\item \textbf{AI checks.} All checks were done with assistance from Claude (Anthropic), under the author's direction
+(\S\ref{sec:methods}). The blind checks are independent of the full checks in what they saw, not in
+how they reason. The \#809 proofs were themselves written with help from Claude.
+Agreement is evidence, not a substitute for a referee.
+\item \textbf{Not refereed.} No person other than the author has checked these verifications.
+\item \textbf{Imported theorems not re-proved.} Do's strong law (\#521), the de la
+Bret\`eche--Tenenbaum and Tenenbaum mean-value theorems (\#327), the Alon--Krivelevich--Sudakov
+theorem (\#788), and the regularity, removal and embedding lemmas (\#809) were used as stated.
+\item \textbf{Lean.} We did not rebuild Mathlib from source and did not run a checker independent of
+Lean's own kernel. We did not read the proof bodies of the Lean developments line by line; we audited
+statements, axioms and escape hatches. We wrote a Formal Conjectures bridge only for \#521; for \#327
+the match is literal; for \#809 Shahab's own bridge, which we rebuilt, proves the Formal Conjectures
+statement; for \#906 a classical lemma is missing (\S\ref{sec:906lean}).
+\item \textbf{Literature.} Our searches for earlier or parallel proofs were brief.
+\end{enumerate}
+
+%======================================================================
+\section{Credits, AI use and availability}\label{sec:credits}
+
+\paragraph{Credits.} The proofs checked here are by Donald Della Pietra and Will Sawin (\#327); Vincent
+Lin and XianJun An, and Rob Sneiderman (\#521), with a Lean proof by Star Fleet Math; Shouqiao Wang
+(\#788); Asad Shahab and Plasma AI (\#809), building on Buci\'c, Chen and Ma; and Eric Hou and ZhiJie He
+(\#906). Each disclosed the AI systems named above. Thomas Bloom maintains the Erd\H{o}s problems site;
+Terence Tao and others maintain the record of AI contributions; the Formal Conjectures project provided
+formal statements; Palomar registers formal proofs; Erd\H{o}s Problem a Day tracks which claims have
+been read.
+
+\paragraph{AI use.} The checks, the numerical programs, the Lean bridge and the first draft of this
+note were produced with assistance from Claude (Anthropic), under the author's direction. I have reviewed the
+result.
+
+\paragraph{Availability.} The check reports, programs, outputs and Lean files are available from the
+author on request, at \href{mailto:support@longlight.games}{\texttt{support@longlight.games}}.
+
+\bibliographystyle{plain}
+\begingroup\sloppy
+\bibliography{kelbo-2026-erdos-verifications-vol3}
+\endgroup
+
+\end{document}

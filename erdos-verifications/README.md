@@ -2,10 +2,11 @@
 
 Since spring 2026 many proofs of open problems on Thomas Bloom's
 [Erdős problems site](https://www.erdosproblems.com) have been posted that were written largely by
-AI systems. Most had no public human check. These two notes report independent checks of twelve
-of them, read in full against their original sources.
+AI systems. Most had no public human check. These four notes report independent checks of the
+proofs claimed for twenty-two of them, read in full against their original sources.
 
-Both notes are **not refereed**, and the checks were **AI-assisted** (see below).
+The notes are **not refereed**, and the checks were done **with assistance from Claude
+(Anthropic)** (see below).
 
 ## Volume 1: Problems 671, 836, 956, 1133, 1201
 
@@ -38,6 +39,39 @@ LaTeX source [`.tex`](kelbo-2026-erdos-verifications-vol2.tex), bibliography
 | 1016 | correct: h(n) = log₂ n + log* n + O(1) |
 | 1095 | correct: g(k) < lcm(1, …, k) for all large k. This settles the lcm conjecture, not "estimate g(k)" |
 
+## Volume 3: Problems 327, 521, 788, 809, 906
+
+[`kelbo-2026-erdos-verifications-vol3.pdf`](kelbo-2026-erdos-verifications-vol3.pdf) (18 pages;
+LaTeX source [`.tex`](kelbo-2026-erdos-verifications-vol3.tex), bibliography
+[`.bib`](kelbo-2026-erdos-verifications-vol3.bib))
+
+| # | verdict |
+|---|---|
+| 327 | both proofs correct (Della Pietra; Sawin): Question 1 yes, Question 2 no |
+| 521 | both proofs correct: liminf R_n / log n = 1/π almost surely, so the answer is no |
+| 788 | correct: c √(n log n) ≤ f(n) ≤ n^{1/2+o(1)}, so Choi's conjecture holds |
+| 809 | both proofs correct (Shahab; Plasma AI): χ_S(n, ⌊n²/4⌋+1, C₇) = (1/8 + o(1)) n², completing the conjecture |
+| 906 | both proofs correct: yes. Hou's paper is complete; He's paper is a sketch whose key estimates are proved only in Lean |
+
+We built seven of the authors' Lean developments ourselves (standard axioms only) and re-ran the
+computer certificate behind Shahab's proof of 809.
+
+## Volume 4: Problems 786, 1002, 1039, 1040, 1070
+
+[`kelbo-2026-erdos-verifications-vol4.pdf`](kelbo-2026-erdos-verifications-vol4.pdf) (21 pages;
+LaTeX source [`.tex`](kelbo-2026-erdos-verifications-vol4.tex), bibliography
+[`.bib`](kelbo-2026-erdos-verifications-vol4.bib))
+
+| # | verdict |
+|---|---|
+| 786 | correct, for products of distinct elements: both questions have answer no (Li); Gessel's density bound 7/8 answers the first |
+| 1002 | correct: S_n(α)/log n tends to the Cauchy law of scale 1/(2π). Kwon checked in full, Wang in part; this confirms an earlier audit by Mian and Siddique |
+| 1039 | correct: n R_n → π/2, the sharp constant |
+| 1040 | correct: μ(F) = 0 whenever the transfinite diameter is at least 1 |
+| 1070 | correct: some unit-distance graph has independence ratio below 1/4 (certificate re-checked by our own exact program) |
+
+We built none of the Lean developments in this volume; their statements were audited by reading.
+
 ## Revisions
 
 - 15 December 2026: both notes revised to add our own rebuilds of the Lean proofs for Problem 836
@@ -46,8 +80,8 @@ LaTeX source [`.tex`](kelbo-2026-erdos-verifications-vol2.tex), bibliography
 
 ## How the checks were done
 
-The checks were AI-assisted: each was carried out by a Claude model (Anthropic) in its own
-session, under the author's direction. Every problem had two checks:
+The checks were done with assistance from Claude (Anthropic): each was carried out by Claude in
+its own session, under the author's direction. Every problem had two checks:
 
 - **a full check**, which read the claimed proof line by line, compared cited theorems with their
   sources, ran numerical sanity checks, and built the Lean development where possible, with our
@@ -56,7 +90,7 @@ session, under the author's direction. Every problem had two checks:
   the full check, its verdict or our notes.
 
 The two checks agreed on every verdict (Problem 1201 also had a third check). All checks were done
-by models of one family, so they are not independent in the way two human referees are. The author
+by Claude, so they are not independent in the way two human referees are. The author
 directed the work and reviewed the reports and the notes. No other person has checked these
 verifications yet; corrections are welcome.
 
@@ -69,7 +103,7 @@ pdflatex kelbo-2026-erdos-verifications && bibtex kelbo-2026-erdos-verifications
   && pdflatex kelbo-2026-erdos-verifications && pdflatex kelbo-2026-erdos-verifications
 ```
 
-(and the same for `-vol2`). On Debian or Ubuntu the packages `texlive-latex-extra`,
+(and the same for `-vol2`, `-vol3` and `-vol4`). On Debian or Ubuntu the packages `texlive-latex-extra`,
 `texlive-fonts-recommended`, `lmodern` and `cm-super` are enough.
 
 ## Contact
