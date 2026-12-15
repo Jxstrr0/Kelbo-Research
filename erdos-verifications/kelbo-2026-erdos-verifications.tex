@@ -55,7 +55,8 @@ verifications of Problems \#671, \#836, \#956, \#1133 and \#1201}
   {\small Independent}\\
   {\small\href{mailto:support@longlight.games}{\texttt{support@longlight.games}}}\\[0.3em]
   {\small\itshape 15 December 2026. Not refereed; the verifications were AI-assisted (see \S\ref{sec:methods}).}\\
-  {\small\itshape This note replaces the author's earlier note on Problem \#1201 alone, whose content is \S\ref{sec:1201}.}}
+  {\small\itshape This note replaces the author's earlier note on Problem \#1201 alone, whose content is \S\ref{sec:1201}.}\\
+  {\small\itshape Revised 15 December 2026: adds our rebuild of the \#836 Lean proof (\S\ref{sec:836lean}).}}
 \date{}
 
 \begin{document}
@@ -79,7 +80,7 @@ original sources:
   one Lean development, built and kernel-checked by us; our own statement bridge \\
 836 (ii) & L.~Price with GPT-5.5 Pro (April 2026) &
   \textbf{correct}: two edges meet in $\ge\lfloor r/2\rfloor$ vertices &
-  third-party Lean proof read but not rebuilt by us \\
+  third-party Lean proof built and kernel-replayed by us; our bridge to the Formal Conjectures statement \\
 956 & P.~Chojecki with GPT-5.5 Pro (April 2026) &
   \textbf{correct}: $h(n)\ge\frac{5}{192}n^{4/3}$, so $h(n)=\Theta(n^{4/3})$ with Erd\H{o}s--Pach &
   author's Lean file checks only the arithmetic \\
@@ -97,12 +98,11 @@ original sources:
 given only the original sources, with no access to the first check, its verdict or our notes.
 Problem \#1201 had a third check as well. All checks on all five problems reached the same
 verdict. Where a proof cites outside theorems, we compared the statements with the sources. We ran
-numerical sanity checks for every problem, and built the Lean proof for \#671 ourselves.
+numerical sanity checks for every problem, and built the Lean proofs for \#671 and \#836 ourselves.
 
 \textbf{Caveats} (each is stated in its own section): priority for \#956 belongs to Valtr's 2005
 announcement, and its upper bound is quoted, not re-checked; \#1133 is already settled formally; the
-two \#671 claims share one formal development; we did not rebuild the \#836 Lean proof; \#1201
-depends on how ``density'' is read. No person other than the author has checked these
+two \#671 claims share one formal development; \#1201 depends on how ``density'' is read. No person other than the author has checked these
 verifications.
 \end{summarybox}
 
@@ -173,7 +173,9 @@ verdicts. No other person has yet checked these verifications.
 exact and high-precision arithmetic, linear programming and SAT solving, as described in each
 section. No finite computation proves an asymptotic statement; the point of these checks is to
 catch false lemmas and misread definitions. For \#671 we compiled the Lean proof ourselves and
-wrote an independent restatement of the problem in Lean (\S\ref{sec:671lean}).
+wrote an independent restatement of the problem in Lean (\S\ref{sec:671lean}). For \#836 we
+rebuilt the third-party Lean package and proved the Formal Conjectures statement from it
+(\S\ref{sec:836lean}).
 
 \paragraph{Sources.} Every source was read on 15 December 2026. Where we give a SHA-256 hash, it is
 the hash of the file we checked.
@@ -447,7 +449,7 @@ on $7$ to $13$ vertices, nor for $r=6$, $t=2$ on $11$ to $14$ vertices; as a con
 Fano plane for $r=3$, $t=1$. The blind check confirmed by brute force over all $128$ colourings that
 the Fano plane is not $2$-colourable.
 
-\subsection{Lean status and fidelity}
+\subsection{Lean status and fidelity}\label{sec:836lean}
 
 \paragraph{Statement.} The Formal Conjectures statement \texttt{erdos\_836.parts.ii}~\cite{formalconjectures}
 reads: there is $c>0$ such that for all $r\ge2$, all $n$ and every family $H$ of subsets of
@@ -465,9 +467,18 @@ contain no \texttt{sorry}, \texttt{axiom}, \texttt{native\_decide}, \texttt{impl
 \texttt{extern}; the declared axioms are the standard three; and the package ships a configuration
 checked with two kernels. An earlier independent port also exists.
 
-\paragraph{Not done.} \textbf{We did not rebuild this Lean package}: installing the toolchain
-required a step our environment did not allow at the time. Our Lean statement rests on reading the
-files and the Palomar registration, not on our own kernel run. A rebuild takes about an hour.
+\paragraph{Rebuild.} We rebuilt the package at commit \texttt{994b4c0} with the official
+Lean~4.35.0-rc2 release and the Mathlib cache at the pinned revision \texttt{0653561}. Its own
+verification script passes: the proof modules compile with \texttt{sorry} treated as an error, and
+all 32 \texttt{\#print axioms} reports, including the one for \texttt{erdos\_836.parts.ii}, give
+exactly \texttt{[propext, Classical.choice, Quot.sound]}. The only \texttt{sorry} in the package is
+in its statement template \texttt{Challenge.lean}, which the proof does not import. We then wrote a
+bridge file that copies the four Formal Conjectures definitions and the statement
+\texttt{erdos\_836.parts.ii} word for word (Formal Conjectures commit \texttt{3bc39c3}) and proves
+it from the package's theorem; it also uses only the standard axioms. Finally, Lean's kernel
+checker \texttt{leanchecker} replayed every declaration of the three proof modules, of the
+solution file and of our bridge without error. This replay did not re-check Mathlib itself: the
+slower mode that would do so did not finish within our session's time limit.
 
 \subsection{Caveats}
 
@@ -1077,9 +1088,9 @@ how they reason. Agreement between them is evidence, not a substitute for a refe
 \item \textbf{Sources not obtained.} Erd\H{o}s--Pach 1990 (\#956, upper bound only); the Lean source
 of the Palomar proof for \#1133. The blind check for \#1133 did not see the two cited papers; the
 full check did.
-\item \textbf{Lean not rebuilt.} We built the \#671 Lean proof ourselves. We did not rebuild the
-\#836 package, did not compile the \#956 file (which in any case covers only arithmetic), and did
-not read the \#1133 Lean proof.
+\item \textbf{Lean.} We built the \#671 and \#836 Lean proofs ourselves, but did not re-check
+Mathlib itself. We did not compile the \#956 file (which in any case covers only arithmetic), and
+did not read the \#1133 Lean proof.
 \item \textbf{Literature and intent.} Our literature searches were brief. We did not check
 Erd\H{o}s's original sources for the intent behind \#671.
 \end{enumerate}
@@ -1097,7 +1108,7 @@ problems site; Terence Tao and others maintain the record of AI contributions; t
 Conjectures project provided formal statements. The forum comments of Terence Tao, Will Sawin and
 Thomas Bloom settled how \#1201 should be read.
 
-\paragraph{AI use.} The checks, the numerical programs, the Lean bridge for \#671 and the first
+\paragraph{AI use.} The checks, the numerical programs, the Lean bridges (\#671, \#836) and the first
 draft of this note were produced with Claude Code (Anthropic) under the author's direction. I have
 reviewed the result.
 
