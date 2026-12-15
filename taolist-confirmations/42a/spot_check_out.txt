@@ -1,0 +1,6 @@
+n= 2  smallest max_k |p_k| found = 0.874032  (claim: >= 0.50332)
+n= 3  smallest max_k |p_k| found = 0.824784  (claim: >= 0.50332)
+n= 4  smallest max_k |p_k| found = 0.797960  (claim: >= 0.50332)
+n= 5  smallest max_k |p_k| found = 0.781112  (claim: >= 0.50332)
+n= 6  smallest max_k |p_k| found = 0.775311  (claim: >= 0.50332)
+n= 7  smallest max_k |p_k| found = 0.788548  (claim: >= 0.50332)
