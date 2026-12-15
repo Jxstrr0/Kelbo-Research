@@ -37,7 +37,7 @@ which is above the claimed endpoint by 5.3 × 10⁻⁵⁰. Here D = H(X − Y) a
 
 ## 4. Checks
 
-Our checker is `taolist-verify/3c/check_3c.py`, with output in `check_3c_out.txt`. It was written from the paper's statement of Theorem 2.2 and §1.2 only. It shares no code with the author's verifiers, and we did not run or read those verifiers. All logarithms and sums use Arb ball arithmetic (python-flint) at 600 bits, so every number below is a rigorous enclosure.
+Our checker is `code/check_3c.py`, with output in `data/check_3c_out.txt`. It was written from the paper's statement of Theorem 2.2 and §1.2 only. It shares no code with the author's verifiers, and we did not run or read those verifiers. All logarithms and sums use Arb ball arithmetic (python-flint) at 600 bits, so every number below is a rigorous enclosure.
 
 | Check | Result |
 |---|---|

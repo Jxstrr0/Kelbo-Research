@@ -33,7 +33,7 @@ This is the part the earlier replay did not cover. Together with @arhancanli's c
 
 ## 4. Checks
 
-Full logs are in `taolist-verify/42a/build_record.txt`.
+Full logs are in `data/build_record_42a.txt`.
 
 | Check | Result |
 |---|---|
@@ -45,7 +45,7 @@ Full logs are in `taolist-verify/42a/build_record.txt`.
 | Our own `#print axioms C42a.c42a_turan_lower_bound` | `[propext, Classical.choice, Quot.sound]` |
 | `lake env leanchecker -v Solution` | replayed, exit 0 |
 | `powerSum`, `maxPowerSum`, `turanR`, `turanC42`, `TargetStatement` in the proof versus `Challenge.lean` | textually identical (both in namespace `C42a`) |
-| Numerical sanity check: smallest max_k \|p_k\| found by random search, n = 2 to 7 (`42a/spot_check.py`) | 0.87, 0.82, 0.80, 0.78, 0.78, 0.79. All above 0.50332, so there is no conflict with the claim. This is not a proof. |
+| Numerical sanity check: smallest max_k \|p_k\| found by random search, n = 2 to 7 (`code/spot_check_42a.py`, output in `data/spot_check_42a_out.txt`) | 0.87, 0.82, 0.80, 0.78, 0.78, 0.79. All above 0.50332, so there is no conflict with the claim. This is not a proof. |
 
 **Statement audit.** The Lean statement is checked against Tao's definition.
 
