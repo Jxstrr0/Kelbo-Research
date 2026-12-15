@@ -8,6 +8,19 @@ proofs claimed for twenty-two of them, read in full against their original sourc
 The notes are **not refereed**, and the checks were done **with assistance from Claude
 (Anthropic)** (see below).
 
+## Papers
+
+| volume | problems | pages | posted | revised | files |
+|---|---|---|---|---|---|
+| 1 | 671, 836, 956, 1133, 1201 | 22 | 15 Dec 2026 | 15 Dec 2026 | [PDF](kelbo-2026-erdos-verifications.pdf) · [`.tex`](kelbo-2026-erdos-verifications.tex) · [`.bib`](kelbo-2026-erdos-verifications.bib) |
+| 2 | 252, 260, 306, 486, 634, 1016, 1095 | 24 | 15 Dec 2026 | 15 Dec 2026 | [PDF](kelbo-2026-erdos-verifications-vol2.pdf) · [`.tex`](kelbo-2026-erdos-verifications-vol2.tex) · [`.bib`](kelbo-2026-erdos-verifications-vol2.bib) |
+| 3 | 327, 521, 788, 809, 906 | 18 | 15 Dec 2026 | | [PDF](kelbo-2026-erdos-verifications-vol3.pdf) · [`.tex`](kelbo-2026-erdos-verifications-vol3.tex) · [`.bib`](kelbo-2026-erdos-verifications-vol3.bib) |
+| 4 | 786, 1002, 1039, 1040, 1070 | 21 | 15 Dec 2026 | | [PDF](kelbo-2026-erdos-verifications-vol4.pdf) · [`.tex`](kelbo-2026-erdos-verifications-vol4.tex) · [`.bib`](kelbo-2026-erdos-verifications-vol4.bib) |
+
+The verdicts for each problem are below. The papers sit at the top of this folder and keep these
+exact paths for good, because they are linked from elsewhere. Supporting programs and Lean files,
+if published later, will go in `code/` and `data/`.
+
 ## Volume 1: Problems 671, 836, 956, 1133, 1201
 
 [`kelbo-2026-erdos-verifications.pdf`](kelbo-2026-erdos-verifications.pdf) (22 pages; LaTeX source
@@ -108,6 +121,6 @@ pdflatex kelbo-2026-erdos-verifications && bibtex kelbo-2026-erdos-verifications
 
 ## Contact
 
-Kelbo · support@longlight.games
+Kelbo · support@longlight.games · [all projects](../README.md)
 
 Check reports, programs and Lean files are available on request.
