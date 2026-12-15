@@ -37,7 +37,7 @@ One check is still open. We could not complete a `leanchecker` replay of the pro
 
 ## 4. Checks
 
-Full logs are in `taolist-verify/84a/build_record.txt`.
+Full logs are in `data/build_record_84a.txt`.
 
 | Check | Result |
 |---|---|
