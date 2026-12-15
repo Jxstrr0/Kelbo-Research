@@ -1,0 +1,43 @@
+# 84a build record, 15 Dec 2026
+repo spiderduckpig/planar-unit-distances @ ebe024885fc9738ee557f8dbb6fa5f9f7f8aab85
+toolchain: leanprover/lean4:v4.35.0-rc2; Mathlib rev 065356127b1dc0016f66b7283ce0ce2c4055aa55 from lake exe cache get
+project Lean files: 3463 (plus Challenge.lean, Solution.lean); all .lean lines outside .lake (including third-party/): 1,001,847
+machine: 4 cores, 15 GB RAM. First run 20:20-20:45 UTC (paused by us to free memory for another build, no errors), resumed 21:41 UTC.
+
+## scan for axiom declarations / sorry / native_decide / implemented_by / extern / ofReduceBool / unsafe (comments excluded)
+UnitDistance/DyadicCertificates.lean:11:All finite identities use kernel-reduced `decide`, never native_decide. -/
+UnitDistance/Upstream/AINTLIB/AuxiliaryFunction.lean:19:Real, `sorry`-free definitions of the auxiliary functions from Belabas–Friedman,
+(both hits above are inside comments)
+
+## failures across both build logs: 0
+
+## final lake build Challenge Solution (tail)
+✔ [12396/12397] Built Solution (2.6s)
+Build completed successfully (12397 jobs).
+
+real	55m56.902s
+user	202m4.577s
+sys	14m54.096s
+
+## sorry warnings across both build logs
+      2 warning: Challenge.lean:28:8: declaration uses `sorry`
+
+## #print axioms (module file, public import Solution)
+'PlanarUnitDistance84.sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarUnitDistance84.sequence : ∃ U,
+  Filter.Tendsto (fun j => (U j).card) Filter.atTop Filter.atTop ∧
+    Filter.Tendsto (fun j => ↑{e ∈ U j ×ˢ U j | dist e.1 e.2 = 1}.card / 2 / ↑(U j).card ^ ↑(104482417 / 100000000))
+      Filter.atTop Filter.atTop
+
+## statement text: Challenge.lean vs Solution.lean (theorem block)
+7c7
+<   by sorry
+---
+>   UnitDistance.MixedTower.improves.2
+
+## lake env leanchecker -v Solution
+leanchecker found a problem in Solution
+replaying Solution
+uncaught exception: failed to read file '/home/user/src/planar-unit-distances/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Computability/AkraBazzi/GrowsPolynomially.olean.private'
+exit 1
+Not completed here. Cause measured: leanchecker memory-maps every imported .olean and .olean.private; its map count reached 63,102 just before the failure, against this container's vm.max_map_count of 65,530 (we did not change this system setting). A machine with a higher map limit is needed. This is an environment limit, not a defect of the proof; the ordinary build kernel-checked every declaration.
