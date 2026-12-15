@@ -1,0 +1,35 @@
+# 42a build record, 15 Dec 2026
+repo math-optimization-problems/c42a-turan-power-sum-constant @ 6162671fbdd3178e9c3673c52e4c19bc68d103d8, folder lower-bound-lean
+toolchain: leanprover/lean4:v4.36.0; Mathlib v4.36.0 from lake exe cache get
+machine: 4 cores, 15 GB RAM. Each Slab*Part* module needs about 5.4 GB, so after a first parallel pass ran out of memory the remaining 137 slab modules were built two at a time (lake build <module>), then a final plain lake build.
+
+## SHA256SUMS.txt check
+    214 OK
+
+## slab pass
+Tue Dec 15 20:55:17 UTC 2026
+slab modules built: 137, failures: 0
+Tue Dec 15 21:38:49 UTC 2026
+
+## final lake build (tail)
+✔ [4315/4322] Built TuranPowerSum.CoverChainAndMain (3.1s)
+✔ [4317/4322] Built Solution (977ms)
+✔ [4320/4322] Built AxiomAudit (997ms)
+Build completed successfully (4322 jobs).
+
+real	1m24.977s
+user	1m55.749s
+sys	0m5.882s
+
+## sorry warnings across all build logs
+      2 warning: Challenge.lean:46:8: declaration uses `sorry`
+
+## #print axioms (import Solution only)
+'C42a.c42a_turan_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+C42a.c42a_turan_lower_bound : C42a.TargetStatement
+@[reducible] def C42a.TargetStatement : Prop :=
+(∀ (n : ℕ) (hn : 1 ≤ n), 12583 / 25000 ≤ C42a.turanR n hn) ∧ 12583 / 25000 ≤ C42a.turanC42
+
+## lake env leanchecker -v Solution
+replaying Solution
+exit 0
