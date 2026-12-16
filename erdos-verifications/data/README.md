@@ -32,7 +32,8 @@ again on 16 December 2026 and match the 15 December run behind the notes (apart 
 - `plasma_build_2026-12-16.log`: the Plasma build again on 16 Dec 2026 (2,477 jobs, 173 s),
   same axioms.
 - `shahab_build_2026-12-16.log`: the Shahab build again on 16 Dec 2026 (3,568 jobs, 59 minutes
-  on 4 cores), same axioms for all four theorems.
+  on 4 cores), same axioms for all four theorems. The warnings in it are style linters on the
+  author's code, not errors.
 - `plasma_build_2026-12-15.log`: build of plasma-ai/erdos-809 at `bc0cc9f` (2,477 jobs) and the
   axioms of `Erdos809.main_result`.
 - `shahab_build_2026-12-15.log`: build of Asad-Shahab/erdos-809-lean at `78c7f1a` (3,568 jobs,
