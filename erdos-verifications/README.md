@@ -1,4 +1,4 @@
-# Verifications of AI-assisted proofs of Erdős problems
+# Verifications of proofs of Erdős problems
 
 Since spring 2026 many proofs of open problems on Thomas Bloom's
 [Erdős problems site](https://www.erdosproblems.com) have been posted that were written largely by
