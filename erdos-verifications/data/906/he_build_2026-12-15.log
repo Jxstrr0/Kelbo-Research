@@ -1,0 +1,45 @@
+Tue Dec 15 19:53:29 UTC 2026
+Decompressing 8007 file(s) (3 already decompressed)
+Decompressed in 35747 ms
+Completed successfully!
+Tue Dec 15 19:54:54 UTC 2026
+✔ [8050/8061] Built RequestProject.ExclusionAux (7.2s)
+✔ [8051/8061] Built RequestProject.Transition (6.1s)
+✔ [8052/8061] Built RequestProject.Dominant (12s)
+✔ [8053/8061] Built RequestProject.Covering32 (186s)
+✔ [8054/8061] Built RequestProject.Erdos906 (55s)
+✔ [8055/8061] Built RequestProject.Exclusion (159s)
+✔ [8056/8061] Built RequestProject.Annulus (48s)
+✔ [8057/8061] Built RequestProject.Simplicity (15s)
+✔ [8058/8061] Built RequestProject.Disjoint (78s)
+✔ [8059/8061] Built RequestProject.ZeroCountUnion (4.7s)
+ℹ [8060/8061] Built RequestProject.Main (21s)
+info: RequestProject/Main.lean:28:0: 'SparseFock.F_differentiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RequestProject/Main.lean:29:0: 'SparseFock.iteratedDeriv_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RequestProject/Main.lean:30:0: 'SparseFock.F_not_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RequestProject/Main.lean:31:0: 'SparseFock.F_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RequestProject/Main.lean:32:0: 'SparseFock.annular_covering_rate_p32' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RequestProject/Main.lean:33:0: 'SparseFock.erdos906_sparse_fock_p32' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RequestProject/Main.lean:34:0: 'SparseFock.model_disk_zero_count_one_p32' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RequestProject/Main.lean:35:0: 'SparseFock.annular_zero_exclusion_p32' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RequestProject/Main.lean:36:0: 'SparseFock.annular_zeros_simple_p32' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RequestProject/Main.lean:37:0: 'SparseFock.annular_zeros_simple_deriv_p32' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RequestProject/Main.lean:38:0: 'SparseFock.model_disks_pairwise_disjoint_p32' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RequestProject/Main.lean:39:0: 'SparseFock.zero_count_model_disk_union_p32' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RequestProject/Main.lean:40:0: 'SparseFock.origin_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8061 jobs).
+Tue Dec 15 20:08:18 UTC 2026
+'SparseFock.F_differentiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseFock.iteratedDeriv_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseFock.F_not_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseFock.F_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseFock.annular_covering_rate_p32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseFock.erdos906_sparse_fock_p32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseFock.model_disk_zero_count_one_p32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseFock.annular_zero_exclusion_p32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseFock.annular_zeros_simple_p32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseFock.annular_zeros_simple_deriv_p32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseFock.model_disks_pairwise_disjoint_p32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseFock.zero_count_model_disk_union_p32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseFock.origin_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 15 20:08:41 UTC 2026

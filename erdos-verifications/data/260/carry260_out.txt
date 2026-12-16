@@ -1,0 +1,12 @@
+{'b': 2, 'd': 1, 'classes': (0,), 'q': 3, 'eta': '535/392', 'Q': 49, 'Qpar': 8, 'maxR_over_Nd': 29.333333333333332, 'locked_words': 3, 'top_map_checks': 3}
+{'b': 2, 'd': 1, 'classes': (1, 4), 'q': 5, 'eta': '7363561/7872512', 'Q': 961, 'Qpar': 8192, 'maxR_over_Nd': 638.3157894736842, 'locked_words': 6, 'top_map_checks': 6}
+{'b': 2, 'd': 1, 'classes': (0, 2, 3), 'q': 7, 'eta': '2714803/4129024', 'Q': 16129, 'Qpar': 256, 'maxR_over_Nd': 12822.25, 'locked_words': 9, 'top_map_checks': 9}
+{'b': 3, 'd': 1, 'classes': (0, 1), 'q': 4, 'eta': '21683/48600', 'Q': 200, 'Qpar': 243, 'maxR_over_Nd': 92.25, 'locked_words': 6, 'top_map_checks': 6}
+{'b': 2, 'd': 2, 'classes': (0, 3), 'q': 5, 'eta': '18135729/7626496', 'Q': 29791, 'Qpar': 256, 'maxR_over_Nd': 21196.710059171597, 'locked_words': 6, 'top_map_checks': 6}
+{'b': 3, 'd': 3, 'classes': (1,), 'q': 3, 'eta': '18786496121/13491987912', 'Q': 228488, 'Qpar': 59049, 'maxR_over_Nd': 81367.57441966317, 'locked_words': 3, 'top_map_checks': 3}
+{'b': 5, 'd': 2, 'classes': (0, 1, 4), 'q': 6, 'eta': '4138431871268167/20692083825000000', 'Q': 52971734592, 'Qpar': 390625, 'maxR_over_Nd': 12981977512.700617, 'locked_words': 9, 'top_map_checks': 9}
+{'b': 2, 'd': 4, 'classes': (2, 5), 'q': 7, 'eta': '274186312349371365/8660810309828608', 'Q': 33038369407, 'Qpar': 262144, 'maxR_over_Nd': 20345775298.81171, 'locked_words': 6, 'top_map_checks': 6}
+2 dichotomy ok
+3 dichotomy ok
+5 dichotomy ok
+10 dichotomy ok

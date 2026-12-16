@@ -2,7 +2,7 @@
 
 One subfolder per problem, matching [`../code/`](../code/), which also says how to reproduce
 each file. A date in a file name is the day the run was made; files without a date were made
-again on 16 December 2026 and are identical to the 15 December run behind the notes.
+again on 16 December 2026 and match the 15 December run behind the notes (apart from run times).
 
 ## 252
 
@@ -12,6 +12,9 @@ again on 16 December 2026 and are identical to the 15 December run behind the no
   Mathlib `0df444a`, the author's statement audit at `--trust=0`, our `Bridge.lean`, and the
   `leanchecker --fresh` kernel replay (6.5 minutes), each with its axioms.
 - `leanchecker_2026-12-15.log`: a second `leanchecker --fresh` run, exit code 0.
+- `lean_build_2026-12-16.log`, `leanchecker_2026-12-16.log`: the same build, audit, bridge and
+  `leanchecker --fresh` replay (exit code 0, 413 s) again on 16 Dec 2026, from a fresh clone of
+  commit `46b9fd2`, with the same results.
 - `upstream_SHA256SUMS.txt`: SHA-256 of the author's files we built and read. The Lean source
   hash is the one printed in the author's PROOF.pdf.
 
@@ -24,6 +27,10 @@ again on 16 December 2026 and are identical to the 15 December run behind the no
 - `replay_author.json`: the author's recorded result, a byte copy of
   `certificate/results/selected_union_independent_replay.json` at `78c7f1a`. It differs from
   ours only in `"seconds"`.
+- `verify_cert_2026-12-16.log`, `replay_ours_2026-12-16.json`: the verifier run again on
+  16 Dec 2026, after `sha256sum -c SHA256SUMS` passed; same result, only `"seconds"` differs.
+- `plasma_build_2026-12-16.log`: the Plasma build again on 16 Dec 2026 (2,477 jobs, 173 s),
+  same axioms.
 - `plasma_build_2026-12-15.log`: build of plasma-ai/erdos-809 at `bc0cc9f` (2,477 jobs) and the
   axioms of `Erdos809.main_result`.
 - `shahab_build_2026-12-15.log`: build of Asad-Shahab/erdos-809-lean at `78c7f1a` (3,568 jobs,
@@ -35,5 +42,36 @@ again on 16 December 2026 and are identical to the 15 December run behind the no
 
 - `check1070_out.txt`: output of `code/1070/check1070.py` (re-run 16 Dec 2026; apart from the
   run time and the new first line confirming the input hashes, identical to the 15 Dec run).
+
+## The other problems
+
+Each folder holds the outputs of our programs in `code/#/` (re-run 16 Dec 2026, same results as
+15 Dec apart from run times) and, where we built Lean, the 15 Dec logs and the SHA-256 or commit
+of the author's files. [`../code/README.md`](../code/README.md#the-other-problems) has the
+commands and says which output belongs to which program.
+
+| # | outputs of our programs | Lean logs (15 Dec) and upstream records |
+|---|---|---|
+| 671 | `collide_out.txt` | `build_quietmethod`, `build_price_unpatched` (fails, as reported), `build_price_patched`, `bridge`; `upstream_SHA256SUMS.txt` |
+| 836 | `sat_out.txt`, `trace_out.txt` | `build_summary`, `axioms`, `leanchecker`, `verify_summary`, `toolchain` |
+| 956 | `exact_unit_out.txt`, `numeric_out.txt`, `symbolic_out.txt` | none |
+| 1133 | `checks_out.txt` | none |
+| 1201 | `check1201_out_N2e7.txt`, `dickman_out.txt` | none |
+| 260 | `carry260_out.txt`, `lemmas260_out.txt` | `build_summary`, `bridge`, `deps`, `leanchecker`; `arxiv_SHA256SUMS.txt` (all four arXiv versions) |
+| 306 | `checks306_out.txt` | `build_repo_1314c9a`, `build_arxiv_v1`, `check_statement`, `leanchecker`; `upstream_SHA256SUMS.txt` |
+| 486 | `thresholds_out.txt` | `cache_tail`, `build_tail`, `bridge`; `upstream_SHA256SUMS.txt` |
+| 634 | `check634_out.txt` | none |
+| 1016 | `cutcorr_out.txt`, `seedpair_out.txt`, `construction_out_3_6000.txt`, `boundary_out.txt` | `build_summary`, `leanchecker`, `theorem_audit`, `toolchain` |
+| 1095 | `gk_out.txt`, `lemma31_out.txt` | `build_summary`, `verify_summary`, `bridge` |
+| 327 | `params327_out.txt` | `build`; `upstream.txt` (release zip SHA-256, Mathlib fork commit) |
+| 521 | `records521_out.txt`, `contrast521_out.txt` | `build`, `bridge`; `upstream_commit.txt`, `upstream_SHA256SUMS.txt` |
+| 788 | `f788_out.txt` | `build`; `upstream_commit.txt` |
+| 906 | none | `hou_build`, `he_build`; `hou_upstream_commit.txt`, `he_upstream_commit.txt` |
+| 786 | `constants786_out.txt` | none |
+| 1002 | `check1002_out.txt` | none |
+| 1039 | `check1039_out.txt` | none |
+
+Problem 1040 has no files (a reading only). Where a log name above has no extension, the file is
+`<name>_2026-12-15.log`.
 
 [Programs and Lean files](../code/README.md) · [Back to the Erdős verifications](../README.md)

@@ -1,0 +1,12 @@
+1. Ramanujan ineq on (300, 1e7]: min margin 141.758 at x in [306,307)  -> OK
+1b. pi(x)-pi(x/2) >= x/(7 log x) for integer x in [2,1e7]: fails for 0 x, largest failure None
+2. log(9/8)/(7 log 2) = 0.02428 (>0.024: True); Mertens limit of sum_(y^8,y^9] 1/p = log(9/8) = 0.11778
+   y=4: sum_(y^8,y^9] 1/p = 0.11765 >= 1/50: True
+   y=5: sum_(y^8,y^9] 1/p = 0.11774 >= 1/50: True
+3. Lemma 8.1: max(|cos pi t| - exp(-2t^2)) on [0,1/2] = 0.000e+00 (<=0: True)
+4. tau=1/6: N=1, N/2^|A|=0.015625, Fourier side=0.015625+2.0e-19i
+4. tau=1/15: N=1, N/2^|A|=0.015625, Fourier side=0.015625+5.4e-19i
+4. tau=2/21: N=0, N/2^|A|=0.000000, Fourier side=0.000000+1.4e-19i
+4. tau=1/7: N=0, N/2^|A|=0.000000, Fourier side=0.000000+1.5e-18i
+5. Lemma 8.2, y=40: |W|=201, bound 5(4dy^2+2)=31.7, |W|/2=100.5, max invisible count over 200 random (u,s) = 2
+5. Lemma 8.2, y=60: |W|=416, bound 5(4dy^2+2)=54.0, |W|/2=208.0, max invisible count over 200 random (u,s) = 4

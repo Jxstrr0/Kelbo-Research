@@ -1,0 +1,46 @@
+
+== A. Yang Lemma 6.1: cyclic functional, cardinal kernel, W_k and ||w||_inf
+k=   2  W_k=  1.4142  (2/pi)log(k+1)=  0.6994  max|w|=0.3536 (<=0.5)  W_k-(2/pi)log(k)=0.9729
+k=   4  W_k=  1.8478  (2/pi)log(k+1)=  1.0246  max|w|=0.3266 (<=0.5)  W_k-(2/pi)log(k)=0.9652
+k=   6  W_k=  2.1044  (2/pi)log(k+1)=  1.2388  max|w|=0.3220 (<=0.5)  W_k-(2/pi)log(k)=0.9637
+k=   8  W_k=  2.2870  (2/pi)log(k+1)=  1.3988  max|w|=0.3204 (<=0.5)  W_k-(2/pi)log(k)=0.9632
+k=  16  W_k=  2.7278  (2/pi)log(k+1)=  1.8037  max|w|=0.3188 (<=0.5)  W_k-(2/pi)log(k)=0.9627
+k=  32  W_k=  3.1689  (2/pi)log(k+1)=  2.2259  max|w|=0.3184 (<=0.5)  W_k-(2/pi)log(k)=0.9626
+k=  64  W_k=  3.6102  (2/pi)log(k+1)=  2.6575  max|w|=0.3183 (<=0.5)  W_k-(2/pi)log(k)=0.9625
+k= 128  W_k=  4.0514  (2/pi)log(k+1)=  3.0939  max|w|=0.3183 (<=0.5)  W_k-(2/pi)log(k)=0.9625
+kernel closed form vs sum, worst abs diff: 3.51e-14
+identity sum w_j F(j) = (F(1/2)-F(k+1/2))/2, worst rel residual: 1.99e-13
+
+== B. Yang Prop 5.1 / Appendix A: localized cardinal kernel on Chebyshev-Lobatto grid
+m=  20 r=  0  Lebesgue const ~  2.870  bound 3+(2/pi)log(m/(r+1)) =  4.907
+m=  20 r=  5  Lebesgue const ~  1.870  bound 3+(2/pi)log(m/(r+1)) =  3.766
+m=  50 r=  0  Lebesgue const ~  3.453  bound 3+(2/pi)log(m/(r+1)) =  5.490
+m=  50 r= 10  Lebesgue const ~  2.071  bound 3+(2/pi)log(m/(r+1)) =  3.964
+m= 100 r=  3  Lebesgue const ~  3.152  bound 3+(2/pi)log(m/(r+1)) =  5.049
+m= 100 r= 30  Lebesgue const ~  1.852  bound 3+(2/pi)log(m/(r+1)) =  3.746
+m= 200 r=  0  Lebesgue const ~  4.336  bound 3+(2/pi)log(m/(r+1)) =  6.373
+m= 200 r= 50  Lebesgue const ~  1.977  bound 3+(2/pi)log(m/(r+1)) =  3.870
+m= 400 r= 10  Lebesgue const ~  3.396  bound 3+(2/pi)log(m/(r+1)) =  5.288
+
+== C. Chebyshev grid, Yang's periodic signs: min sup-norm of an EXACT interpolant (LP)
+k=  2 n= 129 eps=0.2500 deg<= 161  min ||P|| =  1.4541   W_k = 1.4142
+k=  2 n= 257 eps=0.2500 deg<= 321  min ||P|| =  1.4552   W_k = 1.4142
+k=  4 n= 129 eps=0.1250 deg<= 145  min ||P|| =  1.8875   W_k = 1.8478
+k=  4 n= 257 eps=0.1250 deg<= 289  min ||P|| =  1.8904   W_k = 1.8478
+k=  8 n= 129 eps=0.0625 deg<= 137  min ||P|| =  2.3221   W_k = 2.2870
+k=  8 n= 257 eps=0.0625 deg<= 273  min ||P|| =  2.3264   W_k = 2.2870
+k= 16 n= 129 eps=0.0312 deg<= 133  min ||P|| =  2.7497   W_k = 2.7278
+k= 16 n= 257 eps=0.0312 deg<= 265  min ||P|| =  2.7616   W_k = 2.7278
+
+== D. Arithmetic in the arbitrary-node proofs
+Yang Thm 2.1: min over k<=2000, n>=4k^2 of (q_lower - eps n) = 4.5000 (must be > 0)
+Chojecki (7) from (6): violations in 200000 random (eta, L, eps): 0
+Prop 7.2: s/2 + e^-s - 1 at s=log2 = -0.1534 (needs <= -1/8)
+App. B: sinc(pi/12)^2 = 0.9774 (needs >= 1/2)
+H= 0.1: k=     6 eps=7.576e-02 eps*k=0.455 W_k=2.104 > H+1=1.1; W_k - k eps (H+1) = 1.604 > H ; eps >= claimed 4.038e-02
+H=   1: k=    24 eps=1.042e-02 eps*k=0.250 W_k=2.986 > H+1=2; W_k - k eps (H+1) = 2.486 > H ; eps >= claimed 5.402e-03
+H=   3: k=   536 eps=2.332e-04 eps*k=0.125 W_k=4.963 > H+1=4; W_k - k eps (H+1) = 4.463 > H ; eps >= claimed 1.167e-04
+H=   5: k= 12392 eps=6.725e-06 eps*k=0.083 W_k=6.963 > H+1=6; W_k - k eps (H+1) = 6.463 > H ; eps >= claimed 3.362e-06
+H=   8: k=1379412 eps=4.027e-08 eps*k=0.056 W_k=9.963 > H+1=9; W_k - k eps (H+1) = 9.463 > H ; eps >= claimed 2.014e-08
+
+all assertions passed

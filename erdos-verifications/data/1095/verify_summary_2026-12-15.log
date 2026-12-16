@@ -1,0 +1,48 @@
+Checking pinned standalone dependencies...
+Building the complete proof...
+⚠ [3567/3755] Replayed PrimeNumberTheoremAnd.Wiener
+warning: PrimeNumberTheoremAnd/Wiener.lean:322:8: declaration uses 'sorry'
+warning: PrimeNumberTheoremAnd/Wiener.lean:341:8: declaration uses 'sorry'
+Build completed successfully (7925 jobs).
+Checking the final theorem module directly...
+Compiling the statement correspondence audit...
+Chebyshev.lcmUpto (k : ℕ) : ℕ
+Chebyshev.lcmUpto_pos (k : ℕ) : 0 < Chebyshev.lcmUpto k
+Chebyshev.dvd_lcmUpto {k n : ℕ} (hn : 1 ≤ n) (hnk : n ≤ k) : n ∣ Chebyshev.lcmUpto k
+Erdos1095.g (k : ℕ) : ℕ
+Erdos1095.g_eq_sInf (k : ℕ) : g k = sInf (admissibleSet k)
+Erdos1095.PrimeFree (k n : ℕ) : Prop
+Erdos1095.admissibleSet (k : ℕ) : Set ℕ
+Erdos1095.Witness (k n : ℕ) : Prop
+Erdos1095.SourceTarget : Prop
+Erdos1095.Target : Prop
+Erdos1095.choose_ne_one {k n : ℕ} (hk : 2 ≤ k) (hn : k + 1 < n) : n.choose k ≠ 1
+Erdos1095.one_lt_choose {k n : ℕ} (hk : 2 ≤ k) (hn : k + 1 < n) : 1 < n.choose k
+Erdos1095.primeFree_iff_minFac {k n : ℕ} (hk : 2 ≤ k) (hn : k + 1 < n) : PrimeFree k n ↔ k < (n.choose k).minFac
+Erdos1095.mem_admissibleSet_iff {k n : ℕ} (hk : 2 ≤ k) : n ∈ admissibleSet k ↔ k + 1 < n ∧ PrimeFree k n
+Erdos1095.Witness.mem_admissibleSet {k n : ℕ} (h : Witness k n) (hk : 2 ≤ k) : n ∈ admissibleSet k
+Erdos1095.Witness.admissibleSet_nonempty {k n : ℕ} (h : Witness k n) (hk : 2 ≤ k) : (admissibleSet k).Nonempty
+Erdos1095.Witness.g_lt_lcmUpto {k n : ℕ} (h : Witness k n) (hk : 2 ≤ k) : g k < Chebyshev.lcmUpto k
+Erdos1095.g_mem_admissibleSet {k : ℕ} (h : (admissibleSet k).Nonempty) : g k ∈ admissibleSet k
+Erdos1095.g_le_of_mem {k n : ℕ} (h : n ∈ admissibleSet k) : g k ≤ n
+Erdos1095.exists_witness_iff {k : ℕ} (hk : 2 ≤ k) :
+  (∃ n, Witness k n) ↔ (admissibleSet k).Nonempty ∧ g k < Chebyshev.lcmUpto k
+Erdos1095.sourceTarget_of_target (h : Target) : SourceTarget
+Erdos1095.target_iff_eventually_witness : Target ↔ ∀ᶠ (k : ℕ) in Filter.atTop, ∃ n, Witness k n
+Erdos1095.sourceTarget_iff_eventually : SourceTarget ↔ ∀ᶠ (k : ℕ) in Filter.atTop, g k < Chebyshev.lcmUpto k
+Erdos1095.target_iff_sourceTarget_and_eventually_nonempty :
+  Target ↔ SourceTarget ∧ ∀ᶠ (k : ℕ) in Filter.atTop, (admissibleSet k).Nonempty
+'Erdos1095.literalSourceTarget_iff_sourceTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1095.literalWitnessTarget_iff_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1095.literalMinFacWitnessTarget_iff_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1095.statementAudit_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1095.statementAudit_target_to_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1095.statementAudit_literal_target_to_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1095.statementAudit_exact_global_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Scanning project-owned Lean for trust placeholders...
+Checking the independent import boundary...
+Checking the final theorem and its kernel axiom surface...
+Erdos1095.erdos1095_target : Erdos1095.Target
+Erdos1095.erdos1095_main : Erdos1095.SourceTarget
+'Erdos1095.erdos1095_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verification passed.

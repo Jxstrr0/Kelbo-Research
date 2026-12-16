@@ -1,0 +1,2 @@
+3854ae85aca322b5ad2c65fb9c7bae5ca19ed939ceca99521365d8690b8d8923  Erdos671_price_livelean.lean
+98375fe58e68a2392bfc6d24e4177e70634f9cd449d7d8bf633fd6fe313c8a00  Erdos671_square_samples.lean

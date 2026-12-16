@@ -1,0 +1,4 @@
+(E) sublevel bound ok, max count/bound = 1.0
+(F) integral-fibre bound ok, max count/bound = 0.994
+(G) word-count bound ok
+(H) block-word count bound ok (with (eh/r)^r form)

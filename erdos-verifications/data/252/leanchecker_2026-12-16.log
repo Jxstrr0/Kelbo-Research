@@ -1,0 +1,5 @@
+# Wed Dec 16 14:06:18 UTC 2026
+$ lake env leanchecker --fresh --verbose Erdos252.Solution
+replaying Erdos252.Solution with --fresh
+EXIT=0  (413 s)
+# Wed Dec 16 14:13:11 UTC 2026

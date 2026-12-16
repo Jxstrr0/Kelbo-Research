@@ -1,0 +1,5 @@
+import Erdos327
+#print axioms Erdos327.Analytic.erdos327Conclusion_unconditional
+#print axioms Erdos327.Analytic.erdos327SecondConclusion_unconditional
+#print axioms Erdos327.Analytic.erdos327FullConclusion_unconditional
+#check @Erdos327.Analytic.erdos327FullConclusion_unconditional

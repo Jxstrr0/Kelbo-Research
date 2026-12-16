@@ -1,0 +1,72 @@
+eps=0.50 beta=0.750  rho(1/beta)=0.7123  share of X^beta-smooth in [X,2X), X=10000000: 0.6541
+  bad share (all n..n+h-1 are n^(1-eps)-smooth), n<=20000000; independent model rho(1/(1-eps))^h with rho=0.3069
+   h= 1  0.273000  model 0.306853
+   h= 2  0.068697  model 0.094159
+   h= 3  0.016636  model 0.028893
+   h= 4  0.003882  model 0.008866
+   h= 5  0.000888  model 0.002721
+   h= 6  0.000195  model 0.000835
+   h= 7  0.000044  model 0.000256
+   h= 8  0.000009  model 0.000079
+   h= 9  0.000002  model 0.000024
+   h=10  0.000001  model 0.000007
+   h=11  0.000000  model 0.000002
+   h=12  0.000000  model 0.000001
+   h=13  0.000000  model 0.000000
+   h=14  0.000000  model 0.000000
+   h=15  0.000000  model 0.000000
+   h=16  0.000000  model 0.000000
+eps=0.30 beta=0.850  rho(1/beta)=0.8375  share of X^beta-smooth in [X,2X), X=10000000: 0.7792
+  bad share (all n..n+h-1 are n^(1-eps)-smooth), n<=20000000; independent model rho(1/(1-eps))^h with rho=0.6433
+   h= 1  0.607301  model 0.643325
+   h= 2  0.363020  model 0.413867
+   h= 3  0.215331  model 0.266251
+   h= 4  0.126887  model 0.171286
+   h= 5  0.074485  model 0.110193
+   h= 6  0.043419  model 0.070890
+   h= 7  0.025350  model 0.045605
+   h= 8  0.014696  model 0.029339
+   h= 9  0.008503  model 0.018874
+   h=10  0.004898  model 0.012142
+   h=11  0.002816  model 0.007812
+   h=12  0.001606  model 0.005025
+   h=13  0.000920  model 0.003233
+   h=14  0.000521  model 0.002080
+   h=15  0.000296  model 0.001338
+   h=16  0.000167  model 0.000861
+eps=0.20 beta=0.900  rho(1/beta)=0.8946  share of X^beta-smooth in [X,2X), X=10000000: 0.8362
+  bad share (all n..n+h-1 are n^(1-eps)-smooth), n<=20000000; independent model rho(1/(1-eps))^h with rho=0.7769
+   h= 1  0.740626  model 0.776856
+   h= 2  0.542934  model 0.603506
+   h= 3  0.396012  model 0.468837
+   h= 4  0.287627  model 0.364219
+   h= 5  0.208381  model 0.282946
+   h= 6  0.150292  model 0.219809
+   h= 7  0.108388  model 0.170760
+   h= 8  0.077806  model 0.132656
+   h= 9  0.055807  model 0.103055
+   h=10  0.039930  model 0.080059
+   h=11  0.028586  model 0.062194
+   h=12  0.020353  model 0.048316
+   h=13  0.014529  model 0.037534
+   h=14  0.010317  model 0.029159
+   h=15  0.007335  model 0.022652
+   h=16  0.005219  model 0.017598
+eps=0.10 beta=0.950  rho(1/beta)=0.9487  share of X^beta-smooth in [X,2X), X=10000000: 0.8902
+  bad share (all n..n+h-1 are n^(1-eps)-smooth), n<=20000000; independent model rho(1/(1-eps))^h with rho=0.8946
+   h= 1  0.857441  model 0.894639
+   h= 2  0.730286  model 0.800380
+   h= 3  0.620181  model 0.716051
+   h= 4  0.525579  model 0.640608
+   h= 5  0.444066  model 0.573113
+   h= 6  0.374432  model 0.512730
+   h= 7  0.316066  model 0.458708
+   h= 8  0.265950  model 0.410378
+   h= 9  0.223679  model 0.367141
+   h=10  0.187700  model 0.328459
+   h=11  0.157865  model 0.293852
+   h=12  0.132112  model 0.262892
+   h=13  0.110744  model 0.235193
+   h=14  0.092277  model 0.210413
+   h=15  0.077093  model 0.188244
+   h=16  0.064572  model 0.168410

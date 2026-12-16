@@ -1,0 +1,34 @@
+Tue Dec 15 19:53:43 UTC 2026
+Decompressing 7869 file(s)
+Unpacked in 43513 ms
+Completed successfully!
+Tue Dec 15 19:55:51 UTC 2026
+✔ [7904/7928] Built Erdos788.Normalization (20s)
+✔ [7905/7928] Built Erdos788.TriangleCounting (17s)
+✔ [7906/7928] Built Erdos788.ShortLinearCode (26s)
+✔ [7907/7928] Built Erdos788.SlackCondition (23s)
+✔ [7908/7928] Built Erdos788.PrimeParameters (17s)
+✔ [7909/7928] Built Erdos788.EveryNFinite (17s)
+✔ [7910/7928] Built Erdos788.SparseNeighborhood (22s)
+✔ [7911/7928] Built Erdos788.Reconstruction (17s)
+✔ [7912/7928] Built Erdos788.UpperAssembly (36s)
+✔ [7913/7928] Built Erdos788.SampledShearer (28s)
+✔ [7914/7928] Built Erdos788.LowerArithmetic (25s)
+✔ [7915/7928] Built Erdos788.CodeLengthBounds (42s)
+✔ [7916/7928] Built Erdos788.LowerAnalytic (36s)
+✔ [7917/7928] Built Erdos788.DesignLengthBounds (30s)
+✔ [7918/7928] Built Erdos788.TrevisanRaw (38s)
+✔ [7919/7928] Built Erdos788.ChosenParameterBounds (23s)
+✔ [7920/7928] Built Erdos788.AsymptoticRegularity (5.9s)
+✔ [7921/7928] Built Erdos788.ExponentConsequences (11s)
+✔ [7922/7928] Built Erdos788.CanonicalTrevisan (17s)
+✔ [7923/7928] Built Erdos788.LowerFinal (40s)
+✔ [7924/7928] Built Erdos788.UpperExponentBounds (20s)
+✔ [7925/7928] Built Erdos788.UpperFinal (5.3s)
+✔ [7926/7928] Built Erdos788.FinalTheorem (5.2s)
+✔ [7927/7928] Built Erdos788 (5.9s)
+Build completed successfully (7928 jobs).
+Tue Dec 15 20:00:00 UTC 2026
+'Erdos788.erdos788' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos788.erdos788 : Erdos788.MainTheorem
+Tue Dec 15 20:00:09 UTC 2026

@@ -1,0 +1,15 @@
+# Wed Dec 16 14:14:40 UTC 2026  Lean (version 4.35.0-rc3, x86_64-unknown-linux-gnu, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)
+# repo plasma-ai/erdos-809 @ bc0cc9f49a8e251f7468f0304c051832e635e791
+$ lake exe cache get
+Decompressed 8943 file(s)
+Already decompressed 8943 file(s)
+# mathlib @ c55e6e786f49471c72fbddbec5415808896aec1e
+$ lake build Solution
+✔ [2475/2477] Built Erdos809.FinalAssembly (1.0s)
+✔ [2476/2477] Built Solution (1.8s)
+Build completed successfully (2477 jobs).
+(173 s)
+$ lake env lean Audit809p.lean
+'Erdos809.main_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos809.main_result : Erdos809.Statement
+# Wed Dec 16 14:19:04 UTC 2026

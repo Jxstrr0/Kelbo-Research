@@ -1,0 +1,33 @@
+/tmp/Erdos671PriceRaw.lean:406:6: error: linarith failed to find a contradiction
+case inl.inr
+ι : Type
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+z : ι ↪ ↑Interval
+hz : ∀ (i : ι), ↑(z i) ∈ ProtectedZone
+d : ℕ
+i : ι
+j' : Fin d
+h : Sum.elim (⇑z) (⇑(fillerEmbedding d)) (Sum.inl i) = Sum.elim (⇑z) (⇑(fillerEmbedding d)) (Sum.inr j')
+h' : ↑(z i) = ↑({ toFun := fun x => ⟨↑x, ⋯⟩, inj' := fillerZoneEmbedding._proof_2 } ((fillerSource d) j'))
+hi : -(3 / 4) < ↑(z i) ∧ ↑(z i) < -(1 / 4)
+hj : -1 < ↑((fillerSource d) j') ∧ ↑((fillerSource d) j') < -(7 / 8)
+⊢ False
+failed
+/tmp/Erdos671PriceRaw.lean:413:6: error: linarith failed to find a contradiction
+case inr.inl
+ι : Type
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+z : ι ↪ ↑Interval
+hz : ∀ (i : ι), ↑(z i) ∈ ProtectedZone
+d : ℕ
+j : Fin d
+i' : ι
+h : Sum.elim (⇑z) (⇑(fillerEmbedding d)) (Sum.inr j) = Sum.elim (⇑z) (⇑(fillerEmbedding d)) (Sum.inl i')
+h' : ↑({ toFun := fun x => ⟨↑x, ⋯⟩, inj' := fillerZoneEmbedding._proof_2 } ((fillerSource d) j)) = ↑(z i')
+hi : -1 < ↑((fillerSource d) j) ∧ ↑((fillerSource d) j) < -(7 / 8)
+hj : -(3 / 4) < ↑(z i') ∧ ↑(z i') < -(1 / 4)
+⊢ False
+failed
+'Erdos671.erdos_671' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

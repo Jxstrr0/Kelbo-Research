@@ -1,0 +1,6 @@
+Fano plane: n=7 r=3 |H|=7 (edge-minimal) t=1 floor(r/2)=1 -> all steps hold for every choice of A; t>=floor(r/2): True
+complete K^(3)_5: n=5 r=3 |H|=10 (edge-minimal) t=2 floor(r/2)=1 -> all steps hold for every choice of A; t>=floor(r/2): True
+complete K^(4)_7: n=7 r=4 |H|=35 (edge-minimal) t=3 floor(r/2)=2 -> all steps hold for every choice of A; t>=floor(r/2): True
+complete K^(5)_9: n=9 r=5 |H|=126 (edge-minimal) t=4 floor(r/2)=2 -> all steps hold for every choice of A; t>=floor(r/2): True
+Alon r=3: n=7 r=3 |H|=10 (edge-minimal) t=2 floor(r/2)=1 -> all steps hold for every choice of A; t>=floor(r/2): True
+Alon r=4: n=16 r=4 |H|=35 (edge-minimal) t=3 floor(r/2)=2 -> all steps hold for every choice of A; t>=floor(r/2): True

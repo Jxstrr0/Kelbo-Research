@@ -1,0 +1,1 @@
+'FC521.erdos_521' depends on axioms: [propext, Classical.choice, Quot.sound]

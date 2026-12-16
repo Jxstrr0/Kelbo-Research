@@ -1,0 +1,18 @@
+49c49
+< namespace Erdos671
+---
+> namespace Erdos671PriceP
+403c403
+<       norm_num [fillerEmbedding, fillerZoneEmbedding] at h'
+---
+>       change (z i : ℝ) = ((fillerSource d j' : FillerZone) : ℝ) at h'
+410c410
+<       norm_num [fillerEmbedding, fillerZoneEmbedding] at h'
+---
+>       change ((fillerSource d j : FillerZone) : ℝ) = (z i' : ℝ) at h'
+2830c2830
+< end Erdos671
+\ No newline at end of file
+---
+> end Erdos671PriceP
+\ No newline at end of file

@@ -1,0 +1,3 @@
+'ctg_erdos306' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ctg_fc306' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos306.erdos_306' depends on axioms: [propext, Classical.choice, Quot.sound]

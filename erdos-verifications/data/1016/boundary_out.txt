@@ -1,0 +1,36 @@
+n=    12 k= 3 pancyclic=True added_edges=5 bound=7 extra_chord=None
+n=    19 k= 3 pancyclic=True added_edges=5 bound=9 extra_chord=None
+n=    20 k= 3 pancyclic=True added_edges=5 bound=9 extra_chord=None
+n=    21 k= 4 pancyclic=True added_edges=6 bound=9 extra_chord=None
+n=    36 k= 4 pancyclic=True added_edges=6 bound=10 extra_chord=None
+n=    37 k= 4 pancyclic=True added_edges=6 bound=10 extra_chord=None
+n=    38 k= 5 pancyclic=True added_edges=8 bound=10 extra_chord=None
+n=    69 k= 5 pancyclic=True added_edges=8 bound=11 extra_chord=None
+n=    70 k= 5 pancyclic=True added_edges=8 bound=11 extra_chord=None
+n=    71 k= 6 pancyclic=True added_edges=9 bound=11 extra_chord=None
+n=   134 k= 6 pancyclic=True added_edges=9 bound=12 extra_chord=None
+n=   135 k= 6 pancyclic=True added_edges=9 bound=12 extra_chord=None
+n=   136 k= 7 pancyclic=True added_edges=10 bound=12 extra_chord=None
+n=   263 k= 7 pancyclic=True added_edges=10 bound=13 extra_chord=None
+n=   264 k= 7 pancyclic=True added_edges=10 bound=13 extra_chord=None
+n=   265 k= 8 pancyclic=True added_edges=11 bound=13 extra_chord=None
+n=   520 k= 8 pancyclic=True added_edges=11 bound=14 extra_chord=None
+n=   521 k= 8 pancyclic=True added_edges=11 bound=14 extra_chord=None
+n=   522 k= 9 pancyclic=True added_edges=12 bound=14 extra_chord=None
+n=  1033 k= 9 pancyclic=True added_edges=12 bound=15 extra_chord=None
+n=  1034 k= 9 pancyclic=True added_edges=12 bound=15 extra_chord=None
+n=  1035 k=10 pancyclic=True added_edges=13 bound=15 extra_chord=None
+n=  2058 k=10 pancyclic=True added_edges=13 bound=16 extra_chord=None
+n=  2059 k=10 pancyclic=True added_edges=13 bound=16 extra_chord=None
+n=  2060 k=11 pancyclic=True added_edges=14 bound=16 extra_chord=None
+n=  4107 k=11 pancyclic=True added_edges=14 bound=17 extra_chord=None
+n=  4108 k=11 pancyclic=True added_edges=14 bound=17 extra_chord=None
+n=  4109 k=12 pancyclic=True added_edges=15 bound=17 extra_chord=None
+n=  8204 k=12 pancyclic=True added_edges=15 bound=18 extra_chord=None
+n=  8205 k=12 pancyclic=True added_edges=15 bound=18 extra_chord=None
+n=  8206 k=13 pancyclic=True added_edges=16 bound=18 extra_chord=None
+n= 16397 k=13 pancyclic=True added_edges=16 bound=19 extra_chord=None
+n= 16398 k=13 pancyclic=True added_edges=16 bound=19 extra_chord=None
+n= 16399 k=14 pancyclic=True added_edges=17 bound=19 extra_chord=None
+n= 32782 k=14 pancyclic=True added_edges=17 bound=20 extra_chord=None
+n= 32783 k=14 pancyclic=True added_edges=17 bound=20 extra_chord=None

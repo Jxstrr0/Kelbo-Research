@@ -1,0 +1,7 @@
+Lemma 2.1: max log(LHS/RHS) over 5000 trials = 7.105e-15 (must be <= 0)
+Prop 2.3: max log(LHS/RHS) over 20000 trials = 1.391e-12 (must be <= 0)
+n =      5: n*H_n = 1.134414   (pi/2 = 1.570796)
+n =     20: n*H_n = 1.359101   (pi/2 = 1.570796)
+n =    100: n*H_n = 1.502135   (pi/2 = 1.570796)
+n =   1000: n*H_n = 1.560207   (pi/2 = 1.570796)
+n = 100000: n*H_n = 1.570618   (pi/2 = 1.570796)

@@ -1,0 +1,12 @@
+beta=0.75  rho(1/beta)=0.71232
+   X=100000      share smooth in [X,2X) = 0.63240
+   X=1000000     share smooth in [X,2X) = 0.64487
+   X=10000000    share smooth in [X,2X) = 0.65409
+   X=100000000   share smooth in [X,2X) = 0.66117
+   X=1000000000  share smooth in [X,2X) = 0.66673
+beta=0.90  rho(1/beta)=0.89464
+   X=100000      share smooth in [X,2X) = 0.81371
+   X=1000000     share smooth in [X,2X) = 0.82677
+   X=10000000    share smooth in [X,2X) = 0.83624
+   X=100000000   share smooth in [X,2X) = 0.84347
+   X=1000000000  share smooth in [X,2X) = 0.84900

@@ -1,0 +1,5 @@
+ℹ [8230/8233] Replayed Erdos306.Main
+info: Erdos306/Main.lean:22:0: 'Erdos306.erdos_306' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8231/8233] Replayed Erdos306.FormalConjectures
+info: Erdos306/FormalConjectures.lean:68:0: 'Erdos306.erdos_306_formal_conjectures' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8233 jobs).

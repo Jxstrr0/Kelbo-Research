@@ -1,0 +1,6 @@
+'Bridge260.fc_erdos_260' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge260.erdos260_textbook' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge260.erdos260_via_polynomial_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos260.PolynomialWindow.thm_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos260.PolynomialWindow.cor_erdos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos260.thm_main_density' depends on axioms: [propext, Classical.choice, Quot.sound]
