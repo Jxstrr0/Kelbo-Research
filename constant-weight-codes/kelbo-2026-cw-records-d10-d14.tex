@@ -15,7 +15,7 @@
 \usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
 
 \hypersetup{
-  pdftitle={Five constant-weight codes with one long cycle: A(34,10,8) >= 186, A(38,10,8) >= 296, A(29,10,10) >= 270, A(34,14,14) >= 136, A(35,14,14) >= 165},
+  pdftitle={Five constant-weight codes with one long cycle: A(34,10,8) >= 186, A(38,10,8) >= 296, A(29,10,10) >= 270, A(34,14,14) >= 136, A(35,14,14) >= 170},
   pdfauthor={Kelbo},
   pdfsubject={Binary constant-weight codes},
   pdfkeywords={constant-weight codes, A(n,d,w), tabu search, cyclic symmetry, packings},
@@ -44,7 +44,7 @@
 \setlength{\@fptop}{0pt}
 \makeatother
 
-\title{Five constant-weight codes with one long cycle:\\ $\A(34,10,8)\ge 186$, $\A(38,10,8)\ge 296$, $\A(29,10,10)\ge 270$,\\ $\A(34,14,14)\ge 136$ and $\A(35,14,14)\ge 165$}
+\title{Five constant-weight codes with one long cycle:\\ $\A(34,10,8)\ge 186$, $\A(38,10,8)\ge 296$, $\A(29,10,10)\ge 270$,\\ $\A(34,14,14)\ge 136$ and $\A(35,14,14)\ge 170$}
 \author{Kelbo\\[0.2em]
   {\small Independent}\\
   {\small\href{mailto:support@longlight.games}{\texttt{support@longlight.games}}}\\[0.3em]
@@ -63,14 +63,14 @@ minimum distance $d$, weight $w$, number of words):
   \A(38,10,8)\ge 296,\qquad
   \A(29,10,10)\ge 270,\\
   \A(34,14,14)\ge 136,\qquad
-  \A(35,14,14)\ge 165 .
+  \A(35,14,14)\ge 170 .
 \end{gather*}
 Before these codes, Brouwer's table of constant-weight codes~\cite{brouwer} listed 181, 293, 266,
-132 and 164 for these cells. The new codes are larger by 5, 3, 4, 4 and 1 words
+132 and 164 for these cells. The new codes are larger by 5, 3, 4, 4 and 6 words
 (\S\ref{sec:intro}).
 
 \textbf{Structure.} Each code is invariant under one cyclic permutation of most of the positions,
-with up to three positions fixed: a 31-, 37-, 27-, 34- and 33-cycle respectively. Each is a union of
+with up to three positions fixed: a 31-, 37-, 27-, 34- and 34-cycle respectively. Each is a union of
 full orbits, so 6, 8, 10, 4 and 5 base words determine the five codes (\S\ref{sec:code},
 Appendix~\ref{app:base}).
 
@@ -121,7 +121,7 @@ $\A(34,10,8)$ & 181 & g & 186 & 620 \\
 $\A(38,10,8)$ & 293 & Pr & 296 & 926 \\
 $\A(29,10,10)$ & 266 & g & 270 & 1090 \\
 $\A(34,14,14)$ & 132 & E & 136 & none shown \\
-$\A(35,14,14)$ & 164 & Bo & 165 & none shown \\
+$\A(35,14,14)$ & 164 & Bo & 170 & none shown \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -155,16 +155,16 @@ $\A(34,10,8)\ge 186$ & 31 & 31, 32, 33 & $6\times 31$ & 3 inside the cycle; one 
 $\A(38,10,8)\ge 296$ & 37 & 37 & $8\times 37$ & 6 inside the cycle; 2 through 37 \\
 $\A(29,10,10)\ge 270$ & 27 & 27, 28 & $10\times 27$ & 4 inside; 3 through 27 only; 2 through 28 only; 1 through both \\
 $\A(34,14,14)\ge 136$ & 34 & none & $4\times 34$ & 4 inside \\
-$\A(35,14,14)\ge 165$ & 33 & 33, 34 & $5\times 33$ & 2 inside; 1 through 33 only; 1 through 34 only; 1 through both \\
+$\A(35,14,14)\ge 170$ & 34 & 34 & $5\times 34$ & 3 inside; 2 through 34 \\
 \bottomrule
 \end{tabular}
 \end{center}
 Shorter orbits are impossible for the prime cycles 31 and 37 (they would need the whole cycle
-inside the support). For $c=27$, 34 and 33 they are possible in principle: a word fixed by a power
+inside the support). For $c=27$ and 34 they are possible in principle: a word fixed by a power
 $\sigma_c^{c/p}$ has a support in the cycle made of whole cosets of the subgroup of order $p$, as
-in $\{i,i+9,i+18\}$ for $c=27$, $\{i,i+17\}$ for $c=34$ or $\{i,i+11,i+22\}$ for $c=33$. None
+in $\{i,i+9,i+18\}$ for $c=27$ or $\{i,i+17\}$ for $c=34$. None
 occurs here. The base words are listed, with their supports, in
-Tables~\ref{tab:base186}--\ref{tab:base165} of Appendix~\ref{app:base}.
+Tables~\ref{tab:base186}--\ref{tab:base170} of Appendix~\ref{app:base}.
 
 \paragraph{Counts.} The number of words through each position is constant on the cycle and on
 each orbit of fixed positions:
@@ -179,12 +179,12 @@ $\A(34,10,8)\ge 186$ & 45 & 31, 31, 31 & $186\binom{8}{4}=13{,}020$ of $\binom{3
 $\A(38,10,8)\ge 296$ & 62 & 74 & $296\binom{8}{4}=20{,}720$ of $\binom{38}{4}=73{,}815$ \\
 $\A(29,10,10)\ge 270$ & 93 & 108, 81 & $270\binom{10}{6}=56{,}700$ of $\binom{29}{6}=475{,}020$ \\
 $\A(34,14,14)\ge 136$ & 56 & -- & $136\binom{14}{8}=408{,}408$ of $\binom{34}{8}=18{,}156{,}204$ \\
-$\A(35,14,14)\ge 165$ & 66 & 66, 66 & $165\binom{14}{8}=495{,}495$ of $\binom{35}{8}=23{,}535{,}820$ \\
+$\A(35,14,14)\ge 170$ & 68 & 68 & $170\binom{14}{8}=510{,}510$ of $\binom{35}{8}=23{,}535{,}820$ \\
 \bottomrule
 \end{tabular}
 \end{center}
 In each row the position counts add up to $M\cdot w$; for example $31\cdot 45+3\cdot 31=1{,}488=186\cdot 8$
-and $33\cdot 66+2\cdot 66=2{,}310=165\cdot 14$.
+and $34\cdot 68+68=2{,}380=170\cdot 14$.
 
 \paragraph{Symmetry.} Among the maps $x\mapsto mx+a \pmod{c}$ with $\gcd(m,c)=1$ on positions
 $0,\dots,c-1$, combined with any permutation of the fixed positions, only the $c$ translations
@@ -207,7 +207,7 @@ with SHA-256 hashes
 \texttt{38\_10\_8\_296.txt} & 9d03a0f88acce3c2946d431438eaf3ac12f03f0b87415ef034fc39781d59cd90 \\
 \texttt{29\_10\_10\_270.txt} & ed418115ae8558f64684b5660f43abf78d1e79e22e9b57f8571e00be78d5f8b4 \\
 \texttt{34\_14\_14\_136.txt} & 3c80710e2f9d7e6e9307e35900279782fb79433c3a843f15a2c5486a8eb0e289 \\
-\texttt{35\_14\_14\_165.txt} & 4a77c9a4b9fd8e292c85e0be154483604be0823fc6d6b9ba433c918f2c013018 \\
+\texttt{35\_14\_14\_170.txt} & 7ec1c4b923377d3bef50874ccc4a172341a30b74b204046ddfb7ac6d23a9268d \\
 \end{tabular}
 \end{center}
 
@@ -221,7 +221,7 @@ check & result \\
 \midrule
 Independent checker \texttt{check\_cw.py} (Python standard library; written from the definition
 and sharing no code with the search), method ``pairs'': Hamming distance of every pair
-($17{,}205$, $43{,}660$, $36{,}315$, $9{,}180$ and $13{,}530$ pairs), by popcount of the exclusive or &
+($17{,}205$, $43{,}660$, $36{,}315$, $9{,}180$ and $14{,}365$ pairs), by popcount of the exclusive or &
 pass for all five: the stated number of distinct words, all of the stated weight, minimum
 distance exactly $d$ \\\addlinespace[0.35em]
 Same checker, method ``subsets'': no set of $t$ positions lies in two words (a second test that
@@ -242,8 +242,9 @@ A second, clean-room checker and expander, written from the definition alone in 
 repository and sharing no code with any of the above (direct Hamming count and support
 intersection), with its own damaged copies as negative controls &
 all five codes pass; the base-word files expand to the listed words; 39 of 39 damaged copies
-rejected \\\addlinespace[0.35em]
-Live table re-read on 16 December 2026 (last at 15:27 UTC) &
+rejected. The 170-word code, which replaced a 165-word code for the same cell later that day,
+was checked the same way on its own and passes; its damaged copies that break the code are rejected \\\addlinespace[0.35em]
+Live table re-read on 16 December 2026 (last at 16:40 UTC) &
 entries unchanged: 181, 293, 266, 132 and 164 (page last modified 15~December 2026,
 22:19:01~GMT) \\
 \bottomrule
@@ -280,8 +281,10 @@ $\A(34,10,8)$ after 6.7 seconds (seed~22 also found a 186-word code). With seed~
 8 orbits on $\A(38,10,8)$ after 229.7 seconds and 10 orbits on $\A(29,10,10)$ after 3.5 seconds.
 \item \textbf{The two $d=14$ codes.} A separate sweep gave 40-second runs, with seed~1, to open
 cells that no earlier run of ours had tried under one long cycle. Within those runs it found
-4 orbits of the 34-cycle on $\A(34,14,14)$ and 5 orbits of the 33-cycle with two fixed points on
-$\A(35,14,14)$.
+4 orbits of the 34-cycle on $\A(34,14,14)$, and a 165-word code (5 orbits of a 33-cycle with two
+fixed points) on $\A(35,14,14)$. On that cell the 34-cycle with one fixed point had stopped at
+$\Phi=2$; rerun for 240 seconds with seed~21, it reached 5 orbits, 170 words, after 114 seconds.
+That code replaces the 165-word one.
 \end{itemize}
 Other groups tried on the $d=10$ cells (two equal cycles with fixed points, and one cycle of a
 different length) found no code beating the old table values. After each $d=10$ success the search
@@ -339,11 +342,11 @@ library. From that folder:
 \begin{verbatim}
 python3 -I check_cw.py --method both data/34_10_8_186.txt \
     data/38_10_8_296.txt data/29_10_10_270.txt \
-    data/34_14_14_136.txt data/35_14_14_165.txt
-for c in 34_10_8_186 38_10_8_296 29_10_10_270 34_14_14_136 35_14_14_165
+    data/34_14_14_136.txt data/35_14_14_170.txt
+for c in 34_10_8_186 38_10_8_296 29_10_10_270 34_14_14_136 35_14_14_170
 do python3 -I expand_cycle.py data/$c.cycle.txt data/$c.txt; done
 cd data && sha256sum 34_10_8_186.txt 38_10_8_296.txt 29_10_10_270.txt \
-    34_14_14_136.txt 35_14_14_165.txt
+    34_14_14_136.txt 35_14_14_170.txt
 \end{verbatim}
 \end{minipage}
 \end{center}
@@ -463,18 +466,18 @@ header \texttt{\$EXEC cycle 34}).}\label{tab:base136}
 
 \begin{table}[ht]
 \centering
-\caption{The 5 base words of the code for $\A(35,14,14)\ge 165$ (file \texttt{35\_14\_14\_165.cycle.txt},
-header \texttt{\$EXEC cycle 33 1 1}; the last column lists the fixed positions in the word).}\label{tab:base165}
+\caption{The 5 base words of the code for $\A(35,14,14)\ge 170$ (file \texttt{35\_14\_14\_170.cycle.txt},
+header \texttt{\$EXEC cycle 34 1}; the last column lists the fixed positions in the word).}\label{tab:base170}
 \small
 \begin{tabular}{@{}r l l l@{}}
 \toprule
 \# & word & support & fixed \\
 \midrule
-1 & \texttt{11111100101000100000001100010100010} & $\{0, 1, 2, 3, 4, 5, 8, 10, 14, 22, 23, 27, 29, 33\}$ & 33 \\
-2 & \texttt{11110011001001010101001101000000000} & $\{0, 1, 2, 3, 6, 7, 10, 13, 15, 17, 19, 22, 23, 25\}$ & none \\
-3 & \texttt{11110000101000010010001010100011001} & $\{0, 1, 2, 3, 8, 10, 15, 18, 22, 24, 26, 30, 31, 34\}$ & 34 \\
-4 & \texttt{11101000000100010100101001011000011} & $\{0, 1, 2, 4, 11, 15, 17, 20, 22, 25, 27, 28, 33, 34\}$ & 33, 34 \\
-5 & \texttt{11100100011001011000010000110101000} & $\{0, 1, 2, 5, 9, 10, 13, 15, 16, 21, 26, 27, 29, 31\}$ & none \\
+1 & \texttt{11111001100011001000000010100100100} & $\{0, 1, 2, 3, 4, 7, 8, 12, 13, 16, 24, 26, 29, 32\}$ & none \\
+2 & \texttt{11110001001000110010011011000000001} & $\{0, 1, 2, 3, 7, 10, 14, 15, 18, 21, 22, 24, 25, 34\}$ & 34 \\
+3 & \texttt{11110000001100001110010100010101000} & $\{0, 1, 2, 3, 10, 11, 16, 17, 18, 21, 23, 27, 29, 31\}$ & none \\
+4 & \texttt{11101011010100001001101010000001000} & $\{0, 1, 2, 4, 6, 7, 9, 11, 16, 19, 20, 22, 24, 31\}$ & none \\
+5 & \texttt{11011010010101010000010001000110001} & $\{0, 1, 3, 4, 6, 9, 11, 13, 15, 21, 25, 29, 30, 34\}$ & 34 \\
 \bottomrule
 \end{tabular}
 \end{table}
