@@ -1,0 +1,43 @@
++ cd /tmp/w252/lean/proj
++ cd .lake/packages/mathlib
++ git rev-parse HEAD
+0df444a360eaa60ab8c11dca51a86af692955474
++ lake build Erdos252
++ tail -30
+ℹ [2375/2377] Built Erdos252.Solution (8.9s)
+info: Erdos252/Solution.lean:1070:0: 'Erdos252.erdos_252' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2377 jobs).
+
+real	0m12.503s
+user	0m20.711s
+sys	0m2.337s
++ lake env lean --trust=0 audit/Statement.lean
++ tail -20
+Erdos252.erdos_252 (k : ℕ) : Irrational (∑' (n : ℕ), ↑((σ k) n) / ↑n !)
+'Erdos252.erdos_252' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatementAudit.matches_published_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatementAudit.divisor_sum_definition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatementAudit.zero_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatementAudit.actual_series_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatementAudit.expanded_divisor_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatementAudit.positive_index_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m2.277s
+user	0m1.622s
+sys	0m0.716s
++ lake env lean Bridge.lean
++ tail -20
+'bridge_erdos_252' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m2.335s
+user	0m1.728s
+sys	0m0.618s
++ lake env leanchecker --fresh --verbose Erdos252.Solution
++ tail -15
+replaying Erdos252.Solution with --fresh
+
+real	6m30.129s
+user	6m23.344s
+sys	0m2.552s
++ date
+Tue Dec 15 18:32:30 UTC 2026

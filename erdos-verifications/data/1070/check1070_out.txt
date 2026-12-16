@@ -1,0 +1,12 @@
+input files match the SHA-256 of upstream commit 9a8ae2a
+paper formulas for p, q equal the Lean vertices exactly
+base vertices in Moser lattice with integer coordinates: True
+edges (exact): 51  smallest |d^2-1| over non-edges: 0.0231099
+degrees of p, q: 1 1  neighbours: [4] [4]
+independent sets (nonempty): 498167
+congruences: 16859
+all congruences verified exactly (bijection preserves every pairwise distance); sizes: {1: 28, 2: 265, 3: 1301, 4: 3007, 5: 4109, 6: 3798, 7: 2555, 8: 1234, 9: 433, 10: 109, 11: 19, 12: 1}
+max |numerator|: 3379824321
+min slack (in units of 1/den): 0  number of tight atoms: 1
+CERTIFIED: chi_gf(G29) >= 4000716307/1000000018 = 4.000716235 > 4
+time 20.8 s

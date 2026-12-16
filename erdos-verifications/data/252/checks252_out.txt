@@ -1,0 +1,54 @@
+== A. grid properties ==
+k=1: |V|=3, F=2, digits(D)=1, pairwise coprime p_e: True, gcd(p_e,D)=1: True, t_e<B: True, shifts>0: True, (j+1)|D for j<=k: True, radix injective: True, shift (k+1)B hit by [((0,), 1)] (want [(zero,k)])
+   k=1 grid: p = [5, 7, 9]  t = [0, 2, 4]  w = [1, -2, 1]  shifts j=0: [5, 5, 5]  j=1: [10, 12, 14]
+k=2: |V|=16, F=15, digits(D)=13, pairwise coprime p_e: True, gcd(p_e,D)=1: True, t_e<B: True, shifts>0: True, (j+1)|D for j<=k: True, radix injective: True, shift (k+1)B hit by [((0, 0), 2)] (want [(zero,k)])
+k=3: |V|=125, F=124, digits(D)=208, pairwise coprime p_e: True, gcd(p_e,D)=1: True, t_e<B: True, shifts>0: True, (j+1)|D for j<=k: True, radix injective: True, shift (k+1)B hit by [((0, 0, 0), 3)] (want [(zero,k)])
+
+== B. exact cancellation identity with random functions g_i(s) ==
+k=1 trial 0: full sum == survivor row: True; every row i<k vanishes: True
+k=1 trial 1: full sum == survivor row: True; every row i<k vanishes: True
+k=1 trial 2: full sum == survivor row: True; every row i<k vanishes: True
+   k=1: coefficient of isolated shift c_(0,k) = w_0 * B^(k+1) * 1, sign +, nonzero: True
+k=2 trial 0: full sum == survivor row: True; every row i<k vanishes: True
+k=2 trial 1: full sum == survivor row: True; every row i<k vanishes: True
+k=2 trial 2: full sum == survivor row: True; every row i<k vanishes: True
+   k=2: coefficient of isolated shift c_(0,k) = w_0 * B^(k+1) * 1, sign +, nonzero: True
+k=3 trial 0: full sum == survivor row: True; every row i<k vanishes: True
+k=3 trial 1: full sum == survivor row: True; every row i<k vanishes: True
+k=3 trial 2: full sum == survivor row: True; every row i<k vanishes: True
+   k=3: coefficient of isolated shift c_(0,k) = w_0 * B^(k+1) * 1, sign +, nonzero: True
+
+== C. tail error R_k(n) = T_k(n+1) - M_k(n), scaled by n^(3/2) ==
+k=0: n^1.5*R_k(n): n=1e2: 0.7785; n=1e3: 0.2524; n=1e4: 0.07998; n=1e5: 0.05059; n=1e6: 0.008
+k=1: n^1.5*R_k(n): n=1e2: 0.3055; n=1e3: 0.09744; n=1e4: 0.03144; n=1e5: 0.01039; n=1e6: 0.003
+k=2: n^1.5*R_k(n): n=1e2: 0.5567; n=1e3: 0.1801; n=1e4: 0.05762; n=1e5: 0.01813; n=1e6: 0.005702
+k=3: n^1.5*R_k(n): n=1e2: 1.553; n=1e3: 0.506; n=1e4: 0.1607; n=1e5: 0.05078; n=1e6: 0.01606
+k=4: n^1.5*R_k(n): n=1e2: 5.191; n=1e3: 1.699; n=1e4: 0.5392; n=1e5: 0.1706; n=1e6: 0.05394
+k=1: max over n in [1000,3000] of n^1.5|R_k(n)| = 0.13444 (bound in Lemma 5.9 proof: 64(k+1)^(k+1)*(2+k+1)/... finite)
+k=2: max over n in [1000,3000] of n^1.5|R_k(n)| = 0.20705 (bound in Lemma 5.9 proof: 64(k+1)^(k+1)*(2+k+1)/... finite)
+
+== D. full chain for k=1: integer combination W_T(N) of real tails vs survivor ==
+Q_1 = 99225, CRT base A = 47875
+t=1: N=147100: sigma multiplicative split ok: True; W_T=0.00012989615, S_1=0.00012984092, N*(W_T - S_1)=0.008124, N*W_T=19.107724, V_1=19.103138
+t=7: N=742450: sigma multiplicative split ok: True; W_T=0.00015536246, S_1=0.00015535906, N*(W_T - S_1)=0.002521, N*W_T=115.34886, V_1=115.34868
+t=40: N=4016875: sigma multiplicative split ok: True; W_T=7.9124276e-6, S_1=7.91233e-6, N*(W_T - S_1)=0.0003923, N*W_T=31.783233, V_1=31.782978
+t=300: N=29815375: sigma multiplicative split ok: True; W_T=1.4207857e-6, S_1=1.4207838e-6, N*(W_T - S_1)=5.607e-5, N*W_T=42.361258, V_1=42.361225
+t=2000: N=198497875: sigma multiplicative split ok: True; W_T=2.1220223e-7, S_1=2.1220219e-7, N*(W_T - S_1)=8.694e-6, N*W_T=42.121692, V_1=42.121687
+t=20000: N=1984547875: sigma multiplicative split ok: True; W_T=1.3114201e-8, S_1=1.3114201e-8, N*(W_T - S_1)=7.32e-7, N*W_T=26.02576, V_1=26.025759
+
+== E. progression means: formula vs empirical average, and refinement factor ==
+k=1 Q=1 A=0: mu formula=1.644929, empirical mean (args<=3000000)=1.644931
+k=1 Q=6 A=1: mu formula=1.096621, empirical mean (args<=3000000)=1.096623
+k=1 Q=6 A=3: mu formula=1.507852, empirical mean (args<=3000000)=1.507856
+k=1 Q=12 A=4: mu formula=2.010468, empirical mean (args<=3000000)=2.010474
+k=1 Q=30 A=0: mu formula=2.915166, empirical mean (args<=3000000)=2.915127
+k=1 Q=35 A=2: mu formula=1.546906, empirical mean (args<=3000000)=1.546912
+k=2 Q=1 A=0: mu formula=1.202057, empirical mean (args<=3000000)=1.202057
+k=2 Q=6 A=1: mu formula=1.012844, empirical mean (args<=3000000)=1.012844
+k=2 Q=6 A=3: mu formula=1.129711, empirical mean (args<=3000000)=1.129711
+k=2 Q=12 A=4: mu formula=1.338401, empirical mean (args<=3000000)=1.338401
+k=2 Q=30 A=0: mu formula=1.498965, empirical mean (args<=3000000)=1.498964
+k=2 Q=35 A=2: mu formula=1.188964, empirical mean (args<=3000000)=1.188965
+k=1: refinement factor identity, (Q,A,L) in (6,1,7),(6,1,11),(10,3,13),(12,0,5), every residue B: max |lhs-rhs| / truncation bound = 0.0178 (<1 means agreement)
+k=2: refinement factor identity, (Q,A,L) in (6,1,7),(6,1,11),(10,3,13),(12,0,5), every residue B: max |lhs-rhs| / truncation bound = 0.0213 (<1 means agreement)
+k=3: refinement factor identity, (Q,A,L) in (6,1,7),(6,1,11),(10,3,13),(12,0,5), every residue B: max |lhs-rhs| / truncation bound = 0.022 (<1 means agreement)
