@@ -653,7 +653,7 @@ $f^{(n)}$ has a zero in $U$ for all large $n$ (Hou's Lemma~1.1; both directions 
 
 \subsection{The claimed proofs}
 
-Eric Hou~\cite{hou906} (the 12-page \texttt{paper.pdf} in his GitHub repository, with ChatGPT 5.6 Sol, 21~July 2026; arXiv:2607.20816v5 has the same numbering) uses the
+Eric Hou~\cite{hou906} (the 12-page \texttt{paper.pdf} in his GitHub repository, with ChatGPT 5.6 Sol, 21~July 2026; arXiv:2607.20816v5 has the same numbering and argument, with sharper constants in Lemma~2.3 and~(16)) uses the
 random Fock series $f(z)=\sum\xi_kz^k/\sqrt{k!}$ with $\xi_k$ uniform on the closed unit disk. ZhiJie
 He~\cite{he906} (6~pages, with GPT-5.6 Sol, GPT-6 Astra and Aristotle, September 2026) uses the explicit
 sparse series $F(z)=\sum_{j\ge1}z^{\nu_j}/\sqrt{\nu_j!}$, $\nu_j=\lfloor j^{3/2}\rfloor$. Both come
@@ -678,12 +678,13 @@ surely (so $f$ is not a polynomial), $|f(z)|\le\sqrt2\,e^{|z|^2}$, and the order
 the upper bound $\log S_n(r)\le\frac12\log n!+r\sqrt n+\frac{r+r^2}2$ (Cauchy--Schwarz with
 $t=r/(r+\sqrt n)$); the pointwise tail $P(p_n(z)-\log|F_n(z)|>s+L_n)\le e^{-2s}$ by isolating one
 coefficient and using the area of a disk; and the circle-average tail $P(\bar Y\ge t)\le2e^{-t/8}$ by
-the layer-cake formula. We re-derived each inequality. \ok
+the layer-cake formula (v5 gets $3e^{-2t}$ by using the full $e^{-2s}$ pointwise tail). We re-derived each
+inequality, in both versions. \ok
 
 \paragraph{3. Holes are rare (Section 3).} The circular mean of $|c+re^{i\theta}|$ exceeds $|c|$
 strictly (Lemma~3.1); on a zero-free disk $\log|F_n|$ is harmonic (Lemma~3.2); so on the hole event the
 averaged shortfall is at least $\gamma(c,r)\sqrt n-C(c)-L_n$, which has probability
-$\le2\exp(-\gamma\sqrt n/16)$, summable. Borel--Cantelli over the countable basis of rational disks
+$\le2\exp(-\gamma\sqrt n/16)$ ($\le3\exp(-\gamma\sqrt n)$ in v5), summable. Borel--Cantelli over the countable basis of rational disks
 $B(c,R)$, $0<R<|c|$, finishes the proof. The hole events are measurable (Lemma~3.3). \ok
 
 \paragraph{4. Boas--Reddy (Corollary 4.1).} The function also contradicts Theorem~1 of Boas and
