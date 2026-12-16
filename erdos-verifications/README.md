@@ -18,8 +18,9 @@ The notes are **not refereed**, and the checks were done **with assistance from 
 | 4 | 786, 1002, 1039, 1040, 1070 | 21 | 15 Dec 2026 | | [PDF](kelbo-2026-erdos-verifications-vol4.pdf) · [`.tex`](kelbo-2026-erdos-verifications-vol4.tex) · [`.bib`](kelbo-2026-erdos-verifications-vol4.bib) |
 
 The verdicts for each problem are below. The papers sit at the top of this folder and keep these
-exact paths for good, because they are linked from elsewhere. Supporting programs and Lean files,
-if published later, will go in `code/` and `data/`.
+exact paths for good, because they are linked from elsewhere. The programs and Lean files we wrote
+are in [`code/`](code/), and their outputs, build logs and hashes in [`data/`](data/); see
+[Supporting files](#supporting-files).
 
 ## Volume 1: Problems 671, 836, 956, 1133, 1201
 
@@ -107,6 +108,20 @@ by Claude, so they are not independent in the way two human referees are. The au
 directed the work and reviewed the reports and the notes. No other person has checked these
 verifications yet; corrections are welcome.
 
+## Supporting files
+
+[`code/README.md`](code/README.md) lists, for each problem, what we wrote, where the authors' own
+code is and at which commit we checked it, and the exact commands to reproduce each check.
+[`data/README.md`](data/README.md) describes every output and log. So far this covers:
+
+| # | ours, in `code/` | in `data/` |
+|---|---|---|
+| 252 | exact and numerical checks (`checks252.py`); our Lean statement bridge (`Bridge.lean`) | checker output; Lean build, axioms and kernel replay logs; SHA-256 of the author's files |
+| 809 | Lean axiom printouts for both developments | re-run of Shahab's certificate verifier, with his recorded result for comparison; Lean build logs |
+| 1070 | our own exact certificate checker (`check1070.py`, `field.py`) | checker output |
+
+The files for the other problems will follow.
+
 ## Building
 
 Each note is self-contained apart from its bibliography:
@@ -123,4 +138,5 @@ pdflatex kelbo-2026-erdos-verifications && bibtex kelbo-2026-erdos-verifications
 
 Kelbo · support@longlight.games · [all projects](../README.md)
 
-Check reports, programs and Lean files are available on request.
+Programs and Lean files for Problems 252, 809 and 1070 are in [`code/`](code/); for the other
+problems, and the check reports, ask by email.

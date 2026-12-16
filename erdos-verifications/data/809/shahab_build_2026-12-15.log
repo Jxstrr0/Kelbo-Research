@@ -1,0 +1,19 @@
+Tue Dec 15 20:10:00 UTC 2026
+Decompressed 8915 file(s)
+Already decompressed 8915 file(s)
+Tue Dec 15 20:11:45 UTC 2026
+```
+Please scope this to individual declarations, as in
+```
+set_option maxHeartbeats in
+-- comment explaining why this is necessary
+example : ... := ...
+```
+Build completed successfully (3568 jobs).
+Tue Dec 15 20:49:45 UTC 2026
+'Erdos809Palomar.main_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos809.erdos_809_C7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos809.FormalConjecturesBridge.c7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos809.FormalConjecturesBridge.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos809.FormalConjecturesBridge.c7 : Asymptotics.IsEquivalent Filter.atTop
+Tue Dec 15 20:49:49 UTC 2026

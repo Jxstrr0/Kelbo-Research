@@ -1,0 +1,33 @@
+Tue Dec 15 20:07:56 UTC 2026
+Decompressed 8943 file(s)
+Already decompressed 8943 file(s)
+Tue Dec 15 20:09:24 UTC 2026
+✔ [2453/2477] Built Erdos809.SevenCycle.C7ColorMaximum (1.7s)
+✔ [2454/2477] Built Erdos809.SevenCycle.NearBipartiteConventional (1.6s)
+✔ [2455/2477] Built Erdos809.SevenCycle.CleaningRobust (2.8s)
+✔ [2456/2477] Built Erdos809.BucicChenMa.Case2PairwiseGoodEdges (1.8s)
+✔ [2457/2477] Built Erdos809.SevenCycle.C7ColorAllocation (2.0s)
+✔ [2458/2477] Built Erdos809.BucicChenMa.DenseInducedThresholds (2.7s)
+✔ [2459/2477] Built Erdos809.BucicChenMa.SparseCaseConclusion (2.1s)
+✔ [2460/2477] Built Erdos809.SevenCycle.C7ColorTransfer (2.7s)
+✔ [2461/2477] Built Erdos809.BucicChenMa.DenseCaseConclusion (2.6s)
+✔ [2462/2477] Built Erdos809.SevenCycle.NearRegularVariableOverlap (4.9s)
+✔ [2463/2477] Built Erdos809.SevenCycle.C7GraphReweight (1.9s)
+✔ [2464/2477] Built Erdos809.SevenCycle.NearRegularSparseOverlap (2.0s)
+✔ [2465/2477] Built Erdos809.BucicChenMa.QuantitativeInductionAssembly (2.7s)
+✔ [2466/2477] Built Erdos809.SevenCycle.NearRegularVarianceBridge (1.6s)
+✔ [2467/2477] Built Erdos809.SevenCycle.C7VarianceTransfer (2.1s)
+✔ [2468/2477] Built Erdos809.SevenCycle.NearRegularSparseAlternating (1.4s)
+✔ [2469/2477] Built Erdos809.SevenCycle.NearRegularSparseZeroVariance (1.6s)
+✔ [2470/2477] Built Erdos809.SevenCycle.C7VarianceAsymptotic (2.2s)
+✔ [2471/2477] Built Erdos809.SevenCycle.C7VarianceStability (3.8s)
+✔ [2472/2477] Built Erdos809.SevenCycle.C7FixedLossAsymptotic (1.6s)
+✔ [2473/2477] Built Erdos809.SevenCycle.C7PositiveVarianceSubsequence (1.6s)
+✔ [2474/2477] Built Erdos809.SevenCycle.C7LowerSequence (1.4s)
+✔ [2475/2477] Built Erdos809.FinalAssembly (1.5s)
+✔ [2476/2477] Built Solution (1.1s)
+Build completed successfully (2477 jobs).
+Tue Dec 15 20:11:22 UTC 2026
+'Erdos809.main_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos809.main_result : Erdos809.Statement
+Tue Dec 15 20:11:33 UTC 2026
