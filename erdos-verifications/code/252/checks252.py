@@ -1,5 +1,6 @@
 """Numerical and exact checks for Tokengrinder's proof of Erdos #252.
-Section letters match 252-VERIFICATION.md section 5."""
+Sections A to E: dilation grid, exact cancellation, tail error, whole chain for k = 1,
+progression means (volume 2, section 3). Usage: python3 -I checks252.py [OUTPUT_FILE]"""
 import math, random, sys, itertools, time
 from fractions import Fraction
 from math import gcd, comb
