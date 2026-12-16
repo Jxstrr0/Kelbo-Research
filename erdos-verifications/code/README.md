@@ -92,7 +92,7 @@ cd erdos-809 && git checkout bc0cc9f
 lake exe cache get && lake build Solution          # 2,477 jobs, about 2 minutes
 lake env lean ../code/809/Audit809p.lean
 
-# Shahab (about 40 minutes on 4 cores, most of it in the 334 certificate files)
+# Shahab (40 to 60 minutes on 4 cores, most of it in the 334 certificate files)
 cd erdos-809-lean && git checkout 78c7f1a
 lake exe cache get && lake build Solution Erdos809.Verification.FormalConjecturesBridge
 lake env lean ../code/809/Audit809s.lean

@@ -1,0 +1,32 @@
+# Wed Dec 16 14:19:13 UTC 2026  Lean (version 4.35.0-rc2, x86_64-unknown-linux-gnu, commit 11acb17ec6b07a8f9e9173e6845197929540936b, Release)
+# repo Asad-Shahab/erdos-809-lean @ 78c7f1a3b0476312576f868a45f02997dd4182cf
+$ lake exe cache get
+Decompressed 8915 file(s)
+Already decompressed 8915 file(s)
+# mathlib @ 065356127b1dc0016f66b7283ce0ce2c4055aa55
+$ lake build Solution Erdos809.Verification.FormalConjecturesBridge
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: Erdos809/OddCycles.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [3565/3568] Built Erdos809.Verification.FormalConjecturesBridge (2.1s)
+warning: Erdos809/Verification/FormalConjecturesBridge.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+Build completed successfully (3568 jobs).
+(3514 s)
+$ lake env lean Audit809s.lean
+'Erdos809Palomar.main_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos809.erdos_809_C7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos809.FormalConjecturesBridge.c7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos809.FormalConjecturesBridge.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos809.FormalConjecturesBridge.c7 : Asymptotics.IsEquivalent Filter.atTop
+  (fun n => ↑(Erdos809.FormalConjecturesBridge.strongChromaticNum (SimpleGraph.cycleGraph 7) n (n ^ 2 / 4 + 1)))
+  fun n => ↑n ^ 2 / 8
+# Wed Dec 16 15:19:30 UTC 2026
