@@ -1,0 +1,2 @@
+Erdos327 Lean: release proof-claim-v1 zip (erdos-327-lean-formalization-v1); mathlib teorth/mathlib4 @ da1f94df976c7cd38117281c57d6ee3046c8d104; Lean v4.33.0-rc1
+8d9c0d8c5ec685c2cf6fdb658d67bdcb842dd7f2e905aaea7df9a8ff1a0a34de  /tmp/v3/dp327/lean.zip

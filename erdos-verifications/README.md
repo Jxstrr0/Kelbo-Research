@@ -112,15 +112,17 @@ verifications yet; corrections are welcome.
 
 [`code/README.md`](code/README.md) lists, for each problem, what we wrote, where the authors' own
 code is and at which commit we checked it, and the exact commands to reproduce each check.
-[`data/README.md`](data/README.md) describes every output and log. So far this covers:
+[`data/README.md`](data/README.md) describes every output and log. Every problem except 1040 (a
+reading only) has files there:
 
-| # | ours, in `code/` | in `data/` |
+| | ours, in `code/` | in `data/` |
 |---|---|---|
-| 252 | exact and numerical checks (`checks252.py`); our Lean statement bridge (`Bridge.lean`) | checker output; Lean build, axioms and kernel replay logs; SHA-256 of the author's files |
-| 809 | Lean axiom printouts for both developments | re-run of Shahab's certificate verifier, with his recorded result for comparison; Lean build logs |
-| 1070 | our own exact certificate checker (`check1070.py`, `field.py`) | checker output |
+| programs | 29 checkers in Python and C, for 19 problems | their outputs, re-run on 16 December 2026 with the same results as the runs behind the notes |
+| Lean | our statement bridges, axiom printouts and `check.sh` replay scripts, for the 13 problems whose Lean we built (for 788 and 906 the build logs print the axioms themselves) | build, axiom and kernel replay logs from 15 December 2026, and for 252 and 809 again from 16 December 2026; the commit or SHA-256 of each author's files |
+| certificates | our exact checker for the 1070 certificate | its output; Shahab's 809 certificate verifier re-run, beside his recorded result |
 
-The files for the other problems will follow.
+We have not copied the authors' own code or data into this repository; `code/README.md` says where
+each is and which version we checked.
 
 ## Building
 
@@ -138,5 +140,5 @@ pdflatex kelbo-2026-erdos-verifications && bibtex kelbo-2026-erdos-verifications
 
 Kelbo · support@longlight.games · [all projects](../README.md)
 
-Programs and Lean files for Problems 252, 809 and 1070 are in [`code/`](code/); for the other
-problems, and the check reports, ask by email.
+Programs, Lean files and logs are in [`code/`](code/) and [`data/`](data/); the check reports are
+available by email.

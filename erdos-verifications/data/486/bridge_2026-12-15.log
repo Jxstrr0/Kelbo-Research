@@ -1,0 +1,3 @@
+'Erdos486.erdos486_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos486.erdos486_quantitativeCounterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fc_erdos_486_rhs_is_false' depends on axioms: [propext, Classical.choice, Quot.sound]

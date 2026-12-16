@@ -1,0 +1,3 @@
+(2.2) zero-cut ratio = 2^(l-1): checked pairs, failures = (1573, 0)
+Lemma 2.1 (singleton partners): checked regions, max(#exceptional - d) = (1495, 0)
+Sec 3.3 Ihara-Bass eigenvector: graphs, max relative residual = (200, np.float64(1.1697721213517976e-14))

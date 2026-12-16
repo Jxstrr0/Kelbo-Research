@@ -1,0 +1,4 @@
+k=300 eps=0.3: |small|=9 |mid|=37 |rem|=16  log10(M/L)=-30.1  log10 T=19.5  first surviving t=378 (1/density=414)  n=Mt-1 has 103 digits, log10(L/n)=27.5; Lemma 2.1, 3.1 exact counts OK, full Kummer check of n OK
+k=500 eps=0.3: |small|=14 |mid|=56 |rem|=25  log10(M/L)=-49.6  log10 T=32.6  first surviving t=576 (1/density=1.54e+03)  n=Mt-1 has 172 digits, log10(L/n)=46.8; Lemma 2.1, 3.1 exact counts OK, full Kummer check of n OK
+k=800 eps=0.3: |small|=20 |mid|=82 |rem|=37  log10(M/L)=-77.8  log10 T=52.1  first surviving t=32235 (1/density=4.27e+04)  n=Mt-1 has 272 digits, log10(L/n)=73.3; Lemma 2.1, 3.1 exact counts OK, full Kummer check of n OK
+k=1200 eps=0.3: |small|=28 |mid|=118 |rem|=50  log10(M/L)=-107.9  log10 T=78.2  first surviving t=258835 (1/density=3.24e+05)  n=Mt-1 has 416 digits, log10(L/n)=102.5; Lemma 2.1, 3.1 exact counts OK, full Kummer check of n OK

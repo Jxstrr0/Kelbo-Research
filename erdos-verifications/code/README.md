@@ -6,7 +6,9 @@ subfolder per problem. Their outputs, build logs and the hashes of the files we 
 certificates are not copied here: each section below says where they are and at which commit
 we checked them.
 
-So far this covers Problems 252, 809 and 1070. The other problems will follow.
+Problems 252, 809 and 1070, which readers asked about first, have their own sections below; all
+the others are in [The other problems](#the-other-problems). Problem 1040 has no files: its check
+was a reading only.
 
 | problem | note | ours, in `code/` | outputs and logs, in `data/` |
 |---|---|---|---|
@@ -53,6 +55,9 @@ lake env leanchecker --fresh --verbose Erdos252.Solution   # about 7 minutes
 Expected: `'Erdos252.erdos_252' depends on axioms: [propext, Classical.choice, Quot.sound]`, the
 same for `bridge_erdos_252`, and `leanchecker` exits with code 0.
 
+We ran all of this on 15 December 2026 and again, from a fresh clone, on 16 December 2026; both
+runs' logs are in `data/252/`.
+
 ## Problem 809
 
 **Claims checked.** Asad Shahab's proof of the seven-cycle case, Lean development
@@ -87,7 +92,7 @@ cd erdos-809 && git checkout bc0cc9f
 lake exe cache get && lake build Solution          # 2,477 jobs, about 2 minutes
 lake env lean ../code/809/Audit809p.lean
 
-# Shahab (about 40 minutes on 4 cores, most of it in the 334 certificate files)
+# Shahab (40 to 60 minutes on 4 cores, most of it in the 334 certificate files)
 cd erdos-809-lean && git checkout 78c7f1a
 lake exe cache get && lake build Solution Erdos809.Verification.FormalConjecturesBridge
 lake env lean ../code/809/Audit809s.lean
@@ -95,6 +100,9 @@ lake env lean ../code/809/Audit809s.lean
 
 Expected: every theorem printed depends only on `[propext, Classical.choice, Quot.sound]`.
 Build only one of the two at a time on a machine with 16 GB.
+
+We ran the certificate verifier and both builds on 15 December 2026 and again, from fresh clones,
+on 16 December 2026; both days' logs are in `data/809/`.
 
 ## Problem 1070
 
@@ -124,5 +132,73 @@ Expected output: [`data/1070/check1070_out.txt`](../data/1070/check1070_out.txt)
 
 We have not copied the two data files into this repository, because the authors' repository
 states no licence for them.
+
+## The other problems
+
+The sections above are the three problems readers asked about first. The rest follow the same
+pattern, one subfolder per problem in `code/` and `data/`. Output files without a date were made
+again on 16 December 2026 and match the 15 December runs behind the notes (apart from run times).
+Files with `_2026-12-15` in their name are the original 15 December Lean logs. Problem 1040 has
+no files: its check was a reading, with no program or Lean build.
+
+### Our own programs
+
+Python 3 with `numpy`, `scipy`, `mpmath`, `sympy`, `python-flint` and `python-sat` covers all of
+them; C files build with `gcc -O2 -o NAME NAME.c -lm`. Run each from its own folder, for example
+`cd code/1016 && python3 cutcorr.py`.
+
+| # | note | command (in `code/#/`) | output (in `data/#/`) | what it checks |
+|---|---|---|---|---|
+| 671 | vol. 1 | `python3 collide.py` | `collide_out.txt` | Lemma 2 (collision-pair rows): as two sample points merge, the fundamental polynomials at the moved target tend to A, −A and 1 |
+| 836 | vol. 1 | `python3 sat836.py` | `sat_out.txt` | SAT search: no intersecting, non-2-colourable r-graph with small pairwise intersections where Price's theorem forbids one (25 s) |
+| 836 | vol. 1 | `python3 trace836.py` | `trace_out.txt` | Price's argument run step by step on small hypergraphs |
+| 956 | vol. 1 | `python3 exact_unit.py 8` | `exact_unit_out.txt` | unit-distance pair counts of the construction, at 60 digits (3 min) |
+| 956 | vol. 1 | `python3 numeric.py` | `numeric_out.txt` | numerical check of the construction (4 min) |
+| 956 | vol. 1 | `python3 symbolic.py` | `symbolic_out.txt` | the algebra of Lemmas 1, 2 and 4 |
+| 1133 | vol. 1 | `python3 checks.py` | `checks_out.txt` | numerical checks of Yang's and Chojecki's estimates (4 min) |
+| 1201 | vol. 1 | `./check1201 20000000` | `check1201_out_N2e7.txt` | smooth-number shares and the bad-set shares |
+| 1201 | vol. 1 | `./dickman 2000000000` | `dickman_out.txt` | exact share of X^β-smooth numbers in [X, 2X) up to X = 10⁹ against ρ(1/β) |
+| 260 | vol. 2 | `python3 carry260.py`, `python3 lemmas260.py` | `carry260_out.txt`, `lemmas260_out.txt` | Lemma 2.1, (5), (7) and the counting lemmas, in exact rational arithmetic |
+| 306 | vol. 2 | `python3 checks306.py` | `checks306_out.txt` | numerical sanity checks |
+| 486 | vol. 2 | `python3 thresholds.py` | `thresholds_out.txt` | explicit thresholds for every "sufficiently large" step |
+| 634 | vol. 2 | `python3 check634.py` | `check634_out.txt` | Harries' version 2, from the paper's statements only (his scripts not used) |
+| 1016 | vol. 2 | `python3 cutcorr.py`, `python3 seedpair.py` | `cutcorr_out.txt`, `seedpair_out.txt` | (2.2), (3.5), Lemma 2.1 and the Ihara–Bass step on random small multigraphs |
+| 1016 | vol. 2 | `python3 construction.py 3 6000`, `python3 boundary.py` | `construction_out_3_6000.txt`, `boundary_out.txt` | Proposition 5.1: the construction is pancyclic with ⌊log₂ n⌋ + log* n + 1 edges (4 min) |
+| 1095 | vol. 2 | `./gk 40 3000000000` | `gk_out.txt` | g(k) by brute force for k ≤ 40 against lcm(1, …, k) (all 39 values match OEIS A003458) |
+| 1095 | vol. 2 | `python3 lemma31.py` | `lemma31_out.txt` | Lemmas 2.1 and 3.1 and an end-to-end witness, by Kummer's criterion (14 min) |
+| 327 | vol. 3 | `python3 params327.py` | `params327_out.txt` | Della Pietra's parameter margins (Table 1) to 30 digits |
+| 521 | vol. 3 | `python3 records521.py` | `records521_out.txt` | exact real-root counts outside [−1, 1] at An–Lin and Sneiderman record times |
+| 521 | vol. 3 | `python3 contrast521.py 600 19` | `contrast521_out.txt` | the same over all n ≤ 600, for contrast |
+| 788 | vol. 3 | `./f788 12` | `f788_out.txt` | exact f(n) for n ≤ 12 by brute force |
+| 786 | vol. 4 | `python3 constants786.py` | `constants786_out.txt` | the explicit constants in Li's paper |
+| 1002 | vol. 4 | `python3 check1002.py` | `check1002_out.txt` | Kwon's reciprocity, the iterated identity (exact) and the limit law (Monte Carlo) |
+| 1039 | vol. 4 | `python3 check1039.py` | `check1039_out.txt` | Lemma 2.1, Proposition 2.3 and n·H_n → π/2. Tiny positive maxima in its output are floating-point rounding at equality cases |
+
+### Lean
+
+For each Lean check we built the author's development at a pinned commit from the official
+release toolchain (no installer script) and the Mathlib cache, printed the axioms of the main
+theorems, and proved our own statement from the author's theorem. Where there is a `check.sh`, it
+clones the author's repository at the audited commit, builds it and writes its logs into
+`data/#/`; its header says which Lean version to put on `PATH`. Never build two of these at once on
+a 16 GB machine.
+
+| # | note | author's development, commit, Lean | ours, in `code/#/` | 15 Dec logs, in `data/#/` |
+|---|---|---|---|---|
+| 671 | vol. 1 | Price's Lean file (from the live.lean-lang link on his claim) and QuietMethod's `Erdos671_square_samples.lean`; Lean 4.33.0-rc1 | `Bridge.lean`, `check.sh`, `price_patch.diff` (two-line toolchain fix), Lake files | build logs (Price's file fails unpatched and builds patched; QuietMethod's builds), bridge axioms, `upstream_SHA256SUMS.txt` |
+| 836 | vol. 1 | [linrock/math-proofs](https://github.com/linrock/math-proofs) `erdos-836/` @ `994b4c0`; Lean 4.35.0-rc2 | `Bridge836.lean`, `check.sh` | build, axioms, `leanchecker`, verifier summary |
+| 260 | vol. 2 | [Hanziwww/erdos260](https://github.com/Hanziwww/erdos260) @ `e708b58`; Lean 4.32.0 | `Bridge.lean`, `Deps.lean`, `check.sh` | build, bridge, dependencies, `leanchecker`; arXiv PDF hashes |
+| 306 | vol. 2 | [daizisheng/erdos-306](https://github.com/daizisheng/erdos-306) @ `1314c9a`, and the arXiv v1 ancillary Lean; Lean 4.29.0-rc6 | `Check.lean`, `check.sh` | both builds, statement check, `leanchecker`; `upstream_SHA256SUMS.txt` |
+| 486 | vol. 2 | [ShouqiaoW/erdos](https://github.com/ShouqiaoW/erdos) `486/lean/` @ `61325b1`; Lean 4.27.0 | `Bridge486.lean`, `check.sh` | build, cache, bridge; `upstream_SHA256SUMS.txt` |
+| 1016 | vol. 2 | [JWKNT/erdos1016](https://github.com/JWKNT/erdos1016) @ `a38913e`; Lean 4.19.0 (`lean4checker` built at tag v4.19.0) | `Bridge1016.lean`, `check.sh` | build, `leanchecker`, theorem audit, toolchain |
+| 1095 | vol. 2 | [ethn-y/erdos-1095-lean](https://github.com/ethn-y/erdos-1095-lean) @ `e06b3e6`; Lean 4.27.0 | `Bridge1095.lean`, `check.sh` (also reruns the numerics) | build, author's verifier, bridge |
+| 327 | vol. 3 | Della Pietra's release `proof-claim-v1` of [donalddellapietra/erdos-327-proof](https://github.com/donalddellapietra/erdos-327-proof) (zip SHA-256 in `upstream.txt`), Mathlib fork commit `da1f94d`; Lean 4.33.0-rc1 | `Audit327.lean` | build and axioms |
+| 521 | vol. 3 | [williamjblair/lean-proofs](https://github.com/williamjblair/lean-proofs) `starfleet/erdos-521/` @ `4f915a3`; Lean 4.31.0 | `Bridge521.lean` | build (3,774 jobs), bridge; `upstream_SHA256SUMS.txt` |
+| 788 | vol. 3 | [ShouqiaoW/erdos](https://github.com/ShouqiaoW/erdos) `788/` @ `b43def8` | none (axioms printed in the build) | build and axioms |
+| 906 | vol. 3 | [erichou1/cofinite-derivative-zeros](https://github.com/erichou1/cofinite-derivative-zeros) @ `d422aa2`, [FDmd233/lean4-math-showcase](https://github.com/FDmd233/lean4-math-showcase) @ `1710a80` | none | both builds and axioms |
+
+We did not build any Lean development for volume 4 (Problems 786, 1002, 1039, 1040, 1070); their
+statements were audited by reading, as the note says. We have not copied the authors' Lean files
+into this repository; the hash files record exactly which versions we built.
 
 [Back to the Erdős verifications](../README.md)

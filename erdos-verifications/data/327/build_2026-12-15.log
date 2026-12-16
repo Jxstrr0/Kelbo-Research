@@ -1,0 +1,36 @@
+Tue Dec 15 19:59:23 UTC 2026
+Decompressing 5963 file(s) (2629 already decompressed)
+Decompressed in 19242 ms
+Completed successfully!
+Tue Dec 15 20:00:27 UTC 2026
+⚠ [8748/8757] Built Erdos327.Analytic.SourceTerminalSummation (9.5s)
+  s
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sourceTerminalIndexSet, mem_filter] at hj
+✔ [8749/8757] Built Erdos327.Analytic.MixedMainSummation (8.3s)
+⚠ [8750/8757] Built Erdos327.Analytic.SourceFinalSummation (7.7s)
+  Y
+Hint: Omit it from the simp argument list.
+  [apply] simp [hjdom, X, hXL, hnLX, hnear]
+  Y
+Hint: Omit it from the simp argument list.
+  [apply] simp [hjdom, X, hnLX, hntransition]
+⚠ [8751/8757] Built Erdos327.Analytic.MixedTerminalSummation (7.0s)
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+✔ [8752/8757] Built Erdos327.Analytic.MixedBudgetSummation (8.7s)
+⚠ [8753/8757] Built Erdos327.Analytic.MixedBoundarySummation (11s)
+✔ [8754/8757] Built Erdos327.Analytic.MixedFinalSummation (6.5s)
+✔ [8755/8757] Built Erdos327.Analytic.Unconditional (4.2s)
+✔ [8756/8757] Built Erdos327 (3.7s)
+Build completed successfully (8757 jobs).
+Tue Dec 15 20:07:04 UTC 2026
+'Erdos327.Analytic.erdos327Conclusion_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos327.Analytic.erdos327SecondConclusion_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos327.Analytic.erdos327FullConclusion_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos327.Analytic.erdos327FullConclusion_unconditional : Erdos327.Erdos327FullConclusion
+Tue Dec 15 20:07:08 UTC 2026

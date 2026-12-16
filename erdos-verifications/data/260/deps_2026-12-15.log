@@ -1,0 +1,18 @@
+Erdos260.PolynomialWindow.irrational_of_enumerationRatioUnbounded uses Erdos260.thm_main_density: false
+Erdos260.PolynomialWindow.irrational_of_enumerationRatioUnbounded uses Erdos260.cor_erdos260: false
+Erdos260.PolynomialWindow.irrational_of_enumerationRatioUnbounded uses Erdos260.erdos_260: false
+Erdos260.PolynomialWindow.irrational_of_enumerationRatioUnbounded: constants from Erdos260.Interior: 0
+Erdos260.PolynomialWindow.irrational_of_enumerationRatioUnbounded: constants from Erdos260.Exterior: 0
+Erdos260.PolynomialWindow.irrational_of_enumerationRatioUnbounded: constants from Erdos260.Completion: 0
+Erdos260.PolynomialWindow.thm_main uses Erdos260.thm_main_density: false
+Erdos260.PolynomialWindow.thm_main uses Erdos260.cor_erdos260: false
+Erdos260.PolynomialWindow.thm_main uses Erdos260.erdos_260: false
+Erdos260.PolynomialWindow.thm_main: constants from Erdos260.Interior: 0
+Erdos260.PolynomialWindow.thm_main: constants from Erdos260.Exterior: 0
+Erdos260.PolynomialWindow.thm_main: constants from Erdos260.Completion: 0
+Erdos260.erdos_260 uses Erdos260.thm_main_density: true
+Erdos260.erdos_260 uses Erdos260.cor_erdos260: true
+Erdos260.erdos_260 uses Erdos260.erdos_260: true
+Erdos260.erdos_260: constants from Erdos260.Interior: 518
+Erdos260.erdos_260: constants from Erdos260.Exterior: 216
+Erdos260.erdos_260: constants from Erdos260.Completion: 25

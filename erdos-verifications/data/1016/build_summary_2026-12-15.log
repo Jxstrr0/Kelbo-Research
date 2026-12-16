@@ -1,0 +1,11 @@
+lake build Erdos1016 at a38913e, Lean 4.19.0 (commit 6caaee842e94), Mathlib c44e0c8 from cache
+local modules built (✔/⚠ lines under Erdos1016): 247
+modules with warnings: 60
+error lines: 0
+'declaration uses sorry' warnings: 0
+warning kinds:
+     42 automatically included section variable(s) unused in theorem 
+     36 try 
+     31 unused variable 
+Build completed successfully.
+EXIT 0 after 368 s

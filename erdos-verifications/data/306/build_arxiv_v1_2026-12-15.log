@@ -1,0 +1,7 @@
+⚠ [8220/8233] Built Erdos306.External (3.7s)
+warning: Erdos306/External.lean:28:8: declaration uses `sorry`
+ℹ [8231/8233] Built Erdos306.Main (5.8s)
+info: Erdos306/Main.lean:31:0: 'Erdos306.erdos_306_of_ramanujan' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos306/Main.lean:32:0: 'Erdos306.erdos_306' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+Build completed successfully (8233 jobs).
+BUILD_EXIT 0

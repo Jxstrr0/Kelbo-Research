@@ -1,0 +1,39 @@
+k= 2 g=6  L_k=2  g<L_k:NO
+k= 3 g=7  L_k=6  g<L_k:NO
+k= 4 g=7  L_k=12  g<L_k:yes
+k= 5 g=23  L_k=60  g<L_k:yes
+k= 6 g=62  L_k=60  g<L_k:NO
+k= 7 g=143  L_k=420  g<L_k:yes
+k= 8 g=44  L_k=840  g<L_k:yes
+k= 9 g=159  L_k=2520  g<L_k:yes
+k=10 g=46  L_k=2520  g<L_k:yes
+k=11 g=47  L_k=27720  g<L_k:yes
+k=12 g=174  L_k=27720  g<L_k:yes
+k=13 g=2239  L_k=360360  g<L_k:yes
+k=14 g=239  L_k=360360  g<L_k:yes
+k=15 g=719  L_k=360360  g<L_k:yes
+k=16 g=241  L_k=720720  g<L_k:yes
+k=17 g=5849  L_k=1.22522e+07  g<L_k:yes
+k=18 g=2098  L_k=1.22522e+07  g<L_k:yes
+k=19 g=2099  L_k=2.32793e+08  g<L_k:yes
+k=20 g=43196  L_k=2.32793e+08  g<L_k:yes
+k=21 g=14871  L_k=2.32793e+08  g<L_k:yes
+k=22 g=19574  L_k=2.32793e+08  g<L_k:yes
+k=23 g=35423  L_k=5.35423e+09  g<L_k:yes
+k=24 g=193049  L_k=5.35423e+09  g<L_k:yes
+k=25 g=2105  L_k=2.67711e+10  g<L_k:yes
+k=26 g=36287  L_k=2.67711e+10  g<L_k:yes
+k=27 g=1119  L_k=8.03134e+10  g<L_k:yes
+k=28 g=284  L_k=8.03134e+10  g<L_k:yes
+k=29 g=240479  L_k=2.32909e+12  g<L_k:yes
+k=30 g=58782  L_k=2.32909e+12  g<L_k:yes
+k=31 g=341087  L_k=7.22018e+13  g<L_k:yes
+k=32 g=371942  L_k=1.44404e+14  g<L_k:yes
+k=33 g=6459  L_k=1.44404e+14  g<L_k:yes
+k=34 g=69614  L_k=1.44404e+14  g<L_k:yes
+k=35 g=37619  L_k=1.44404e+14  g<L_k:yes
+k=36 g=152188  L_k=1.44404e+14  g<L_k:yes
+k=37 g=152189  L_k=5.34293e+15  g<L_k:yes
+k=38 g=487343  L_k=5.34293e+15  g<L_k:yes
+k=39 g=767919  L_k=5.34293e+15  g<L_k:yes
+k=40 g=85741  L_k=5.34293e+15  g<L_k:yes

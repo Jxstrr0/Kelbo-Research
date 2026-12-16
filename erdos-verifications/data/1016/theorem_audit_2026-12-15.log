@@ -1,0 +1,121 @@
+def Erdos1016.Problem1016.MainTheorem : Prop :=
+∃ Aminus Aplus,
+  ∀ (n : ℕ),
+    3 ≤ n →
+      Real.logb 2 ↑n + ↑(Erdos1016.Extremal.logStar n) - Aminus ≤ ↑(Erdos1016.Problem1016.h n) ∧
+        ↑(Erdos1016.Problem1016.h n) ≤ Real.logb 2 ↑n + ↑(Erdos1016.Extremal.logStar n) + Aplus
+def Erdos1016.ShortProof.FewComponentForestEstimate : Prop :=
+∃ rmin,
+  ∀ (G : Erdos1016.PhysicalGraph),
+    G.IsConnected →
+      rmin ≤ G.cycleRank →
+        ∀ (F : Finset G.CycleWord),
+          F.Nonempty →
+            (Erdos1016.witnessSupportEdges G F).card ^ 2 ≤ G.cycleRank →
+              100 * ↑(Nat.card (Erdos1016.ShortProof.cycleUnionGraph G F).ConnectedComponent) ≤
+                  Real.logb 2 ↑G.cycleRank →
+                Erdos1016.ShortProof.outsideForestProbability G (Erdos1016.witnessSupportEdges G F) ≤
+                  1 / 2 + 20 / Erdos1016.ShortProof.tripleLog G.cycleRank
+Erdos1016.mainTheorem : Erdos1016.Problem1016.MainTheorem
+Erdos1016.mainTheorem_integer_excess :
+  ∃ Aminus Aplus,
+    ∀ (n : ℕ),
+      3 ≤ n →
+        Real.logb 2 ↑n + ↑(Erdos1016.Extremal.logStar n) - Aminus ≤ ↑(Erdos1016.Problem1016.CommunityStatement.h n) ∧
+          ↑(Erdos1016.Problem1016.CommunityStatement.h n) ≤ Real.logb 2 ↑n + ↑(Erdos1016.Extremal.logStar n) + Aplus
+ENDPOINT_STATUS: UNCONDITIONAL; TARGET: Erdos1016.Problem1016.MainTheorem
+INTEGER_ENDPOINT_STATUS: UNCONDITIONAL; TARGET: expanded_integer_excess
+FOREST_ENDPOINT_STATUS: UNCONDITIONAL; TARGET: Erdos1016.ShortProof.FewComponentForestEstimate
+'Erdos1016.mainTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1016.mainTheorem_integer_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1016.ShortProof.fewComponentForestEstimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1016.ShortProof.eventually_marked_forest_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1016.ShortProof.eventually_exists_retained_cycle_supply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1016.FiniteMultiGraph.InducedSimpleRealization.actual_cycle_links_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1016.FiniteMultiGraph.InducedCycleAvoidance.forest_le_half_add_twenty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1016.FiniteMultiGraph.SeedFamilyAvoidance.second_moment_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1016.FiniteMultiGraph.InducedSimpleRealization.cycleSeed_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1016.ShortProof.mainTheorem_of_few_component_forest_estimate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1016.ShortProof.exists_budgeted_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1016.ShortProof.coverageDensity_le_outsideForest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1016.ShortProof.actualRankTail_le_of_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1016.Extremal.LinearExponentialDecay.recurrence_logStar_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1016.ExceptionalPartners.multigraph_three_links_card_le_cut' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1016.Nonbacktracking.DeficitTrace.normalized_even_trace_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1016.Proof.LowDegreeTraceCycles.cycleWordMass_ge_log_ratio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1016.Proof.DeficitCutoffParameters.eventually_rank_cycleWordMass_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1016.Proof.ExceptionalLoadCutoffs.eventually_cutoff_exceptional_load_le_quarter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1016.Proof.LowDegreeVertexMass.cycle_mass_at_vertex_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1016.BoundaryDecay.small_cut_event_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1016.FiniteMultiGraph.order_add_two_eq_twice_rank_add_marked_deficit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1016.FiniteMultiGraph.loopCycleSpaceEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1016.FiniteMultiGraph.average_normalizedSeedIndicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1016.PackingCover.mass_le_of_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1016.Problem1016.upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1016.FiniteMultiGraph.smallCut_forest_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1016.FiniteMultiGraph.DisjointRegionCuts.exceptional_partner_card_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1016.LinkCorrelation.multigraph_zeroCut_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1016.FiniteMultiGraph.ConnectedContraction.project_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1016.FiniteMultiGraph.regionCycleEvent_pair_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1016.FiniteMultiGraph.isForestWord_iff_no_even_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1016.ShortProof.IncidencePaths.outsideForestProbability_le_region' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1016.ShortProof.CycleCore.networkCycleEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1016.ShortProof.CycleCore.cycleRank_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1016.Proof.ExteriorTreePathCount.card_exterior_trees_le_length_blocks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1016.FiniteMultiGraph.ExteriorComponents.card_le_marked_large_cyclic_blocks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1016.BoundaryDecay.exceptional_row_le_of_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1016.ShortProof.exists_marked_subcubic_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1016.ShortProof.fewComponentForestEstimate_of_marked_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1016.FiniteMultiGraph.exists_short_region_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1016.FiniteMultiGraph.retained_no_loops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1016.FiniteMultiGraph.retained_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1016.Proof.RetainedSizeBounds.eventually_retained_size_and_deficit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1016.Proof.ForestCutoffParameters.eventually_geometry_cutoffs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1016.Proof.ForestCutoffParameters.link_error_le_envelope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1016.FiniteMultiGraph.ExteriorComponents.smallCyclicPart_card_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

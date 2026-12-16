@@ -1,0 +1,5 @@
+'Bridge1095.witness_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge1095.g_lt_lcm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge1095.myg_eq_g' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1095.erdos1095_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1095.erdos1095_target' depends on axioms: [propext, Classical.choice, Quot.sound]

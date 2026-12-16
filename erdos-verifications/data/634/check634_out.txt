@@ -1,0 +1,8 @@
+primitive 2pi/3 triples with a,b<=300: 104
+case C brute force primes checked: 1135
+shape4 prime instances checked: 180
+19 in rep_h/rep_g: False False
+
+ALL CHECKS PASSED
+sharpness: primes 7 mod 8 not of form 2k^2-m^2: [] ; primes 11 mod 12 not of form 3k^2-m^2: []
+FINAL: ALL CHECKS PASSED

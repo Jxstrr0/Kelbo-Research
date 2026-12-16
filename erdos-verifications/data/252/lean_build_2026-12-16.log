@@ -1,0 +1,19 @@
+# Wed Dec 16 14:04:51 UTC 2026  Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+# repo tokengr1nder/Erdos252 @ 46b9fd26361faf669bcd7e4495e63678bfa6a735; mathlib @ 0df444a360eaa60ab8c11dca51a86af692955474
+$ lake build Erdos252
+ℹ [2375/2377] Built Erdos252.Solution (39s)
+info: Erdos252/Solution.lean:1070:0: 'Erdos252.erdos_252' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2376/2377] Built Erdos252 (1.8s)
+Build completed successfully (2377 jobs).
+$ lake env lean --trust=0 audit/Statement.lean
+Erdos252.erdos_252 (k : ℕ) : Irrational (∑' (n : ℕ), ↑((σ k) n) / ↑n !)
+'Erdos252.erdos_252' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatementAudit.matches_published_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatementAudit.divisor_sum_definition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatementAudit.zero_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatementAudit.actual_series_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatementAudit.expanded_divisor_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatementAudit.positive_index_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lake env lean Bridge.lean
+'bridge_erdos_252' depends on axioms: [propext, Classical.choice, Quot.sound]
+# Wed Dec 16 14:06:07 UTC 2026

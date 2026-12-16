@@ -1,0 +1,52 @@
+Tue Dec 15 19:50:09 UTC 2026
+Decompressing 8007 file(s) (3 already decompressed)
+Decompressed in 24869 ms
+Completed successfully!
+Tue Dec 15 19:51:43 UTC 2026
+✔ [2955/2967] Built CofiniteDerivatives.Summability (2.3s)
+✔ [2956/2967] Built CofiniteDerivatives.Saddle (7.4s)
+✔ [2957/2967] Built CofiniteDerivatives.FockDerivatives (4.3s)
+✔ [2958/2967] Built CofiniteDerivatives.CircleNormGap (2.0s)
+✔ [2959/2967] Built CofiniteDerivatives.CircleLogTail (4.2s)
+✔ [2960/2967] Built CofiniteDerivatives.PointwiseLogTail (2.8s)
+✔ [2961/2967] Built CofiniteDerivatives.FockGrowth (2.3s)
+⚠ [2962/2967] Built CofiniteDerivatives.RandomFock (2.8s)
+  hnq
+Hint: Omit it from the simp argument list.
+  simp [hq,̵ ̵h̵n̵q̵]
+  pointwiseDerivativeSeries
+Hint: Omit it from the simp argument list.
+  simp [p̵o̵i̵n̵t̵w̵i̵s̵e̵D̵e̵r̵i̵v̵a̵t̵i̵v̵e̵S̵e̵r̵i̵e̵s̵,̵ ̵boundedClippedWithout]
+  pointwiseDerivativeSeries
+Hint: Omit it from the simp argument list.
+  simp [p̵o̵i̵n̵t̵w̵i̵s̵e̵D̵e̵r̵i̵v̵a̵t̵i̵v̵e̵S̵e̵r̵i̵e̵s̵,̵ ̵boundedClippedWithout, clippedWithout, hnq, ξ]
+  hnq
+Hint: Omit it from the simp argument list.
+  simp [pointwiseDerivativeSeries, boundedClippedWithout, clippedWithout, h̵n̵q̵,̵ ̵ξ]
+✔ [2963/2967] Built CofiniteDerivatives.FinalExtraction (2.0s)
+✔ [2964/2967] Built CofiniteDerivatives.HoleBound (2.5s)
+✔ [2965/2967] Built CofiniteDerivatives.Main (2.2s)
+✔ [2966/2967] Built CofiniteDerivatives (1.9s)
+Build completed successfully (2967 jobs).
+Tue Dec 15 19:52:09 UTC 2026
+            Eq.mp (congrArg (fun _a => Dense _a) heq) hD;
+          have hdifferentiable := fun z => AnalyticAt.differentiableAt (hentire z (Set.mem_univ z));
+          Exists.intro f ⟨hnonzero, ⟨hentire, ⟨hdifferentiable, ⟨hnonpoly, ⟨hgrowth, ⟨hquantifiers, hsubsequences⟩⟩⟩⟩⟩⟩
+'CofiniteDerivatives.exists_transcendental_entire_with_explicit_derivative_zeros_and_growth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+theorem CofiniteDerivatives.finite_zeroFree_derivative_orders_on_ball : ∀ (f : ℂ → ℂ),
+  CofiniteDerivatives.DerivativesCofinitelyHit f →
+    ∀ (c : ℂ) {R : ℝ}, 0 < R → {n | ∀ z ∈ Metric.ball c R, iteratedDeriv n f z ≠ 0}.Finite :=
+fun f hf c {R} hR =>
+  Exists.casesOn
+    ((CofiniteDerivatives.derivativesCofinitelyHit_iff f).mp hf (Metric.ball c R) Metric.isOpen_ball
+      (Metric.nonempty_ball.mpr hR))
+    fun N hN =>
+    Set.Finite.subset (Set.finite_Iio N) fun ⦃n⦄ hn =>
+      Decidable.byContradiction fun hnN =>
+        Exists.casesOn (hN n (Nat.le_of_not_gt hnN)) fun z h => And.casesOn h fun hzball hzero => hn z hzball hzero
+'CofiniteDerivatives.finite_zeroFree_derivative_orders_on_ball' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Tue Dec 15 19:52:16 UTC 2026
