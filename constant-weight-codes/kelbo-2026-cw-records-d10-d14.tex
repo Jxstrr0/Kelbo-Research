@@ -1,0 +1,482 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\hypersetup{
+  pdftitle={Five constant-weight codes with one long cycle: A(34,10,8) >= 186, A(38,10,8) >= 296, A(29,10,10) >= 270, A(34,14,14) >= 136, A(35,14,14) >= 165},
+  pdfauthor={Kelbo},
+  pdfsubject={Binary constant-weight codes},
+  pdfkeywords={constant-weight codes, A(n,d,w), tabu search, cyclic symmetry, packings},
+  pdfcreator={LaTeX with hyperref}
+}
+
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0.2em}
+\setlist{itemsep=0.25em,topsep=0.3em}
+
+\newtcolorbox{summarybox}[1]{enhanced,breakable,colback=white,colframe=black!75,
+  coltitle=white,fonttitle=\bfseries,title={#1},boxrule=0.6pt,arc=1.5mm,
+  left=2.5mm,right=2.5mm,top=1.5mm,bottom=1.5mm}
+\newtcolorbox{checkbox}{enhanced,breakable,colback=black!4,colframe=black!4,
+  boxrule=0pt,arc=1.5mm,left=2.5mm,right=2.5mm,top=1.5mm,bottom=1.5mm,
+  borderline west={0pt}{0pt}{black!4}}
+
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+
+\newcommand{\A}{\mathrm{A}}
+
+% Put float-only pages at the top of the page, not in the middle.
+\makeatletter
+\setlength{\@fptop}{0pt}
+\makeatother
+
+\title{Five constant-weight codes with one long cycle:\\ $\A(34,10,8)\ge 186$, $\A(38,10,8)\ge 296$, $\A(29,10,10)\ge 270$,\\ $\A(34,14,14)\ge 136$ and $\A(35,14,14)\ge 165$}
+\author{Kelbo\\[0.2em]
+  {\small Independent}\\
+  {\small\href{mailto:support@longlight.games}{\texttt{support@longlight.games}}}\\[0.3em]
+  {\small\itshape 16 December 2026. Not refereed; prepared with assistance from Claude (Anthropic), see \S\ref{sec:credits}.}}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{summarybox}{Summary}
+\textbf{Result.} There are binary constant-weight codes with these parameters (length $n$,
+minimum distance $d$, weight $w$, number of words):
+\begin{gather*}
+  \A(34,10,8)\ge 186,\qquad
+  \A(38,10,8)\ge 296,\qquad
+  \A(29,10,10)\ge 270,\\
+  \A(34,14,14)\ge 136,\qquad
+  \A(35,14,14)\ge 165 .
+\end{gather*}
+Before these codes, Brouwer's table of constant-weight codes~\cite{brouwer} listed 181, 293, 266,
+132 and 164 for these cells. The new codes are larger by 5, 3, 4, 4 and 1 words
+(\S\ref{sec:intro}).
+
+\textbf{Structure.} Each code is invariant under one cyclic permutation of most of the positions,
+with up to three positions fixed: a 31-, 37-, 27-, 34- and 33-cycle respectively. Each is a union of
+full orbits, so 6, 8, 10, 4 and 5 base words determine the five codes (\S\ref{sec:code},
+Appendix~\ref{app:base}).
+
+\textbf{How it was checked.} An independent checker tests every pair of words by two separate
+methods that must agree. A separate brute-force script, a rebuild of each code from its base
+words, and a second checker written from scratch in a separate repository give the same result
+(\S\ref{sec:verify}). Anyone can repeat the checks in under a second (\S\ref{sec:reproduce}).
+
+\textbf{How it was found.} Orbit-level tabu search under the cyclic group: the search moves the
+base words rather than the whole code (\S\ref{sec:method}).
+
+\textbf{Status.} Not yet submitted to the table's maintainer; the live table was re-read on
+16 December 2026 and still showed the old values (\S\ref{sec:verify}). Not refereed.
+\end{summarybox}
+
+\begin{checkbox}
+\textbf{What a reader should check.} The base words in Appendix~\ref{app:base} and the rule for
+expanding them (\S\ref{sec:rebuild}), or the full word lists in the accompanying files, against the
+definition: every word has the stated length and weight, and two distinct words share at most
+$w-d/2$ positions (three for $\A(n,10,8)$, five for $\A(29,10,10)$, seven for $\A(n,14,14)$).
+\textbf{Status:} not refereed and not yet in Brouwer's table. All checks were run with assistance
+from Claude (Anthropic) under the author's direction; no person independent of this work has yet
+run them.
+\end{checkbox}
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+$\A(n,d,w)$ is the largest number of binary words of length $n$ and weight $w$ with pairwise
+Hamming distance at least $d$. Brouwer maintains the standard table of lower and upper bounds for
+$n\le 64$~\cite{brouwer}; a new lower bound is shown by an explicit code.
+
+For two words $a,b$ of weight $w$ the distance is $2\,(w-|\operatorname{supp}a\cap\operatorname{supp}b|)$,
+so distance at least $d$ means that two supports share at most $w-d/2$ positions. In the language
+of design theory a code is then a family of $w$-subsets in which every $t$-subset of positions,
+$t=w-d/2+1$, lies in at most one member: a packing of $t$-sets by blocks of size $w$. Here $t=4$ for
+$\A(n,10,8)$, $t=6$ for $\A(29,10,10)$ and $t=8$ for $\A(n,14,14)$.
+
+The five table entries, before and after:
+
+\begin{center}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+cell & before & label & after & upper bound \\
+\midrule
+$\A(34,10,8)$ & 181 & g & 186 & 620 \\
+$\A(38,10,8)$ & 293 & Pr & 296 & 926 \\
+$\A(29,10,10)$ & 266 & g & 270 & 1090 \\
+$\A(34,14,14)$ & 132 & E & 136 & none shown \\
+$\A(35,14,14)$ & 164 & Bo & 165 & none shown \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent In the table's legend of constructions, g stands for a code with a specified group of
+automorphisms. The other labels name contributors: Pr is S.~Premkrishna (email of 12 December
+2026), E is W.~Echols~\cite{echols} and Bo is J.~Boisclair (emails of August to November
+2026)~\cite{brouwer}. The upper bounds for the three $d=10$ cells are the table's values, each below
+the Johnson bound~\cite{johnson} (637, 1054 and 1795). The two $d=14$ cells lie in the part of the
+table that shows lower bounds only; the Johnson bound gives 4437 and 7420 there. The neighbouring
+entries $\A(33,10,8)\ge 165$, $\A(35,10,8)\ge 211$, $\A(37,10,8)\ge 262$, $\A(39,10,8)\ge 325$,
+$\A(28,10,10)\ge 225$, $\A(30,10,10)\ge 373$, $\A(33,14,14)\ge 112$ and $\A(36,14,14)\ge 218$ are
+unchanged by this note.
+
+\section{The codes}\label{sec:code}
+
+Number the positions from 0 at the left. For a cycle length $c\le n$ let
+\[
+  \sigma_c = (0\ 1\ 2\ \cdots\ c-1),
+  \qquad \sigma_c(i)=i+1 \bmod c \ \ (i\le c-1),
+\]
+acting on words of length $n$ and fixing positions $c,\dots,n-1$. Each code is a union of orbits of
+$\langle\sigma_c\rangle$, and in each code every orbit has exactly $c$ words:
+\begin{center}
+\small
+\begin{tabular}{@{}llllp{0.42\textwidth}@{}}
+\toprule
+cell & $c$ & fixed positions & orbits & base words \\
+\midrule
+$\A(34,10,8)\ge 186$ & 31 & 31, 32, 33 & $6\times 31$ & 3 inside the cycle; one through each of 31, 32 and 33 \\
+$\A(38,10,8)\ge 296$ & 37 & 37 & $8\times 37$ & 6 inside the cycle; 2 through 37 \\
+$\A(29,10,10)\ge 270$ & 27 & 27, 28 & $10\times 27$ & 4 inside; 3 through 27 only; 2 through 28 only; 1 through both \\
+$\A(34,14,14)\ge 136$ & 34 & none & $4\times 34$ & 4 inside \\
+$\A(35,14,14)\ge 165$ & 33 & 33, 34 & $5\times 33$ & 2 inside; 1 through 33 only; 1 through 34 only; 1 through both \\
+\bottomrule
+\end{tabular}
+\end{center}
+Shorter orbits are impossible for the prime cycles 31 and 37 (they would need the whole cycle
+inside the support). For $c=27$, 34 and 33 they are possible in principle: a word fixed by a power
+$\sigma_c^{c/p}$ has a support in the cycle made of whole cosets of the subgroup of order $p$, as
+in $\{i,i+9,i+18\}$ for $c=27$, $\{i,i+17\}$ for $c=34$ or $\{i,i+11,i+22\}$ for $c=33$. None
+occurs here. The base words are listed, with their supports, in
+Tables~\ref{tab:base186}--\ref{tab:base165} of Appendix~\ref{app:base}.
+
+\paragraph{Counts.} The number of words through each position is constant on the cycle and on
+each orbit of fixed positions:
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+cell & words per & words per & sets of $t$ positions covered \\
+ & cycle position & fixed position & (each at most once) \\
+\midrule
+$\A(34,10,8)\ge 186$ & 45 & 31, 31, 31 & $186\binom{8}{4}=13{,}020$ of $\binom{34}{4}=46{,}376$ \\
+$\A(38,10,8)\ge 296$ & 62 & 74 & $296\binom{8}{4}=20{,}720$ of $\binom{38}{4}=73{,}815$ \\
+$\A(29,10,10)\ge 270$ & 93 & 108, 81 & $270\binom{10}{6}=56{,}700$ of $\binom{29}{6}=475{,}020$ \\
+$\A(34,14,14)\ge 136$ & 56 & -- & $136\binom{14}{8}=408{,}408$ of $\binom{34}{8}=18{,}156{,}204$ \\
+$\A(35,14,14)\ge 165$ & 66 & 66, 66 & $165\binom{14}{8}=495{,}495$ of $\binom{35}{8}=23{,}535{,}820$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+In each row the position counts add up to $M\cdot w$; for example $31\cdot 45+3\cdot 31=1{,}488=186\cdot 8$
+and $33\cdot 66+2\cdot 66=2{,}310=165\cdot 14$.
+
+\paragraph{Symmetry.} Among the maps $x\mapsto mx+a \pmod{c}$ with $\gcd(m,c)=1$ on positions
+$0,\dots,c-1$, combined with any permutation of the fixed positions, only the $c$ translations
+($m=1$, fixed positions fixed) preserve each code. We have not computed the full automorphism
+groups.
+
+\section{Rebuilding the codes}\label{sec:rebuild}
+
+Each code is the set of all images $\sigma_c^j(B)$, $j=0,\dots,c-1$, of its base words $B$: rotate
+the first $c$ characters of the string cyclically and leave the rest in place. In the table's file
+format the base words follow a header line naming the cycle lengths, such as
+\verb|$EXEC cycle 31 1 1 1| (one cycle of length 31, then three of length 1). The base-word files
+are \texttt{data/<n>\_<d>\_<w>\_<M>.cycle.txt}; each base word is the lexicographically largest word of
+its orbit. The expanded codes, one word per line, are the files \texttt{data/<n>\_<d>\_<w>\_<M>.txt},
+with SHA-256 hashes
+\begin{center}
+\small
+\begin{tabular}{@{}l>{\ttfamily}l@{}}
+\texttt{34\_10\_8\_186.txt} & 743250b05030ca1f059b056a6c2a3bc0f4ea73462d49c55848869abe65d1141c \\
+\texttt{38\_10\_8\_296.txt} & 9d03a0f88acce3c2946d431438eaf3ac12f03f0b87415ef034fc39781d59cd90 \\
+\texttt{29\_10\_10\_270.txt} & ed418115ae8558f64684b5660f43abf78d1e79e22e9b57f8571e00be78d5f8b4 \\
+\texttt{34\_14\_14\_136.txt} & 3c80710e2f9d7e6e9307e35900279782fb79433c3a843f15a2c5486a8eb0e289 \\
+\texttt{35\_14\_14\_165.txt} & 4a77c9a4b9fd8e292c85e0be154483604be0823fc6d6b9ba433c918f2c013018 \\
+\end{tabular}
+\end{center}
+
+\section{Verification}\label{sec:verify}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.52\textwidth}p{0.42\textwidth}@{}}
+\toprule
+check & result \\
+\midrule
+Independent checker \texttt{check\_cw.py} (Python standard library; written from the definition
+and sharing no code with the search), method ``pairs'': Hamming distance of every pair
+($17{,}205$, $43{,}660$, $36{,}315$, $9{,}180$ and $13{,}530$ pairs), by popcount of the exclusive or &
+pass for all five: the stated number of distinct words, all of the stated weight, minimum
+distance exactly $d$ \\\addlinespace[0.35em]
+Same checker, method ``subsets'': no set of $t$ positions lies in two words (a second test that
+must agree with the first) &
+pass; the two methods agree \\\addlinespace[0.35em]
+The checker itself, on the 126 published certificates of Echols~\cite{echols}, on earlier tamper
+controls, and on four new tampered copies of each file here (a flipped bit, a duplicated word, a
+word moved to distance 2 from another, a missing word) &
+all 126 certificates pass; all twenty new tampered files fail, each with the expected
+message \\\addlinespace[0.35em]
+Separate brute-force script, written apart from the checker (positionwise comparison of every
+pair of strings) &
+same counts, lengths and weights; minimum distance $d$ in each code \\\addlinespace[0.35em]
+Rebuild from the base words (\texttt{expand\_cycle.py}) &
+the images of the base words are exactly the words of each file, with no two images
+equal \\\addlinespace[0.35em]
+A second, clean-room checker and expander, written from the definition alone in a separate
+repository and sharing no code with any of the above (direct Hamming count and support
+intersection), with its own damaged copies as negative controls &
+all five codes pass; the base-word files expand to the listed words; 39 of 39 damaged copies
+rejected \\\addlinespace[0.35em]
+Live table re-read on 16 December 2026 (last at 15:27 UTC) &
+entries unchanged: 181, 293, 266, 132 and 164 (page last modified 15~December 2026,
+22:19:01~GMT) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Rigour.} Every check is exact integer arithmetic on a finite list. Nothing depends on
+the search: each claim stands or falls with its list of words alone.
+
+\section{How the codes were found}\label{sec:method}
+
+\paragraph{Orbit-level tabu search.} Fix a permutation group $G$ on the positions. The search looks
+for a union of $k$ regular orbits of $G$, and its state is the $k$ orbit representatives. Two
+words conflict if they share $t=w-d/2+1$ or more positions; the penalty $\Phi$ sums, over
+conflicting pairs of words, the number of shared positions minus $t-1$, and is computed at orbit
+level (scaled by $2/|G|$). It is zero exactly when the code has minimum distance at least $d$. A
+move swaps a 1 and a 0 in one representative, which moves a whole orbit at once. Each step picks a
+random conflicting pair and takes the best non-tabu swap that separates it, with random tabu
+tenures between 5 and 15 and the usual aspiration rule. This follows the bit-swap tabu search of
+Rosin~\cite{rosin}, as used by Echols~\cite{echols}; our program is an independent implementation
+at orbit level, in C, with no code copied from either. It is the program that found the codes of
+our earlier note~\cite{kelbo627}.
+
+\paragraph{The runs.} All five codes were found on 16 December 2026, from random starts, on one
+core each. For every cell the group was chosen among one long cycle (or two equal cycles) with up
+to four fixed points, preferring the group whose first orbit count beating the table value
+overshoots it least.
+\begin{itemize}
+\item \textbf{The three $d=10$ codes.} A first batch ran the open cells of the rows $d=10$,
+$w=6,\dots,12$, 90 seconds each with random seed~1. On all three cells the run under the group used
+here stopped at $\Phi=2$, one orbit pair short of a code. A second batch reran every near miss
+($\Phi\le 4$) for 240 seconds with seeds 21 and 22. With seed~21 the search reached 6 orbits on
+$\A(34,10,8)$ after 6.7 seconds (seed~22 also found a 186-word code). With seed~22 it reached
+8 orbits on $\A(38,10,8)$ after 229.7 seconds and 10 orbits on $\A(29,10,10)$ after 3.5 seconds.
+\item \textbf{The two $d=14$ codes.} A separate sweep gave 40-second runs, with seed~1, to open
+cells that no earlier run of ours had tried under one long cycle. Within those runs it found
+4 orbits of the 34-cycle on $\A(34,14,14)$ and 5 orbits of the 33-cycle with two fixed points on
+$\A(35,14,14)$.
+\end{itemize}
+Other groups tried on the $d=10$ cells (two equal cycles with fixed points, and one cycle of a
+different length) found no code beating the old table values. After each $d=10$ success the search
+went on to one more orbit (217, 333 and 297 words) and stopped at $\Phi=10$; this is a failure of
+the search, not a bound.
+
+\section{Relation to prior work}\label{sec:prior}
+
+\begin{itemize}
+\item \textbf{The previous entries.} The codes behind 181 and 266 are older constructions with a
+specified group of automorphisms (label g); those behind 293, 132 and 164 were sent to the table in
+2026 (labels Pr, E and Bo)~\cite{brouwer}. We did not use any of them: all five new codes were found
+from random starts.
+\item \textbf{Tabu search for constant-weight codes.} Rosin~\cite{rosin} introduced the bit-swap
+tabu search that our search follows, and Echols~\cite{echols} used a seeded form of it to find
+many new codes, among them the previous entry for $\A(34,14,14)$. We used Echols' published
+certificates to test our checker.
+\item \textbf{Prescribed symmetry and orbit certificates.} Iskandar~\cite{iskandar} gave improved
+codes specified by cyclic orbit representatives, and Dzoba~\cite{dzoba} found new codes by
+orbit-based searches under prescribed automorphism groups. The present codes use the same
+principle, prescribing the group and searching over orbits, as did our earlier
+note~\cite{kelbo627}. Prescribing automorphisms is a long-standing technique in the construction
+of designs and codes.
+\end{itemize}
+
+\section{Limitations}\label{sec:limits}
+
+\begin{enumerate}
+\item \textbf{The claims are finite checks.} They need no trust in the search, only a check of the
+listed words, which anyone can repeat (\S\ref{sec:reproduce}).
+\item \textbf{No structural explanation.} The codes were found by search. We do not know how many
+orbits these groups allow; the failed attempts at one more orbit prove nothing.
+\item \textbf{Automorphisms.} We checked only the affine maps of \S\ref{sec:code}, not the full
+automorphism groups.
+\item \textbf{Independence.} The checkers, the brute-force script and the rebuild scripts were all
+written with assistance from Claude (Anthropic), the clean-room checker included. The main checker
+was validated on 126 published certificates and on tampered files. No person other than the author
+has run them.
+\item \textbf{The table moves fast.} Many people sent codes to the table in December 2026, and
+these entries may be improved soon, or improved by someone else before our submission reaches the
+table. Readers should check the live page.
+\end{enumerate}
+
+\section{Reproducing the result}\label{sec:reproduce}
+
+The folder \texttt{constant-weight-codes/} of the repository
+\url{https://github.com/Jxstrr0/Kelbo-Research} holds the checker \texttt{check\_cw.py} and the
+rebuild script \texttt{expand\_cycle.py} at its top, and the five word lists and five base-word
+files in its subfolder \texttt{data/}. Both scripts need only Python~3.10 or later and its standard
+library. From that folder:
+
+\begin{center}
+\begin{minipage}{0.92\textwidth}
+\small
+\begin{verbatim}
+python3 -I check_cw.py --method both data/34_10_8_186.txt \
+    data/38_10_8_296.txt data/29_10_10_270.txt \
+    data/34_14_14_136.txt data/35_14_14_165.txt
+for c in 34_10_8_186 38_10_8_296 29_10_10_270 34_14_14_136 35_14_14_165
+do python3 -I expand_cycle.py data/$c.cycle.txt data/$c.txt; done
+cd data && sha256sum 34_10_8_186.txt 38_10_8_296.txt 29_10_10_270.txt \
+    34_14_14_136.txt 35_14_14_165.txt
+\end{verbatim}
+\end{minipage}
+\end{center}
+
+\noindent The checker reads the parameters $n,d,w,M$ from each file name and prints one
+\texttt{PASS} line per file, then \texttt{ALL PASS}; it exits with status 0 only if every file
+passes. The rebuild script prints \texttt{SAME} when the images of the base words are exactly the
+words of the file. The hashes should match \S\ref{sec:rebuild}. On a laptop the whole check takes
+well under a second.
+
+\section{Credits, AI use and availability}\label{sec:credits}
+
+\paragraph{Credits.} Andries Brouwer maintains the table~\cite{brouwer}. S.~Premkrishna, William
+Echols and Jordan Boisclair supplied previous entries. The search strategy is Christopher
+Rosin's~\cite{rosin}, as used by William Echols~\cite{echols}, whose published certificates served
+to test our checker. Peter Iskandar~\cite{iskandar} and Chris Dzoba~\cite{dzoba} recently published
+codes for this table built from orbits of a prescribed group. Rosin's and Echols' programs carry
+the MIT licence; none of their code is used here.
+
+\paragraph{AI use.} The codes were found by orbit-level tabu search under cyclic symmetry. The
+search program, the checkers, the runs and the first draft of this note were produced with
+assistance from Claude (Anthropic), under the author's direction. I have reviewed the result.
+
+\paragraph{Availability.} The word lists, base words, checker and rebuild script are in the
+repository folder named in \S\ref{sec:reproduce}. The search program and its logs are available
+from the author on request, at \href{mailto:support@longlight.games}{\texttt{support@longlight.games}}.
+
+\bibliographystyle{plain}
+\bibliography{kelbo-2026-cw-records-d10-d14}
+
+\appendix
+\section{The base words}\label{app:base}
+
+Each word is a binary string with positions numbered from 0 at the left; its support is listed.
+Rotating the first $c$ characters of each base word cyclically, and leaving the rest in place,
+gives its orbit of $c$ words (\S\ref{sec:rebuild}).
+
+\begin{table}[ht]
+\centering
+\caption{The 6 base words of the code for $\A(34,10,8)\ge 186$ (file \texttt{34\_10\_8\_186.cycle.txt},
+header \texttt{\$EXEC cycle 31 1 1 1}).}\label{tab:base186}
+\small
+\begin{tabular}{@{}r l l l@{}}
+\toprule
+\# & word & support & orbit type \\
+\midrule
+1 & \texttt{1110000100100000100000000000100100} & $\{0, 1, 2, 7, 10, 16, 28, 31\}$ & through 31 \\
+2 & \texttt{1110000000001000000001010010010000} & $\{0, 1, 2, 12, 21, 23, 26, 29\}$ & inside \\
+3 & \texttt{1101010000000010000001100000000010} & $\{0, 1, 3, 5, 14, 21, 22, 32\}$ & through 32 \\
+4 & \texttt{1100100011000100100000000100000000} & $\{0, 1, 4, 8, 9, 13, 16, 25\}$ & inside \\
+5 & \texttt{1100011000001000100100000000000001} & $\{0, 1, 5, 6, 12, 16, 19, 33\}$ & through 33 \\
+6 & \texttt{1010001000010000100010001010000000} & $\{0, 2, 6, 11, 16, 20, 24, 26\}$ & inside \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{The 8 base words of the code for $\A(38,10,8)\ge 296$ (file \texttt{38\_10\_8\_296.cycle.txt},
+header \texttt{\$EXEC cycle 37 1}).}\label{tab:base296}
+\small
+\begin{tabular}{@{}r l l l@{}}
+\toprule
+\# & word & support & orbit type \\
+\midrule
+1 & \texttt{11100001001000000010000010000100000000} & $\{0, 1, 2, 7, 10, 18, 24, 29\}$ & inside \\
+2 & \texttt{11010000000000000000100100010100010000} & $\{0, 1, 3, 20, 23, 27, 29, 33\}$ & inside \\
+3 & \texttt{11001001100001000000000100000000001000} & $\{0, 1, 4, 7, 8, 13, 23, 34\}$ & inside \\
+4 & \texttt{11000100001000100000000000110000000001} & $\{0, 1, 5, 10, 14, 26, 27, 37\}$ & through 37 \\
+5 & \texttt{11000010000001010000001001000000000100} & $\{0, 1, 6, 13, 15, 22, 25, 35\}$ & inside \\
+6 & \texttt{11000001000000100000000001001010010000} & $\{0, 1, 7, 14, 25, 28, 30, 33\}$ & inside \\
+7 & \texttt{11000000000001000101010000000001010000} & $\{0, 1, 13, 17, 19, 21, 31, 33\}$ & inside \\
+8 & \texttt{10100100100000000000100000001010000001} & $\{0, 2, 5, 8, 20, 28, 30, 37\}$ & through 37 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{The 10 base words of the code for $\A(29,10,10)\ge 270$ (file \texttt{29\_10\_10\_270.cycle.txt},
+header \texttt{\$EXEC cycle 27 1 1}).}\label{tab:base270}
+\small
+\begin{tabular}{@{}r l l l@{}}
+\toprule
+\# & word & support & orbit type \\
+\midrule
+ 1 & \texttt{11110000000001000100100010011} & $\{0, 1, 2, 3, 13, 17, 20, 24, 27, 28\}$ & through 27, 28 \\
+ 2 & \texttt{11101101011100010000000000000} & $\{0, 1, 2, 4, 5, 7, 9, 10, 11, 15\}$ & inside \\
+ 3 & \texttt{11101010100100000110000000010} & $\{0, 1, 2, 4, 6, 8, 11, 17, 18, 27\}$ & through 27 \\
+ 4 & \texttt{11100010000000110000011010010} & $\{0, 1, 2, 6, 14, 15, 21, 22, 24, 27\}$ & through 27 \\
+ 5 & \texttt{11100001000110100100100100000} & $\{0, 1, 2, 7, 11, 12, 14, 17, 20, 23\}$ & inside \\
+ 6 & \texttt{11100001000001101010001000001} & $\{0, 1, 2, 7, 13, 14, 16, 18, 22, 28\}$ & through 28 \\
+ 7 & \texttt{11100000010011001000110001000} & $\{0, 1, 2, 9, 12, 13, 16, 20, 21, 25\}$ & inside \\
+ 8 & \texttt{11011001010000000101001000001} & $\{0, 1, 3, 4, 7, 9, 17, 19, 22, 28\}$ & through 28 \\
+ 9 & \texttt{11010100001010100001101000000} & $\{0, 1, 3, 5, 10, 12, 14, 19, 20, 22\}$ & inside \\
+10 & \texttt{11001000001010010100000101010} & $\{0, 1, 4, 10, 12, 15, 17, 23, 25, 27\}$ & through 27 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{The 4 base words of the code for $\A(34,14,14)\ge 136$ (file \texttt{34\_14\_14\_136.cycle.txt},
+header \texttt{\$EXEC cycle 34}).}\label{tab:base136}
+\small
+\begin{tabular}{@{}r l l@{}}
+\toprule
+\# & word & support \\
+\midrule
+1 & \texttt{1111010011001010110000001101000000} & $\{0, 1, 2, 3, 5, 8, 9, 12, 14, 16, 17, 24, 25, 27\}$ \\
+2 & \texttt{1111001000000000110110100110001010} & $\{0, 1, 2, 3, 6, 16, 17, 19, 20, 22, 25, 26, 30, 32\}$ \\
+3 & \texttt{1111000111000110001000100010011000} & $\{0, 1, 2, 3, 7, 8, 9, 13, 14, 18, 22, 26, 29, 30\}$ \\
+4 & \texttt{1110111010010010001010000100010010} & $\{0, 1, 2, 4, 5, 6, 8, 11, 14, 18, 20, 25, 29, 32\}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{The 5 base words of the code for $\A(35,14,14)\ge 165$ (file \texttt{35\_14\_14\_165.cycle.txt},
+header \texttt{\$EXEC cycle 33 1 1}; the last column lists the fixed positions in the word).}\label{tab:base165}
+\small
+\begin{tabular}{@{}r l l l@{}}
+\toprule
+\# & word & support & fixed \\
+\midrule
+1 & \texttt{11111100101000100000001100010100010} & $\{0, 1, 2, 3, 4, 5, 8, 10, 14, 22, 23, 27, 29, 33\}$ & 33 \\
+2 & \texttt{11110011001001010101001101000000000} & $\{0, 1, 2, 3, 6, 7, 10, 13, 15, 17, 19, 22, 23, 25\}$ & none \\
+3 & \texttt{11110000101000010010001010100011001} & $\{0, 1, 2, 3, 8, 10, 15, 18, 22, 24, 26, 30, 31, 34\}$ & 34 \\
+4 & \texttt{11101000000100010100101001011000011} & $\{0, 1, 2, 4, 11, 15, 17, 20, 22, 25, 27, 28, 33, 34\}$ & 33, 34 \\
+5 & \texttt{11100100011001011000010000110101000} & $\{0, 1, 2, 5, 9, 10, 13, 15, 16, 21, 26, 27, 29, 31\}$ & none \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}
