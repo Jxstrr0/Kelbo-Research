@@ -3,24 +3,26 @@
 New lower bounds for Andries Brouwer's
 [table of binary constant-weight codes](https://aeb.win.tue.nl/codes/Andw.html).
 Brouwer added the first two values to the table on 15 December 2026. The other five were posted
-here on 16 December 2026 and have not yet been sent to the table.
+here on 16 December 2026. Three of them were sent to the table on 18 December 2026 and Brouwer
+added them the same day. The other two were not sent, because by then the table already listed
+larger codes from others (276 for A(29,10,10), label She; 184 for A(35,14,14), label Por).
 
 | cell | before | new | upper bound | structure | status |
 |---|---|---|---|---|---|
 | A(34,8,7) | 623 (Por) | **627** | 1175 | 19 orbits of a 33-cycle, 1 fixed position | in the table (Joy) |
 | A(35,8,7) | 682 (Por) | **693** | 1445 | 21 orbits of a 33-cycle, 2 fixed positions | in the table (Joy) |
-| A(34,10,8) | 181 (g) | **186** | 620 | 6 orbits of a 31-cycle, 3 fixed positions | not yet sent |
-| A(38,10,8) | 293 (Pr) | **296** | 926 | 8 orbits of a 37-cycle, 1 fixed position | not yet sent |
-| A(29,10,10) | 266 (g) | **270** | 1090 | 10 orbits of a 27-cycle, 2 fixed positions | not yet sent |
-| A(34,14,14) | 132 (E) | **136** | none shown | 4 orbits of a 34-cycle | not yet sent |
-| A(35,14,14) | 164 (Bo) | **170** | none shown | 5 orbits of a 34-cycle, 1 fixed position | not yet sent |
+| A(34,10,8) | 181 (g) | **186** | 620 | 6 orbits of a 31-cycle, 3 fixed positions | in the table (Joy) |
+| A(38,10,8) | 293 (Pr) | **296** | 926 | 8 orbits of a 37-cycle, 1 fixed position | in the table (Joy) |
+| A(29,10,10) | 266 (g) | **270** | 1090 | 10 orbits of a 27-cycle, 2 fixed positions | not sent; table now lists 276 (She) |
+| A(34,14,14) | 132 (E) | **136** | none shown | 4 orbits of a 34-cycle | in the table (Joy) |
+| A(35,14,14) | 164 (Bo) | **170** | none shown | 5 orbits of a 34-cycle, 1 fixed position | not sent; table now lists 184 (Por) |
 
 ## Papers
 
 | paper | cells | pages | posted | status | files |
 |---|---|---|---|---|---|
 | A(34,8,7) ≥ 627 and A(35,8,7) ≥ 693: two constant-weight codes with a 33-cycle | A(34,8,7), A(35,8,7) | 8 | 15 Dec 2026 | in Brouwer's table since 15 Dec 2026 (label Joy) | [PDF](kelbo-2026-A34-35-8-7-records.pdf) · [`.tex`](kelbo-2026-A34-35-8-7-records.tex) · [`.bib`](kelbo-2026-A34-35-8-7-records.bib) |
-| Five constant-weight codes with one long cycle | A(34,10,8), A(38,10,8), A(29,10,10), A(34,14,14), A(35,14,14) | 8 | 16 Dec 2026 | not yet sent to the table | [PDF](kelbo-2026-cw-records-d10-d14.pdf) · [`.tex`](kelbo-2026-cw-records-d10-d14.tex) · [`.bib`](kelbo-2026-cw-records-d10-d14.bib) |
+| Five constant-weight codes with one long cycle | A(34,10,8), A(38,10,8), A(29,10,10), A(34,14,14), A(35,14,14) | 8 | 16 Dec 2026 | three in Brouwer's table since 18 Dec 2026 (label Joy); the other two cells since improved by others | [PDF](kelbo-2026-cw-records-d10-d14.pdf) · [`.tex`](kelbo-2026-cw-records-d10-d14.tex) · [`.bib`](kelbo-2026-cw-records-d10-d14.bib) |
 
 Not refereed; prepared with assistance from Claude (Anthropic).
 
