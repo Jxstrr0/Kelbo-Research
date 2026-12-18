@@ -48,7 +48,7 @@
 \author{Kelbo\\[0.2em]
   {\small Independent}\\
   {\small\href{mailto:support@longlight.games}{\texttt{support@longlight.games}}}\\[0.3em]
-  {\small\itshape 16 December 2026. Not refereed; prepared with assistance from Claude (Anthropic), see \S\ref{sec:credits}.}}
+  {\small\itshape 16 December 2026; status updated 18 December 2026. Not refereed; prepared with assistance from Claude (Anthropic), see \S\ref{sec:credits}.}}
 \date{}
 
 \begin{document}
@@ -82,8 +82,11 @@ words, and a second checker written from scratch in a separate repository give t
 \textbf{How it was found.} Orbit-level tabu search under the cyclic group: the search moves the
 base words rather than the whole code (\S\ref{sec:method}).
 
-\textbf{Status.} Not yet submitted to the table's maintainer; the live table was re-read on
-16 December 2026 and still showed the old values (\S\ref{sec:verify}). Not refereed.
+\textbf{Status.} The codes for $\A(34,10,8)$, $\A(38,10,8)$ and $\A(34,14,14)$ were sent to the
+table's maintainer by email on 18 December 2026, and Brouwer added all three to the table the same
+day, under the contributor label Joy. The other two were not sent: by then the table already listed
+larger codes from others, 276 for $\A(29,10,10)$ and 184 for $\A(35,14,14)$
+(\S\ref{sec:verify}). Not refereed.
 \end{summarybox}
 
 \begin{checkbox}
@@ -91,7 +94,8 @@ base words rather than the whole code (\S\ref{sec:method}).
 expanding them (\S\ref{sec:rebuild}), or the full word lists in the accompanying files, against the
 definition: every word has the stated length and weight, and two distinct words share at most
 $w-d/2$ positions (three for $\A(n,10,8)$, five for $\A(29,10,10)$, seven for $\A(n,14,14)$).
-\textbf{Status:} not refereed and not yet in Brouwer's table. All checks were run with assistance
+\textbf{Status:} three of the five codes accepted into Brouwer's table on 18 December 2026; the
+other two cells have since been improved by others. Not refereed. All checks were run with assistance
 from Claude (Anthropic) under the author's direction; no person independent of this work has yet
 run them.
 \end{checkbox}
@@ -126,6 +130,11 @@ $\A(35,14,14)$ & 164 & Bo & 170 & none shown \\
 \end{tabular}
 \end{center}
 
+\noindent On 18 December 2026 the table lists 186, 296 and 136 for the first, second and fourth
+cells, each with the label Joy (this note). For the third and fifth it lists 276 (label She,
+J.~Sherwood) and 184 (label Por, R.~Portugal Porto), both larger than our codes and both added
+after our check of 16 December.
+
 \noindent In the table's legend of constructions, g stands for a code with a specified group of
 automorphisms. The other labels name contributors: Pr is S.~Premkrishna (email of 12 December
 2026), E is W.~Echols~\cite{echols} and Bo is J.~Boisclair (emails of August to November
@@ -133,8 +142,8 @@ automorphisms. The other labels name contributors: Pr is S.~Premkrishna (email o
 the Johnson bound~\cite{johnson} (637, 1054 and 1795). The two $d=14$ cells lie in the part of the
 table that shows lower bounds only; the Johnson bound gives 4437 and 7420 there. The neighbouring
 entries $\A(33,10,8)\ge 165$, $\A(35,10,8)\ge 211$, $\A(37,10,8)\ge 262$, $\A(39,10,8)\ge 325$,
-$\A(28,10,10)\ge 225$, $\A(30,10,10)\ge 373$, $\A(33,14,14)\ge 112$ and $\A(36,14,14)\ge 218$ are
-unchanged by this note.
+$\A(28,10,10)\ge 225$, $\A(30,10,10)\ge 373$, $\A(33,14,14)\ge 112$ and $\A(36,14,14)\ge 218$, as
+listed on 16 December 2026, are unchanged by this note.
 
 \section{The codes}\label{sec:code}
 
@@ -246,7 +255,11 @@ rejected. The 170-word code, which replaced a 165-word code for the same cell la
 was checked the same way on its own and passes; its damaged copies that break the code are rejected \\\addlinespace[0.35em]
 Live table re-read on 16 December 2026 (last at 16:40 UTC) &
 entries unchanged: 181, 293, 266, 132 and 164 (page last modified 15~December 2026,
-22:19:01~GMT) \\
+22:19:01~GMT) \\\addlinespace[0.35em]
+Live table re-read on 18 December 2026 at 15:44 UTC, after Brouwer's reply to our email of
+that morning &
+$\A(34,10,8)$: $186$--$620$, $\A(38,10,8)$: $296$--$926$ and $\A(34,14,14)$: $136$, all with
+label Joy; $\A(29,10,10)$ shows $276$ (label She) and $\A(35,14,14)$ shows $184$ (label Por) \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -325,7 +338,9 @@ was validated on 126 published certificates and on tampered files. No person oth
 has run them.
 \item \textbf{The table moves fast.} Many people sent codes to the table in December 2026, and
 these entries may be improved soon, or improved by someone else before our submission reaches the
-table. Readers should check the live page.
+table. That happened for two of the five cells: by 18 December 2026 the table listed larger codes
+from others for $\A(29,10,10)$ and $\A(35,14,14)$, so we did not send ours. Readers should check
+the live page.
 \end{enumerate}
 
 \section{Reproducing the result}\label{sec:reproduce}
@@ -359,7 +374,8 @@ well under a second.
 
 \section{Credits, AI use and availability}\label{sec:credits}
 
-\paragraph{Credits.} Andries Brouwer maintains the table~\cite{brouwer}. S.~Premkrishna, William
+\paragraph{Credits.} Andries Brouwer maintains the table~\cite{brouwer} and added three of these
+codes on the day they were sent. S.~Premkrishna, William
 Echols and Jordan Boisclair supplied previous entries. The search strategy is Christopher
 Rosin's~\cite{rosin}, as used by William Echols~\cite{echols}, whose published certificates served
 to test our checker. Peter Iskandar~\cite{iskandar} and Chris Dzoba~\cite{dzoba} recently published
