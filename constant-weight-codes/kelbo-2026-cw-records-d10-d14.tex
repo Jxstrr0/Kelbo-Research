@@ -48,7 +48,8 @@
 \author{Kelbo\\[0.2em]
   {\small Independent}\\
   {\small\href{mailto:support@longlight.games}{\texttt{support@longlight.games}}}\\[0.3em]
-  {\small\itshape 16 December 2026; status updated 18 December 2026. Not refereed; prepared with assistance from Claude (Anthropic), see \S\ref{sec:credits}.}}
+  {\small\itshape 16 December 2026; status updated 19 December 2026.}\\
+  {\small\itshape Not refereed; prepared with assistance from Claude (Anthropic), see \S\ref{sec:credits}.}}
 \date{}
 
 \begin{document}
@@ -82,11 +83,13 @@ words, and a second checker written from scratch in a separate repository give t
 \textbf{How it was found.} Orbit-level tabu search under the cyclic group: the search moves the
 base words rather than the whole code (\S\ref{sec:method}).
 
-\textbf{Status.} The codes for $\A(34,10,8)$, $\A(38,10,8)$ and $\A(34,14,14)$ were sent to the
-table's maintainer by email on 18 December 2026, and Brouwer added all three to the table the same
-day, under the contributor label Joy. The other two were not sent: by then the table already listed
-larger codes from others, 276 for $\A(29,10,10)$ and 184 for $\A(35,14,14)$
-(\S\ref{sec:verify}). Not refereed.
+\textbf{Status on 19 December 2026.} Two of the five codes stand in Brouwer's table:
+$\A(34,10,8)\ge 186$ and $\A(38,10,8)\ge 296$, under the contributor label Joy. The code for
+$\A(34,14,14)$ was sent with them on 18 December 2026 and added the same day, and has since been
+superseded by a 150-word code from another contributor. The other two were not sent, because by
+then others had listed larger codes for those cells. All five codes remain valid constructions;
+Table~\ref{tab:status} gives the date each was found, when it went to the table and where each cell
+stands now. Not refereed.
 \end{summarybox}
 
 \begin{checkbox}
@@ -94,8 +97,9 @@ larger codes from others, 276 for $\A(29,10,10)$ and 184 for $\A(35,14,14)$
 expanding them (\S\ref{sec:rebuild}), or the full word lists in the accompanying files, against the
 definition: every word has the stated length and weight, and two distinct words share at most
 $w-d/2$ positions (three for $\A(n,10,8)$, five for $\A(29,10,10)$, seven for $\A(n,14,14)$).
-\textbf{Status:} three of the five codes accepted into Brouwer's table on 18 December 2026; the
-other two cells have since been improved by others. Not refereed. All checks were run with assistance
+\textbf{Status:} on 19 December 2026 two of the five codes stand in Brouwer's table; a third was
+accepted on 18 December 2026 and has since been superseded, and the other two cells were improved
+by others before we sent ours (Table~\ref{tab:status}). Not refereed. All checks were run with assistance
 from Claude (Anthropic) under the author's direction; no person independent of this work has yet
 run them.
 \end{checkbox}
@@ -114,12 +118,12 @@ of design theory a code is then a family of $w$-subsets in which every $t$-subse
 $t=w-d/2+1$, lies in at most one member: a packing of $t$-sets by blocks of size $w$. Here $t=4$ for
 $\A(n,10,8)$, $t=6$ for $\A(29,10,10)$ and $t=8$ for $\A(n,14,14)$.
 
-The five table entries, before and after:
+The five table entries before our codes, and our codes:
 
 \begin{center}
 \begin{tabular}{@{}lllll@{}}
 \toprule
-cell & before & label & after & upper bound \\
+cell & before & label & our code & upper bound \\
 \midrule
 $\A(34,10,8)$ & 181 & g & 186 & 620 \\
 $\A(38,10,8)$ & 293 & Pr & 296 & 926 \\
@@ -130,10 +134,33 @@ $\A(35,14,14)$ & 164 & Bo & 170 & none shown \\
 \end{tabular}
 \end{center}
 
-\noindent On 18 December 2026 the table lists 186, 296 and 136 for the first, second and fourth
-cells, each with the label Joy (this note). For the third and fifth it lists 276 (label She,
-J.~Sherwood) and 184 (label Por, R.~Portugal Porto), both larger than our codes and both added
-after our check of 16 December.
+\paragraph{Record status.} Table~\ref{tab:status} gives, for each code, the time it was found,
+when it was sent to the table's maintainer, and where the cell stands on 19 December 2026. All
+times are UTC. \emph{Superseded} means that the table now lists a larger code from another
+contributor; our code is still a valid code with the stated parameters, and it stays in this note
+and in its data files. The labels She and Por are J.~Sherwood and R.~Portugal Porto; Joy is this
+note's.
+
+\begin{table}[ht]
+\centering
+\caption{Record status of the five codes (times UTC, all in December 2026).}\label{tab:status}
+\small
+\begin{tabular}{@{}lrllp{0.40\textwidth}@{}}
+\toprule
+cell & code & found & sent to the table & status on 19 December 2026 \\
+\midrule
+$\A(34,10,8)$ & 186 & 16 Dec, 01:57 & 18 Dec, 13:01 & in the table since 18 Dec (label Joy) \\
+$\A(38,10,8)$ & 296 & 16 Dec, 02:33 & 18 Dec, 13:01 & in the table since 18 Dec (label Joy) \\
+$\A(29,10,10)$ & 270 & 16 Dec, 02:37 & not sent & superseded before sending: the table listed 276 (She) when we checked on 18 Dec, and still does \\
+$\A(34,14,14)$ & 136 & 16 Dec, 14:53 & 18 Dec, 13:01 & in the table on 18 Dec (label Joy); superseded: 150 (Por), seen 19 Dec \\
+$\A(35,14,14)$ & 170 & 16 Dec, 16:34 & not sent & superseded before sending: 184 (Por) seen 18 Dec; now 242 (Por), seen 19 Dec \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent The three codes that were sent went in one email; Brouwer replied the same afternoon that
+he had updated the table. ``Seen'' gives the day we first read the larger value on the live page,
+not the day it was added there.
 
 \noindent In the table's legend of constructions, g stands for a code with a specified group of
 automorphisms. The other labels name contributors: Pr is S.~Premkrishna (email of 12 December
@@ -259,7 +286,12 @@ entries unchanged: 181, 293, 266, 132 and 164 (page last modified 15~December 20
 Live table re-read on 18 December 2026 at 15:44 UTC, after Brouwer's reply to our email of
 that morning &
 $\A(34,10,8)$: $186$--$620$, $\A(38,10,8)$: $296$--$926$ and $\A(34,14,14)$: $136$, all with
-label Joy; $\A(29,10,10)$ shows $276$ (label She) and $\A(35,14,14)$ shows $184$ (label Por) \\
+label Joy; $\A(29,10,10)$ shows $276$ (label She) and $\A(35,14,14)$ shows $184$ (label Por) \\\addlinespace[0.35em]
+Live table re-read on 19 December 2026 at 18:23 UTC (page last modified 19~December 2026,
+14:10:04~GMT) &
+$\A(34,10,8)$: $186$--$620$ and $\A(38,10,8)$: $296$--$926$, label Joy; $\A(34,14,14)$ shows
+$150$ (label Por), $\A(29,10,10)$ shows $276$--$1090$ (label She) and $\A(35,14,14)$ shows $242$
+(label Por) \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -338,9 +370,10 @@ was validated on 126 published certificates and on tampered files. No person oth
 has run them.
 \item \textbf{The table moves fast.} Many people sent codes to the table in December 2026, and
 these entries may be improved soon, or improved by someone else before our submission reaches the
-table. That happened for two of the five cells: by 18 December 2026 the table listed larger codes
-from others for $\A(29,10,10)$ and $\A(35,14,14)$, so we did not send ours. Readers should check
-the live page.
+table. That happened for three of the five cells. By 18 December 2026 the table listed larger codes
+from others for $\A(29,10,10)$ and $\A(35,14,14)$, so we did not send ours; and our code for
+$\A(34,14,14)$, added on 18 December, was superseded by 19 December (Table~\ref{tab:status}).
+Readers should check the live page.
 \end{enumerate}
 
 \section{Reproducing the result}\label{sec:reproduce}
@@ -376,7 +409,8 @@ well under a second.
 
 \paragraph{Credits.} Andries Brouwer maintains the table~\cite{brouwer} and added three of these
 codes on the day they were sent. S.~Premkrishna, William
-Echols and Jordan Boisclair supplied previous entries. The search strategy is Christopher
+Echols and Jordan Boisclair supplied previous entries, and James Sherwood and Rafael Portugal Porto
+have since improved three of the five cells. The search strategy is Christopher
 Rosin's~\cite{rosin}, as used by William Echols~\cite{echols}, whose published certificates served
 to test our checker. Peter Iskandar~\cite{iskandar} and Chris Dzoba~\cite{dzoba} recently published
 codes for this table built from orbits of a prescribed group. Rosin's and Echols' programs carry
