@@ -1,0 +1,43 @@
+age,geo,All,1st,2nd,3rd+
+15 to 24 years,Canada,0.2,-0.6,0.7,0.4
+25 to 34 years,Canada,3.5,2.7,2.9,3.4
+35 to 44 years,Canada,5.8,3.0,5.2,6.7
+45 to 54 years,Canada,5.8,2.0,5.9,7.7
+55 to 64 years,Canada,5.8,3.7,6.6,6.6
+65 years and over,Canada,6.0,5.2,8.1,6.1
+15 to 24 years,Saskatchewan,0.5,-0.1,-1.4,1.3
+25 to 34 years,Saskatchewan,4.9,1.8,-0.7,5.3
+35 to 44 years,Saskatchewan,6.0,0.9,4.4,7.3
+45 to 54 years,Saskatchewan,7.8,1.0,6.9,9.9
+55 to 64 years,Saskatchewan,7.8,2.8,6.5,8.6
+65 years and over,Saskatchewan,7.9,8.9,6.8,8.1
+15 to 24 years,Alberta,0.8,-0.0,0.9,1.4
+25 to 34 years,Alberta,5.6,4.2,4.0,4.7
+35 to 44 years,Alberta,6.8,2.8,4.6,7.7
+45 to 54 years,Alberta,6.5,1.6,7.7,8.9
+55 to 64 years,Alberta,7.1,3.7,7.9,8.2
+65 years and over,Alberta,7.9,6.1,7.8,8.9
+15 to 24 years,Manitoba,0.1,-0.1,0.2,1.0
+25 to 34 years,Manitoba,3.7,3.6,4.2,3.5
+35 to 44 years,Manitoba,5.1,1.3,6.4,6.6
+45 to 54 years,Manitoba,5.9,2.3,4.7,7.8
+55 to 64 years,Manitoba,7.6,3.6,12.9,8.2
+65 years and over,Manitoba,7.5,5.6,8.2,7.8
+15 to 24 years,Ontario,0.2,-0.8,0.7,0.6
+25 to 34 years,Ontario,3.0,1.8,2.9,3.4
+35 to 44 years,Ontario,6.1,2.9,5.7,7.9
+45 to 54 years,Ontario,6.0,2.4,6.1,9.0
+55 to 64 years,Ontario,6.4,3.8,6.2,8.6
+65 years and over,Ontario,6.2,4.7,7.2,7.4
+15 to 24 years,Quebec,-0.7,0.2,0.8,-1.4
+25 to 34 years,Quebec,3.5,4.9,3.7,2.7
+35 to 44 years,Quebec,5.1,4.8,5.0,5.0
+45 to 54 years,Quebec,4.6,2.6,4.1,5.4
+55 to 64 years,Quebec,3.6,3.3,3.5,3.6
+65 years and over,Quebec,2.9,3.7,4.3,2.6
+15 to 24 years,British Columbia,0.6,-0.7,0.5,1.7
+25 to 34 years,British Columbia,3.1,2.7,1.7,2.9
+35 to 44 years,British Columbia,5.1,2.6,3.2,5.6
+45 to 54 years,British Columbia,6.3,2.3,6.0,7.5
+55 to 64 years,British Columbia,7.2,4.9,7.6,7.9
+65 years and over,British Columbia,9.6,7.1,11.6,11.1

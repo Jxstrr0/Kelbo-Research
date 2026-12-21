@@ -1,0 +1,299 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{titlesec}
+\usepackage[authoryear,round]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+% Edition switch: \sitetrue gives the site edition (contact link instead of e-mail).
+\newif\ifsite
+\ifdefined\siteedition \sitetrue \else \sitefalse \fi
+
+\setlist{itemsep=2pt, topsep=4pt}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\renewcommand{\arraystretch}{1.15}
+
+\hypersetup{
+  pdftitle={Polarization, Not Revival: Young Canadians and Religion},
+  pdfauthor={Kelbo},
+  pdfsubject={Sociology of religion; Canada; young adults; gender; immigration},
+  pdfkeywords={Gen Z, religion, Canada, census, gender gap, immigration, Saskatchewan, Prairies}
+}
+
+\title{\textbf{Polarization, Not Revival}\\[4pt]
+\large Young Canadians and Religion: An Evidence Review,\\ with New Census Tabulations on Gender, Immigration and the Prairies}
+\author{Kelbo}
+\date{December 2026\\[4pt]
+{\small\itshape Prepared with assistance from Claude (Anthropic); see the note on AI use at the end.}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Since 2025, news reports in Canada, the United States and the United Kingdom have described young adults, and young men in particular, as returning to church. This review assembles the survey, census and church-count evidence on that claim for Canada, compares it with the United States, Britain and continental Europe, and grades each source by how it was collected. It adds new tabulations of the 2021 Census of Population by age, gender, immigrant generation and province. Five findings stand out. First, no probability-sample source shows young Canadians becoming more religious: each recent cohort is less affiliated than the one before, and in 2021, 38.5\% of 15- to 24-year-olds and 47.2\% of 25- to 34-year-olds reported no religion. Second, the Canadian evidence for a revival rests on one opt-in online panel, which itself shows weekly attendance among 18- to 34-year-olds holding at 16\% from 2017 to 2025 rather than rising. Third, the pattern among young adults is polarization: a committed minority roughly the size of older adults' sits beside a much larger non-religious share, while loosely attached affiliation thins. Fourth, the long-standing gap in which women were more religious than men has closed among 15- to 24-year-olds (38.6\% of young men and 38.5\% of young women reported no religion); the new tabulations show that this parity holds among youth whose parents were born in Canada, so it is not an artifact of immigration. Fifth, immigrant and second-generation youth were 45\% of Canadians aged 15 to 24 but 52.5\% of those reporting a religion. Prairie adults are more observant than Canadians overall, but Prairie youth are at least as likely as youth nationally to report no religion. Abroad, the best United States data show a plateau since about 2020 with a small and uncertain male lead among the youngest adults, while the most-cited British evidence for a youth revival was withdrawn in March 2026 after fraudulent survey responses were found.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Two claims about young people and religion circulated widely in 2025 and 2026. The first is that Generation Z, roughly those born from the late 1990s to the early 2010s, is reversing decades of secularization and returning to church. The second is that this return is led by young men, so that young men are now as religious as young women, or more so, which would reverse one of the most stable findings in the sociology of religion. In Canada the claims reached national television and radio in late 2025 \citep{ctv2025,cp24_2025,broadview2026}.
+
+This review asks what the evidence shows for Canada, with a closer look at the Prairie provinces and Saskatchewan, and how Canada compares with the United States, the United Kingdom and continental Europe. It does not argue for or against any reading of the trends; it sets out what each source measured, how, and with what limits.
+
+Because most of the disagreement in this field turns on data quality, every source is graded by how it was collected:
+\begin{itemize}
+  \item \textbf{Probability samples}, in which respondents are selected at random from a defined population, including the census and Statistics Canada's General Social Survey (GSS).
+  \item \textbf{Opt-in panels}, in which respondents volunteer to join an online panel and results are weighted afterwards to match the population.
+  \item \textbf{Church counts}, which are organizations' own records of baptisms, receptions or attendance.
+  \item \textbf{Media reports and anecdote}, used here only to show which claims circulate.
+\end{itemize}
+Where this review computes a figure itself from public data rather than quoting it, the text says ``our tabulation''. Where a figure is known only from press reports and could not be checked against its primary source, the text says so.
+
+\section{Data and methods}\label{sec:methods}
+
+\paragraph{Census tabulations.} The new figures come from Statistics Canada table 98-10-0342-01, \emph{Religion by visible minority and generation status} \citep{statcan98100342}, drawn from the 2021 Census long-form questionnaire, which was sent to about one in four households. The table cross-classifies religion (168 categories) by generation status, age group, gender and geography. We used counts for Canada, the provinces and the census metropolitan areas of Regina and Saskatoon. The share reporting no religion is the count in the category \emph{No religion and secular perspectives} divided by the total for the same gender, age group, generation and place. The \emph{gender gap} is men's share minus women's share, in percentage points; a positive gap means men were more often non-religious. Statistics Canada's gender categories are \emph{Men+} and \emph{Women+}, which include non-binary people allocated to one of the two; we write ``men'' and ``women'' for brevity. Generation status follows Statistics Canada: \emph{first generation} means born outside Canada; \emph{second generation} means born in Canada with at least one parent born outside Canada; \emph{third generation or more} means born in Canada with both parents born in Canada. Age and gender totals were cross-checked against table 98-10-0353-01 \citep{statcan98100353}.
+
+\paragraph{Sampling error.} The table publishes 95\% confidence bounds for each count. Dividing them by the cell total gives approximate bounds for each share, treating the total as fixed. Nationally the bounds are within about $\pm0.2$ points; for Saskatchewan's third-generation youth they are about $\pm1$ point, and for Regina's about $\pm2$ to $\pm3$ points.
+
+\paragraph{Limits of the census.} The census asks about religious affiliation only, not belief, practice or attendance. It is a single cross-section, so differences between age groups mix the effects of age and of birth cohort. For people living with their parents, one household member usually completes the form for everyone, which matters for the youngest age group (Section~\ref{sec:gender}). Religion was last asked in 2021, and will next be asked in 2031. A comparison with the 2011 National Household Survey, which would follow the same birth cohorts across ten years, was planned for this edition, but the 2011 tables could not be retrieved programmatically from Statistics Canada's archive site; it is left for a later edition.
+
+\paragraph{Literature and survey evidence.} Published survey results, reports and press coverage were gathered between November 2025 and December 2026. Key primary sources were re-read to confirm the figures quoted. Survey modes and sample sizes are given where the source states them.
+
+\section{The long-run trend in Canada}\label{sec:trend}
+
+Canada's census records a steady decline in religious affiliation. The share reporting no religion rose from 16.5\% in 2001 to 23.9\% in 2011 and 34.6\% in 2021, while the Christian share fell from 77.1\% to 53.3\% over the same twenty years \citep{statcan2022daily}. Statistics Canada notes that immigration does not explain the rise, since only 21.5\% of immigrants admitted between 2011 and 2021 reported no religion, and attributes it mainly to people who once reported an affiliation now reporting none \citep{statcan2022daily}. In the GSS, a probability survey, the share of Canadians saying their religious or spiritual beliefs were important to how they live fell from 71.0\% in 2003 to 54.1\% in 2019 \citep{statcan2022daily}.
+
+The GSS also allows birth cohorts to be compared at the same age. At ages 20 to 30, 82\% of Canadians born in the 1960s reported a religious affiliation, against 54\% of those born in the 1990s; participation in group religious activities at that age was 24\% and 14\% respectively \citep{statcan2021religiosity}. Across all adults, affiliation fell from 90\% in 1985 to 68\% in 2019, and monthly group religious activity from 43\% to 23\% \citep{statcan2021religiosity}.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Religious affiliation by age, Canada, Census 2021 (probability; affiliation only)}\label{tab:age}
+\begin{tabularx}{\textwidth}{L R R R R}
+\toprule
+\textbf{Age group} & \textbf{No religion, all} & \textbf{Men} & \textbf{Women} & \textbf{Gap (men $-$ women)} \\
+\midrule
+15--19 & 36.4\% & 36.6\% & 36.2\% & $+0.5$ \\
+20--24 & 40.5\% & 40.4\% & 40.5\% & $-0.1$ \\
+15--24 & 38.5\% & 38.6\% & 38.5\% & $+0.2$ \\
+25--34 & 47.2\% & 49.0\% & 45.5\% & $+3.5$ \\
+35--44 & 40.1\% & 43.0\% & 37.2\% & $+5.8$ \\
+45--54 & 32.6\% & 35.6\% & 29.8\% & $+5.8$ \\
+55--64 & 26.8\% & 29.7\% & 23.9\% & $+5.8$ \\
+65 and over & 19.1\% & 22.4\% & 16.3\% & $+6.0$ \\
+All ages & 34.6\% & 36.9\% & 32.4\% & $+4.5$ \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\raggedright\footnotesize Source: our tabulation of \citet{statcan98100342}. Gaps are computed from unrounded shares, so they can differ by 0.1 from the difference of the rounded columns.
+\end{table}
+
+Table~\ref{tab:age} shows the 2021 age profile. Non-affiliation rises from 36.4\% at ages 15 to 19 to 40.5\% at 20 to 24 and peaks at 47.2\% among 25- to 34-year-olds, then falls with age. The lower figure for 15- to 24-year-olds than for 25- to 34-year-olds does not by itself show that the younger group is more religious. Most 15- to 24-year-olds live with their parents, who often complete the census form for the household; this age group also includes a larger share of first- and second-generation Canadians (Section~\ref{sec:immigration}); and the steady rise from 15--19 to 25--34 is consistent with affiliation being dropped on leaving home. A single census cannot separate these explanations.
+
+The most recent probability evidence on practice comes from the 2022 GSS. Using a typology in which ``religious'' means attending at least monthly, \citet{wilkinslaflamme2026} finds that among Canadians born from 1988 to 2007, aged 15 to 34 in 2022, 18\% were religious, 32\% were marginal affiliates and 50\% were non-religious, against 19\%, 45\% and 36\% among all adults. Press reports of the same survey state that 22\% of Canadians aged 15 to 24 attended religious services at least monthly in 2022, against 15\% to 17\% among those aged 25 to 64 \citep{cp24_2025}; that figure could not be checked against a Statistics Canada table, and the 2022 survey was collected shortly after pandemic restrictions ended. No Statistics Canada release on religion by age after 2022 was found.
+
+\section{The revival claims in Canada}\label{sec:claims}
+
+\paragraph{The Angus Reid--Cardus surveys.} The Canadian figures behind the revival story come from surveys by the Angus Reid Institute (ARI) and the think tank Cardus, fielded on the Angus Reid Forum, an opt-in online panel. In the March 2025 wave (5,001 Canadian adults, 12--21 March 2025, weighted to census targets), 18\% of Canadians were classed as ``religiously committed''; the share was 24\% among 18- to 24-year-olds and 23\% among 25- to 34-year-olds, the highest of any age group \citep{ari2025faithgap}. ARI wrote that Canadian young adults may be ``following their American counterparts towards a closer relationship with religion'' \citep{ari2025faithgap}.
+
+\paragraph{\emph{Faith Restored?}} Cardus and the Canadian Bible Society then published a report drawing on several years of the same panel \citep{stiller2026}. Its central trend is that weekly attendance at religious services fell among all adults from 15\% in 2017 to 12\% in 2025, while among 18- to 34-year-olds it ``remained steady during this period, at 16 percent''. In 2025, 16\% of 18- to 34-year-olds attended weekly, against 10\% of 35- to 54-year-olds and 12\% of those 55 and older; 59\% of 18- to 34-year-olds said they believed in God or a higher power, against 63\% of all adults. The authors conclude that ``survey evidence has so far failed to support anecdotal reports that Canadian young adults are increasingly demonstrating commitment to Christianity or other faiths'', while noting indications that declines in practice ``have slowed or halted'' \citep{stiller2026}.
+
+\paragraph{Polarization within one panel.} The ARI detailed tables show the young adult population pulling in two directions \citep{ari2025tables}. Compared with Canadians 55 and older, 18- to 34-year-olds were more often religiously committed, but also less often Christian and more often atheist. Our reading of the tables puts the shares at 41\% Christian among 18- to 34-year-olds against 68\% among those 55 and older, and 15\% atheist against 6\%; because some response categories were summed by hand, these figures carry about one to two points of uncertainty. A related figure often quoted in coverage, that a higher share of young self-identified Christians than older ones are religiously committed, describes the devotion of a smaller and more self-selected group of young Christians rather than an increase in the number of religious young people.
+
+\paragraph{Media and church counts.} CTV reported in November 2025 that attendance was ``increasing for first time in decades, one church leader says'', drawing on clergy accounts \citep{ctv2025}. The same coverage cited an ARI finding that Gen Z adults' favourable view of religion rose from 35\% to 40\% between 2023 and 2025 \citep{cp24_2025}; no primary release for that figure was found. Church counts show real but modest growth with no age or birthplace detail: the Archdiocese of Toronto baptized 2,050 adults at Easter 2026, against 1,823 in 2025, and received 1,620 already-baptized people, against 1,280 \citep{archtoronto2026}. No national count of adult receptions into the Catholic Church was found. Canadian sociologists interviewed in 2026 described the evidence as at most a deceleration of decline \citep{broadview2026}.
+
+\section{Immigration and the composition of youth religion}\label{sec:immigration}
+
+Generation status changes the picture of youth religion substantially (Table~\ref{tab:gen}). Among Canadians aged 15 to 24 in 2021, 25.6\% of those born abroad and 30.9\% of the second generation reported no religion, against 46.9\% of the third generation or more. First- and second-generation youth were 45.0\% of the age group but 52.5\% of those reporting a religion. Among 25- to 34-year-olds the contrast widens: 58.3\% of the third generation or more reported no religion.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{No religion by generation status, ages 15--24 and 25--34, Census 2021}\label{tab:gen}
+\begin{tabularx}{\textwidth}{L R R R R R}
+\toprule
+ & \textbf{All} & \textbf{1st gen.} & \textbf{2nd gen.} & \textbf{3rd gen.+} & \textbf{1st + 2nd share of affiliated} \\
+\midrule
+Canada, 15--24 & 38.5\% & 25.6\% & 30.9\% & 46.9\% & 52.5\% \\
+Canada, 25--34 & 47.2\% & 30.2\% & 42.6\% & 58.3\% & 57.6\% \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\raggedright\footnotesize Source: our tabulation of \citet{statcan98100342}. The last column is the share of people reporting a religion who are first- or second-generation Canadians.
+\end{table}
+
+This composition matters for any comparison of young and older Canadians. Young adults include many more first- and second-generation Canadians than older adults do, and those groups are much more often affiliated. A cross-sectional poll that finds young adults as devout as their elders may therefore be measuring immigration as well as any change in religiosity among Canadian-born youth. The ARI--Cardus releases do not report results by immigrant status, so this cannot be tested in their data. The GSS shows the same pattern: among Canadians born from 1980 to 1999, 71\% of those born abroad reported an affiliation, against 59\% of those born in Canada \citep{statcan2021religiosity}.
+
+\section{Gender}\label{sec:gender}
+
+\subsection{Canada: parity among the young}
+
+In the 2021 Census, men were more often non-religious than women at every age from 25 upward, by about six points from age 35 onward (Table~\ref{tab:age}). Among 15- to 24-year-olds the gap was 0.2 points: 38.6\% of young men and 38.5\% of young women reported no religion. Figure~\ref{fig:gap} shows the gap by age.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_gender_gap.png}
+\caption{Gender gap in reporting no religion (men's share minus women's share, percentage points) by age group, Census 2021, for Canada and Saskatchewan, all residents and third generation or more (Canadian-born with Canadian-born parents). Source: our tabulation of \citet{statcan98100342}.}\label{fig:gap}
+\end{figure}
+
+Because immigrant families are more often affiliated and make up a large part of the youngest age groups, one possibility is that the parity is produced by immigration. The new tabulations rule this out (Table~\ref{tab:gapgen}). Among 15- to 24-year-olds the gap is close to zero in every generation: $-0.6$ points for the first generation, $+0.7$ for the second and $+0.4$ for the third generation or more. From age 35, the gap among the third generation or more is between 6.1 and 7.7 points.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Gender gap in no religion (men $-$ women, percentage points) by generation status and age, Census 2021}\label{tab:gapgen}
+\begin{tabularx}{\textwidth}{L R R R R}
+\toprule
+\textbf{Age group} & \textbf{All} & \textbf{1st gen.} & \textbf{2nd gen.} & \textbf{3rd gen.+} \\
+\midrule
+\multicolumn{5}{l}{\emph{Canada}} \\
+15--24 & $+0.2$ & $-0.6$ & $+0.7$ & $+0.4$ \\
+25--34 & $+3.5$ & $+2.7$ & $+2.9$ & $+3.4$ \\
+35--44 & $+5.8$ & $+3.0$ & $+5.2$ & $+6.7$ \\
+45--54 & $+5.8$ & $+2.0$ & $+5.9$ & $+7.7$ \\
+55--64 & $+5.8$ & $+3.7$ & $+6.6$ & $+6.6$ \\
+65 and over & $+6.0$ & $+5.2$ & $+8.1$ & $+6.1$ \\
+\midrule
+\multicolumn{5}{l}{\emph{Saskatchewan}} \\
+15--24 & $+0.5$ & $-0.1$ & $-1.4$ & $+1.3$ \\
+25--34 & $+4.9$ & $+1.8$ & $-0.7$ & $+5.3$ \\
+35--44 & $+6.0$ & $+0.9$ & $+4.4$ & $+7.3$ \\
+45--54 & $+7.8$ & $+1.0$ & $+6.9$ & $+9.9$ \\
+55--64 & $+7.8$ & $+2.8$ & $+6.5$ & $+8.6$ \\
+65 and over & $+7.9$ & $+8.9$ & $+6.8$ & $+8.1$ \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\raggedright\footnotesize Source: our tabulation of \citet{statcan98100342}. Saskatchewan cells for the first and second generation are small; see Section~\ref{sec:methods} for sampling error.
+\end{table}
+
+The same holds province by province. For 15- to 24-year-olds of the third generation or more, the gap is $+0.6$ points in Ontario, $-1.4$ in Quebec, $+1.0$ in Manitoba, $+1.3$ in Saskatchewan, $+1.4$ in Alberta and $+1.7$ in British Columbia; for 25- to 34-year-olds of the same generation it ranges from $+2.7$ (Quebec) to $+5.3$ (Saskatchewan).
+
+Two limits apply. First, a single cross-section cannot tell whether the parity among 15- to 24-year-olds is a lasting generational change or a stage of life: men in older cohorts may have left religion later in adulthood, and today's young men may yet do so. Second, for young people living with their parents, one person usually reports the religion of the whole household, which would tend to give sons and daughters the same answer. The fact that parity also holds at ages 20 to 24 ($-0.1$ points nationally), when more young adults have left home, argues against this being the whole explanation, but the census cannot measure it directly.
+
+The opt-in data agree with parity rather than reversal. In \emph{Faith Restored?}, weekly attendance among 18- to 34-year-olds was ``similar'' for men (17\%) and women (15\%) \citep{stiller2026}. In our reading of the ARI tables, young men and young women were equally likely to be religiously committed, while young men were somewhat more often non-believers and less often prayed daily \citep{ari2025tables}. No Canadian source found for this review shows young men significantly more religious than young women.
+
+\subsection{The United States: convergence, and a small new male lead}
+
+In Pew Research Center's 2023--24 Religious Landscape Study, a probability sample of 36,908 adults, 58\% of men and 57\% of women aged 18 to 24 identified with a religion; young women had been significantly more religious in the 2007 and 2014 studies \citep{pew2025steady}. Pew attributes the convergence mainly to declining religiousness among young women and found ``no indication that young men are converting to Christianity in large numbers'' \citep{pew2025steady}. PRRI's 2025 Census of American Religion (40,000 adults on the Ipsos KnowledgePanel, a probability-based panel) found that the share of women aged 18 to 29 with no religious affiliation rose from 29\% in 2013 to 40\% in 2024 and 43\% in 2025, against 35\% of young men in 2025; weekly attendance was 21\% among young women and 20\% among young men \citep{prri2026}. A pooled analysis of three large surveys found no gap in weekly attendance between men and women born in the 1990s and 2000s \citep{burge2025}. A 2023 survey by the American Enterprise Institute found that 54\% of Gen Z adults who had left their childhood religion were women \citep{cox2024}.
+
+Two probability sources now report a male lead, both on small subsamples. Gallup's pooled telephone surveys found that the share of 18- to 29-year-old men saying religion is ``very important'' rose from 28\% in 2022--23 to 42\% in 2024--25, against about 30\% of young women; that question rests on 295 young men ($\pm7$ points) and 145 young women ($\pm10$ points). Monthly attendance, measured on larger samples, was 40\% for young men and 39\% for young women \citep{gallup2026}. Pew's October 2026 report found that among adults born from 2004 to 2008, 47\% of men and 35\% of women attended monthly, on a cohort sample of 443 ($\pm5.7$ points); Pew described it as possibly ``a turning point or a blip'' and noted that earlier bursts of religiousness among the youngest adults tended to fade \citep{pew2026stable}.
+
+\subsection{Britain and Europe}
+
+The best-known evidence of a male-led revival, a rise in monthly church attendance among British men aged 18 to 24 from 4\% to 21\% between 2018 and 2024, came from the survey withdrawn in March 2026 (Section~\ref{sec:international}). Catholic receptions in England and Wales in 2024 were evenly split, with 1,488 men and 1,536 women \citep{cbcew2024}. In Ireland's European Social Survey data, young men and young women were similarly religious \citep{nelson2026}. Finland is one place where boys lead: among young people preparing for Lutheran confirmation, a group that includes roughly three in four Finnish teenagers, 62\% of boys and 50\% of girls believed in God in 2024 \citep{uef2025}. A 2025 review of the literature describes a partial reversal of the female religious advantage among younger cohorts in Europe, North America and Australia, which may reflect women leaving religion rather than men returning \citep{becker2025}.
+
+\section{The Prairies and Saskatchewan}\label{sec:prairies}
+
+Prairie adults are more observant than Canadians overall. In the 2022 GSS, 24\% of Prairie residents were ``religious'' in the sense of attending at least monthly, against 19\% nationally \citep{wilkinslaflamme2026}. Prairie youth, however, are at least as likely as youth nationally to report no religion (Table~\ref{tab:prov}). In 2021, 41.4\% of Saskatchewan residents aged 15 to 24 reported no religion, against 42.7\% in Alberta, 39.5\% in Manitoba and 38.5\% in Canada. Saskatchewan's overall share of residents with no religion rose from 24.4\% in 2011 to 36.6\% in 2021; the 2011 figure is from secondary reporting \citep{panow2022}.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{No religion and generation status by province, ages 15--24, Census 2021}\label{tab:prov}
+\begin{tabularx}{\textwidth}{L R R R R R}
+\toprule
+ & \textbf{No religion, all} & \textbf{No religion, 3rd gen.+} & \textbf{1st + 2nd gen. share of age group} & \textbf{1st + 2nd gen. share of affiliated} & \textbf{Catholic} \\
+\midrule
+Canada & 38.5\% & 46.9\% & 45.0\% & 52.5\% & 26.2\% \\
+Quebec & 34.6\% & 37.4\% & 33.7\% & 36.6\% & 43.4\% \\
+Ontario & 34.1\% & 44.8\% & 54.7\% & 62.1\% & 24.9\% \\
+Manitoba & 39.5\% & 52.7\% & 40.6\% & 53.6\% & 18.6\% \\
+Saskatchewan & 41.4\% & 48.2\% & 24.3\% & 33.0\% & 22.9\% \\
+Alberta & 42.7\% & 55.6\% & 42.9\% & 55.8\% & 20.1\% \\
+British Columbia & 54.7\% & 70.8\% & 55.0\% & 70.9\% & 10.3\% \\
+\midrule
+Regina (CMA) & 38.9\% & 50.4\% & 35.9\% & 48.0\% & 22.4\% \\
+Saskatoon (CMA) & 42.5\% & 51.8\% & 32.3\% & 43.3\% & 22.7\% \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\raggedright\footnotesize Source: our tabulation of \citet{statcan98100342}. CMA: census metropolitan area.
+\end{table}
+
+Two features distinguish Saskatchewan. First, immigration plays a smaller part in its youth religion than elsewhere: first- and second-generation youth were 24.3\% of Saskatchewan's 15- to 24-year-olds, against 45.0\% nationally and 54.7\% in Ontario, and 33.0\% of those reporting a religion. This accounts for about half of the difference between Ontario and Saskatchewan: the gap in non-affiliation of 7.3 points among all 15- to 24-year-olds (34.1\% against 41.4\%) narrows to 3.4 points among youth of the third generation or more (44.8\% against 48.2\%). In Regina, where immigrant communities are concentrated, first- and second-generation youth were 48.0\% of the affiliated. Second, Catholic identity in Saskatchewan holds up among 15- to 24-year-olds (22.9\%, close to the provincial figure for all ages of 24.1\%) and then falls to 18.7\% among 25- to 34-year-olds. That pattern is consistent with affiliation formed at home and in Catholic schools fading in the mid-twenties, though a single cross-section can only suggest it. Saskatchewan's third generation or more also includes most of the province's Indigenous young people, whose religious and spiritual identification this table does not separate.
+
+On gender, Saskatchewan follows the national pattern with somewhat wider gaps at older ages (Table~\ref{tab:gapgen}). Among 15- to 24-year-olds of the third generation or more, 48.8\% of men and 47.5\% of women reported no religion; the approximate 95\% bounds are 47.7\%--49.8\% and 46.5\%--48.5\%, so the difference of 1.3 points is within sampling error. Among 25- to 34-year-olds of the same generation the gap is 5.3 points.
+
+The ARI panel paints Saskatchewan as more devout than the census does: among its 299 Saskatchewan respondents of all ages, 72\% identified as Christian, against 56.3\% of Saskatchewan residents in the 2021 Census (our tabulation of \citealp{statcan98100342}) \citep{ari2025tables}. Part of the difference may reflect change since 2021 or differences in question wording, but it also illustrates the uncertainty of small subsamples from opt-in panels. ARI publishes no breakdown by both province and age, so no survey of Saskatchewan young adults was found. The only Saskatchewan-specific reporting on young adults and religion is anecdotal: a CBC feature in October 2026 described growing youth involvement at a Regina mosque, an Apostolic church's young-adult ministry and a football team's weekly chapel, alongside an academic who was ``not convinced'' that the polling showed a trend \citep{cbcsask2026}.
+
+\section{International comparison}\label{sec:international}
+
+\paragraph{United States.} The best-measured finding is a plateau. In Pew's surveys, 71\% of American adults identified with a religion in 2020 and 70\% in 2026, and monthly attendance was 33\% and 34\% \citep{pew2026stable}. Among 18- to 24-year-olds, identification with any religion fell from 74\% in 2007 to 63\% in 2014 and 56\% in 2023--24 \citep{pew2025steady}. The youngest adults, born from 2004 to 2008, attend more than adults overall (41\% monthly against 33\%), but those born from 2000 to 2003 are the least religious group in Pew's data, and Pew found that no birth cohort it tracks has become more religious over time \citep{pew2026stable}. The Barna Group's opt-in surveys report much higher attendance among Gen Z, but its frequently quoted finding that young churchgoers attend most often describes how often existing attenders go, not how many young people attend \citep{barna2025}. Bible sales in the United States reached about 19 million units in 2025, a record for at least two decades, with no breakdown by buyers' age \citep{pw2026bibles}.
+
+\paragraph{United Kingdom.} The Bible Society's \emph{The Quiet Revival}, published on 7 April 2025, reported that monthly church attendance in England and Wales had risen from 8\% to 12\% of adults between 2018 and 2024, and from 4\% to 16\% among 18- to 24-year-olds, using two YouGov opt-in online surveys of 19,101 and 13,146 adults \citep{baptisttimes2025}. Researchers questioned the findings before they were withdrawn. Pew's Conrad Hackett noted that opt-in panels attract bogus respondents and that ``the distortion tends to be highest among younger respondents'' \citep{hackett2026}. David Voas pointed out that the British Election Study, also run on YouGov's panel, showed monthly Christian attendance falling over the same period \citep{voas2026}. On 26 March 2026 the Bible Society withdrew the report after YouGov said it could identify fraudulent respondents in the 2024 sample because key quality controls had not been applied \citep{baptisttimes2026}. British Social Attitudes 2025, a probability survey, found that 4\% of adults under 35 attended a Christian service weekly; Sir John Curtice concluded that ``there has been no revival in Christian observance in Britain'' \citep{natcen2026}. Church records show a smaller but real stream of adult converts: Church of England adult baptisms rose from 7,300 in 2019 to 9,900 in 2025, while adult attendance remained below 2019 levels \citep{cofe2026}.
+
+\paragraph{Continental Europe.} France reported 13,234 adults and 8,152 adolescents to be baptized at Easter 2026, a total of 21,386 against 17,788 in 2025 \citep{aleteia2026fr}; in 2025, 42\% of the 10,384 adults baptized were aged 18 to 25 \citep{cef2025}. This growth sits against a long fall in infant baptisms and low weekly Mass attendance \citep{euronews2026}. Belgium baptized about 700 adults at Easter 2026, nearly triple the figure of a decade earlier \citep{brusselstimes2026}. In Germany, the two largest churches still lost about 657,000 members to formal exits in 2025, 307,117 Catholic and about 350,000 Protestant \citep{domradio2026}. In the Netherlands, 27\% of Gen Z respondents to the 2025 \emph{God in Nederland} study described themselves as religious, against 22\% of the generation before \citep{nltimes2025}. The one probability-sample rise in youth practice found in Europe is in Ireland, where weekly attendance among 16- to 29-year-olds in the European Social Survey rose from 9\% to 14\% in the 2023/24 round, on small subsamples that the authors treat as provisional \citep{nelson2026}.
+
+\paragraph{Where Canada fits.} Canada resembles the United States in showing a slowing of decline in opt-in data, but it has no probability-sample evidence of a youth increase after 2022 and no male lead. It resembles Britain and France in having a visible but small stream of adult converts in church counts.
+
+\section{Methodological issues}\label{sec:method-issues}
+
+Most disagreement in this field concerns which data to trust. Four issues recur.
+
+\begin{enumerate}
+  \item \textbf{Opt-in panels and rare behaviours.} Fraudulent or inattentive respondents add noise that inflates rare behaviours such as weekly churchgoing, and the effect is largest among young respondents, who are hardest to recruit \citep{hackett2026}. The British withdrawal is a documented case \citep{baptisttimes2026}. The Canadian revival case rests on one opt-in panel, and no published methodological critique of its youth findings was found.
+  \item \textbf{Frequency among attenders versus share attending.} Findings that young churchgoers attend most often, or that young Christians are most committed, describe a selected group. They can be true while the share of young people who attend or identify as Christian falls \citep{barna2025,stiller2026}.
+  \item \textbf{Which measure.} Subjective measures moved most in the United States (religion ``very important''), while affiliation and attendance barely moved \citep{gallup2026}.
+  \item \textbf{Age versus cohort.} Young people living with their parents tend to attend and affiliate with their families. Both the Canadian census age profile and Pew's cohort data are consistent with that lift fading after people leave home \citep{pew2026stable}, but only repeated observation of the same cohorts can show it.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Canadian evidence on young adults and religion, by source type}\label{tab:evidence}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{2.3cm} L}
+\toprule
+\textbf{Source} & \textbf{Type} & \textbf{What it shows for young Canadians} \\
+\midrule
+Census 2021 & Probability (mandatory long form) & Least affiliated age groups; gender parity at ages 15--24 in every generation; immigrant composition of affiliated youth \\
+GSS 2019 and 2022 & Probability & Each cohort less religious at the same age; similar committed core, thinner middle, larger non-religious share \\
+ARI--Cardus 2025; \emph{Faith Restored?} 2026 & Opt-in panel & Slightly higher commitment among the young; weekly attendance flat at 16\% for ages 18--34; no gender gap \\
+Archdiocese of Toronto & Church count & More adult baptisms and receptions; no age or birthplace detail \\
+Television and radio features & Media & Clergy accounts of growth; illustrative only \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Summary of findings}\label{sec:summary}
+
+\begin{enumerate}
+  \item No probability-sample source shows young Canadians becoming more religious. GSS data show recent cohorts less affiliated than earlier cohorts at the same age, and the 2021 Census shows young adults as the least affiliated age groups.
+  \item The evidence for a Canadian revival comes from one opt-in panel, which shows weekly attendance among 18- to 34-year-olds holding steady at 16\% from 2017 to 2025 while it fell among adults overall.
+  \item Young adults are polarized: in the 2022 GSS, 18\% of 15- to 34-year-olds attended at least monthly, against 19\% of all adults, while 50\% were non-religious, against 36\%, and 32\% were marginal affiliates, against 45\%.
+  \item The gender gap in religious affiliation has closed among 15- to 24-year-olds, and the new tabulations show the parity holds among youth of every generation, including those with Canadian-born parents. No Canadian source shows young men more religious than young women.
+  \item First- and second-generation Canadians were 45\% of 15- to 24-year-olds and 52.5\% of affiliated youth in 2021.
+  \item Prairie adults are more observant than Canadians overall, but Prairie youth report no religion at least as often as youth nationally; in Saskatchewan, Catholic identity drops between ages 15--24 and 25--34.
+  \item In the United States, religion has been stable since about 2020, with a small male lead among the very youngest adults on small samples. In Britain, the main evidence for a youth revival was withdrawn and probability surveys show no revival. Adult convert numbers are rising in several countries from low bases.
+\end{enumerate}
+
+\paragraph{Open questions.} The next probability measures of Canadian youth religion are a future GSS cycle and the 2031 Census. Three further analyses would extend this review: a cohort comparison of the 2011 National Household Survey with the 2021 Census by gender and province; a tabulation of GSS microdata on attendance and prayer by age, gender and region; and results from the ARI--Cardus panel broken down by immigrant generation.
+
+\section*{Data and code availability}
+The census tabulations use Statistics Canada table 98-10-0342-01, downloaded as CSV on 21 December 2026 \citep{statcan98100342}. The derived tables (shares by age, gender, generation and province, with approximate 95\% bounds) and the analysis code are available from the author.
+\ifsite
+Contact: \texttt{longlight.games/contact.html}.
+\else
+Contact: Kelbo, \texttt{support@longlight.games}.
+\fi
+
+\section*{Note on AI use}
+This review was prepared with assistance from Claude (Anthropic), which searched for and summarized sources, computed the census tabulations from Statistics Canada's published table, and drafted text. Key figures were checked against their primary sources where those sources could be reached; figures known only from secondary reporting are marked as such. The author is responsible for the content.
+
+\bibliographystyle{plainnat}
+\bibliography{kelbo-2026-gen-z-religion-canada}
+
+\end{document}
