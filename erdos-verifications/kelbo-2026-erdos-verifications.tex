@@ -56,7 +56,8 @@ verifications of Problems \#671, \#836, \#956, \#1133 and \#1201}
   {\small\href{mailto:support@longlight.games}{\texttt{support@longlight.games}}}\\[0.3em]
   {\small\itshape 15 December 2026. Not refereed; the verifications were AI-assisted (see \S\ref{sec:methods}).}\\
   {\small\itshape This note replaces the author's earlier note on Problem \#1201 alone, whose content is \S\ref{sec:1201}.}\\
-  {\small\itshape Revised 15 December 2026: adds our rebuild of the \#836 Lean proof (\S\ref{sec:836lean}).}}
+  {\small\itshape Revised 15 December 2026: adds our rebuild of the \#836 Lean proof (\S\ref{sec:836lean}).}\\
+  \parbox{0.86\textwidth}{\centering\small\itshape Revised 22 December 2026: removes three reported typos (two in Yang\textquotesingle s paper, one in Chojecki\textquotesingle s \#956 note) that those papers do not contain, updates the Lean status of \#1201 and gives the public link to our files.}}
 \date{}
 
 \begin{document}
@@ -85,11 +86,11 @@ original sources:
   \textbf{correct}: $h(n)\ge\frac{5}{192}n^{4/3}$, so $h(n)=\Theta(n^{4/3})$ with Erd\H{o}s--Pach &
   author's Lean file checks only the arithmetic \\
 1133 & P.~Chojecki with GPT-5.5 Pro (April 2026); J.-Q.~Yang with GPT-6 (September 2026) &
-  \textbf{both correct}; one quantifier typo in Yang &
+  \textbf{both correct} &
   a Lean proof (different route) was registered on 13 December 2026; not read by us \\
 1201 & P.~Chojecki with GPT-5.5 Pro (April 2026) &
   \textbf{correct}, reading ``density'' as lower density &
-  none \\
+  public third-party Lean proofs; not built by us \\
 \bottomrule
 \end{tabularx}}
 
@@ -133,9 +134,7 @@ results used and whether they say what is needed, the slips we found, numerical 
 formal (Lean) status and the caveats. Section~\ref{sec:methods} explains how the checks were done,
 and Section~\ref{sec:limits} lists the limitations that apply to all of them.
 
-All five verdicts are \emph{correct}. None of the slips we found affects a proof. The most
-substantive is a quantifier typo in a definition in Yang's paper on \#1133 (\S\ref{sec:1133}),
-which would make one displayed bound false as printed but is used correctly everywhere else.
+All five verdicts are \emph{correct}. None of the slips we found affects a proof.
 
 %======================================================================
 \section{How the verifications were done}\label{sec:methods}
@@ -575,7 +574,6 @@ passes to all large $n$ (from $n\ge n_2=30$). \ok
 $1$ (Lemma~2 covers $t=0$), adding $(k+1)(k^2+1)$ pairs. Our exact computation (below) finds exactly
 $M_k+(k+1)(k^2+1)$ unit pairs and no others. This is harmless, since the lemma says ``at least''.
 \item The restriction $0\le u\le1$ in the note's inequality~(5) is not needed.
-\item In Lemma~1, ``(5) with $u=t$'' should read $u=t^2$ (found by the blind check).
 \item ``For all sufficiently large $n$'' needs $k\ge2$, so $n\ge30$ (blind check).
 \end{itemize}
 
@@ -727,18 +725,6 @@ Lebesgue-constant bound $3+(2/\pi)\log(m/(r+1))$, Corollary~5.2, Lemma~6.1 (the 
 identity, $W_k\ge(2/\pi)\log(k+1)$, $\|w\|_\infty\le1/2$), Proposition~6.2 and its completion, the
 random-sign argument of Section~7 and the easy ranges of Section~8. These go beyond what \#1133
 needs; the blind check skimmed them only.
-
-\subsection{The typo in Yang's Definition 2.2}
-
-Display~(2.6) of Definition~2.2 reads ``$\exists n_0\ \forall n\ge n_0\ \exists y\in\{-1,1\}^n\
-\forall x\in[-1,1]^n\ \forall P\ldots$''. With $y$ chosen before $x$, no $\eps$ is admissible once
-$H\ge1$: given $y$, put $x_i=y_i$ and take $P(t)=(1-\rho)t$; then $\|P\|=1-\rho\le C$ and
-$|P(x_i)-y_i|=\rho$ at every node, which is not counted as an error (an error must exceed $\rho$).
-So the bound~(2.8) would be false as printed. Theorem~2.1, the text after it and the use of
-Definition~2.2 for Chebyshev grids all mean ``$\forall x\ \exists y$'', so the fix is to swap two
-quantifiers. The arXiv version~1 has the same typo. The blind check found one further small typo:
-in Lemma~3.3 the real symmetrisation should read $f^R(z)=\bigl(f(z)+\overline{f(\bar z)}\bigr)/2$;
-the conjugation is missing as printed.
 
 \subsection{Cited results}\label{sec:1133cited}
 
@@ -1066,9 +1052,10 @@ $1.9\cdot10^{-3}$, $7\cdot10^{-5}$ and $0$ at $h=10,50,100,200$.
 \subsection{Formal status and caveats}
 
 \begin{enumerate}
-\item \textbf{Not formalised.} There is no machine-checked proof. Matom\"aki--Radziwi\l{}\l{}
-Theorem~1 is not, as far as we know, in Mathlib, so a formal proof is out of reach for now. The
-Formal Conjectures statement exists and matches the lower-density reading.
+\item \textbf{Not formalised by us.} Public Lean proofs exist that we have not built or audited: the
+repository \href{https://github.com/beetree/math_erdos_1201}{\texttt{beetree/math\_erdos\_1201}} and
+Palomar entry PALOMAR-2026-12-12-000012, which the Formal Conjectures file now links. The Formal
+Conjectures statement matches the lower-density reading.
 \item \textbf{Which density.} The note proves $\dlow(G_{\eps,k})\ge1-\eta$, not that the natural
 density exists. Under a reading that demands existence, as Tao noted, the problem is not settled.
 A follow-up note by the same author on existence is, by Tao's comment and the author's reply,
@@ -1112,8 +1099,7 @@ Thomas Bloom settled how \#1201 should be read.
 draft of this note were produced with Claude Code (Anthropic) under the author's direction. I have
 reviewed the result.
 
-\paragraph{Availability.} The check reports, programs, outputs and Lean files are available from
-the author on request, at
+\paragraph{Availability.} The programs, outputs and Lean files are public at \href{https://github.com/Jxstrr0/Kelbo-Research/tree/main/erdos-verifications}{\texttt{github.com/Jxstrr0/Kelbo-Research}}, folder \texttt{erdos-verifications}. The check reports are available from the author on request, at
 \href{mailto:support@longlight.games}{\texttt{support@longlight.games}}.
 
 \bibliographystyle{plain}

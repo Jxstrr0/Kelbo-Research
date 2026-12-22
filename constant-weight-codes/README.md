@@ -12,12 +12,12 @@ with the stated parameters. Status as read on the live table on 19 December 2026
 
 | cell | before | new | upper bound | structure | found | sent to the table | status (19 Dec 2026) |
 |---|---|---|---|---|---|---|---|
-| A(34,8,7) | 623 (Por) | **627** | 1175 | 19 orbits of a 33-cycle, 1 fixed position | 15 Dec, 20:35 | 15 Dec, 20:59 | in the table since 15 Dec (Joy) |
-| A(35,8,7) | 682 (Por) | **693** | 1445 | 21 orbits of a 33-cycle, 2 fixed positions | 15 Dec, 21:08 | 15 Dec, 21:46 | in the table since 15 Dec (Joy) |
-| A(34,10,8) | 181 (g) | **186** | 620 | 6 orbits of a 31-cycle, 3 fixed positions | 16 Dec, 01:57 | 18 Dec, 13:01 | in the table since 18 Dec (Joy) |
-| A(38,10,8) | 293 (Pr) | **296** | 926 | 8 orbits of a 37-cycle, 1 fixed position | 16 Dec, 02:33 | 18 Dec, 13:01 | in the table since 18 Dec (Joy) |
+| A(34,8,7) | 623 (Por) | **627** | 1175 | 19 orbits of a 33-cycle, 1 fixed position | 15 Dec, 20:35 | 15 Dec, 20:59 | in the table since 15 Dec |
+| A(35,8,7) | 682 (Por) | **693** | 1445 | 21 orbits of a 33-cycle, 2 fixed positions | 15 Dec, 21:08 | 15 Dec, 21:46 | in the table since 15 Dec |
+| A(34,10,8) | 181 (g) | **186** | 620 | 6 orbits of a 31-cycle, 3 fixed positions | 16 Dec, 01:57 | 18 Dec, 13:01 | in the table since 18 Dec |
+| A(38,10,8) | 293 (Pr) | **296** | 926 | 8 orbits of a 37-cycle, 1 fixed position | 16 Dec, 02:33 | 18 Dec, 13:01 | in the table since 18 Dec |
 | A(29,10,10) | 266 (g) | **270** | 1090 | 10 orbits of a 27-cycle, 2 fixed positions | 16 Dec, 02:37 | not sent | superseded before sending: 276 (She), seen 18 Dec |
-| A(34,14,14) | 132 (E) | **136** | none shown | 4 orbits of a 34-cycle | 16 Dec, 14:53 | 18 Dec, 13:01 | in the table on 18 Dec (Joy); superseded: 150 (Por), seen 19 Dec |
+| A(34,14,14) | 132 (E) | **136** | none shown | 4 orbits of a 34-cycle | 16 Dec, 14:53 | 18 Dec, 13:01 | in the table on 18 Dec; superseded: 150 (Por), seen 19 Dec |
 | A(35,14,14) | 164 (Bo) | **170** | none shown | 5 orbits of a 34-cycle, 1 fixed position | 16 Dec, 16:34 | not sent | superseded before sending: 184 (Por), seen 18 Dec; now 242 (Por), seen 19 Dec |
 
 "Seen" is the day we first read the larger value on the live page, not the day it was added there.
@@ -26,8 +26,8 @@ with the stated parameters. Status as read on the live table on 19 December 2026
 
 | paper | cells | pages | posted | status | files |
 |---|---|---|---|---|---|
-| A(34,8,7) ≥ 627 and A(35,8,7) ≥ 693: two constant-weight codes with a 33-cycle | A(34,8,7), A(35,8,7) | 8 | 15 Dec 2026 | in Brouwer's table since 15 Dec 2026 (label Joy) | [PDF](kelbo-2026-A34-35-8-7-records.pdf) · [`.tex`](kelbo-2026-A34-35-8-7-records.tex) · [`.bib`](kelbo-2026-A34-35-8-7-records.bib) |
-| Five constant-weight codes with one long cycle | A(34,10,8), A(38,10,8), A(29,10,10), A(34,14,14), A(35,14,14) | 8 | 16 Dec 2026; status updated 19 Dec 2026 | two in Brouwer's table since 18 Dec 2026 (label Joy); A(34,14,14) added 18 Dec, since superseded; the other two superseded before sending | [PDF](kelbo-2026-cw-records-d10-d14.pdf) · [`.tex`](kelbo-2026-cw-records-d10-d14.tex) · [`.bib`](kelbo-2026-cw-records-d10-d14.bib) |
+| A(34,8,7) ≥ 627 and A(35,8,7) ≥ 693: two constant-weight codes with a 33-cycle | A(34,8,7), A(35,8,7) | 8 | 15 Dec 2026 | in Brouwer's table since 15 Dec 2026 | [PDF](kelbo-2026-A34-35-8-7-records.pdf) · [`.tex`](kelbo-2026-A34-35-8-7-records.tex) · [`.bib`](kelbo-2026-A34-35-8-7-records.bib) |
+| Five constant-weight codes with one long cycle | A(34,10,8), A(38,10,8), A(29,10,10), A(34,14,14), A(35,14,14) | 9 | 16 Dec 2026; status updated 19 Dec 2026 | two in Brouwer's table since 18 Dec 2026 ; A(34,14,14) added 18 Dec, since superseded; the other two superseded before sending | [PDF](kelbo-2026-cw-records-d10-d14.pdf) · [`.tex`](kelbo-2026-cw-records-d10-d14.tex) · [`.bib`](kelbo-2026-cw-records-d10-d14.bib) |
 
 Not refereed; prepared with assistance from Claude (Anthropic).
 
