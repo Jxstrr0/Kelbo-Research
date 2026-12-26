@@ -12,10 +12,10 @@ The notes are **not refereed**, and the checks were done **with assistance from 
 
 | volume | problems | pages | posted | revised | files |
 |---|---|---|---|---|---|
-| 1 | 671, 836, 956, 1133, 1201 | 22 | 15 Dec 2026 | 15 Dec 2026 | [PDF](kelbo-2026-erdos-verifications.pdf) · [`.tex`](kelbo-2026-erdos-verifications.tex) · [`.bib`](kelbo-2026-erdos-verifications.bib) |
-| 2 | 252, 260, 306, 486, 634, 1016, 1095 | 24 | 15 Dec 2026 | 15 Dec 2026 | [PDF](kelbo-2026-erdos-verifications-vol2.pdf) · [`.tex`](kelbo-2026-erdos-verifications-vol2.tex) · [`.bib`](kelbo-2026-erdos-verifications-vol2.bib) |
-| 3 | 327, 521, 788, 809, 906 | 18 | 15 Dec 2026 | | [PDF](kelbo-2026-erdos-verifications-vol3.pdf) · [`.tex`](kelbo-2026-erdos-verifications-vol3.tex) · [`.bib`](kelbo-2026-erdos-verifications-vol3.bib) |
-| 4 | 786, 1002, 1039, 1040, 1070 | 21 | 15 Dec 2026 | | [PDF](kelbo-2026-erdos-verifications-vol4.pdf) · [`.tex`](kelbo-2026-erdos-verifications-vol4.tex) · [`.bib`](kelbo-2026-erdos-verifications-vol4.bib) |
+| 1 | 671, 836, 956, 1133, 1201 | 22 | 15 Dec 2026 | 22 Dec 2026 | [PDF](kelbo-2026-erdos-verifications.pdf) · [`.tex`](kelbo-2026-erdos-verifications.tex) · [`.bib`](kelbo-2026-erdos-verifications.bib) |
+| 2 | 252, 260, 306, 486, 634, 1016, 1095 | 24 | 15 Dec 2026 | 22 Dec 2026 | [PDF](kelbo-2026-erdos-verifications-vol2.pdf) · [`.tex`](kelbo-2026-erdos-verifications-vol2.tex) · [`.bib`](kelbo-2026-erdos-verifications-vol2.bib) |
+| 3 | 327, 521, 788, 809, 906 | 18 | 15 Dec 2026 | 22 Dec 2026 | [PDF](kelbo-2026-erdos-verifications-vol3.pdf) · [`.tex`](kelbo-2026-erdos-verifications-vol3.tex) · [`.bib`](kelbo-2026-erdos-verifications-vol3.bib) |
+| 4 | 786, 1002, 1039, 1040, 1070 | 21 | 15 Dec 2026 | 22 Dec 2026 | [PDF](kelbo-2026-erdos-verifications-vol4.pdf) · [`.tex`](kelbo-2026-erdos-verifications-vol4.tex) · [`.bib`](kelbo-2026-erdos-verifications-vol4.bib) |
 
 The verdicts for each problem are below. The papers sit at the top of this folder and keep these
 exact paths for good, because they are linked from elsewhere. The programs and Lean files we wrote
@@ -32,7 +32,7 @@ are in [`code/`](code/), and their outputs, build logs and hashes in [`data/`](d
 | 671 | correct: both questions answered yes |
 | 836 (ii) | correct: two edges meet in at least ⌊r/2⌋ vertices |
 | 956 | correct: h(n) ≥ (5/192) n^{4/3}, so h(n) = Θ(n^{4/3}) with Erdős–Pach (upper bound quoted, not re-checked; priority to Valtr 2005) |
-| 1133 | both proofs correct (Chojecki; Yang, with one quantifier typo) |
+| 1133 | both proofs correct (Chojecki; Yang) |
 | 1201 | correct, reading "density" as lower density |
 
 This note replaces the author's earlier note on Problem 1201 alone.
@@ -88,7 +88,18 @@ We built none of the Lean developments in this volume; their statements were aud
 
 ## Revisions
 
-- 15 December 2026: both notes revised to add our own rebuilds of the Lean proofs for Problem 836
+- 22 December 2026: all four notes revised after an audit. No verdict changed, and each note now
+  links to the public files in this folder.
+  - Volume 1: removes three typos we had reported that are not in the papers (two in Yang's paper
+    on Problem 1133, including the quantifier typo, and one in Chojecki's note on Problem 956).
+    It also updates the Lean status of Problem 1201: public Lean proofs by others exist, which we
+    have not built or audited.
+  - Volume 2: the link only.
+  - Volume 3: adds the earlier proposed solutions of Problem 906, which we did not check, and
+    corrects an author name in the references.
+  - Volume 4: removes a slip we had reported in the Problem 1039 paper (a missing overline) that is
+    not there, and corrects a note on which Formal Conjectures files exist.
+- 15 December 2026: volumes 1 and 2 revised to add our own rebuilds of the Lean proofs for Problem 836
   (volume 1, §4.7) and Problem 1016 (volume 2, §8.7). Both build with the standard axioms only and
   no `sorry`, and our own statement bridges follow from them. The verdicts are unchanged.
 
