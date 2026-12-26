@@ -45,12 +45,12 @@
 \newcommand{\contentslist}{\begingroup\small\setlength{\parskip}{0pt}%
   \renewcommand{\l@section}{\@dottedtocline{1}{0em}{2em}}\tableofcontents\endgroup}
 \makeatother
-
 \title{Constant-weight codes, volume 1:\\ codes credited in Brouwer's table}
 \author{Kelbo\\[0.2em]
   {\small Independent}\\
   {\small\href{mailto:support@longlight.games}{\texttt{support@longlight.games}}}\\[0.3em]
-  {\small\itshape 26 December 2026. Updated in place when a code is added or its standing changes.}\\
+  {\small\itshape 26 December 2026 (second version). Updated in place when a code is added or its standing
+changes.}\\
   {\small\itshape Not refereed; prepared with assistance from Claude (Anthropic), see \S\ref{sec:credits}.}}
 \date{}
 
@@ -59,35 +59,49 @@
 \thispagestyle{plain}
 
 \begin{summarybox}{Summary}
-\textbf{Result.} Five binary constant-weight codes, each larger than the best one listed in
-Brouwer's table~\cite{brouwer} when it was found, and each added to that table under our label:
+\textbf{Result.} Sixteen binary constant-weight codes, each larger than the best one listed in
+Brouwer's table~\cite{brouwer} when it was found, and each added to that table under our label. The first
+five, sent on 15 and 18 December 2026, are
 \begin{gather*}
   \A(34,8,7)\ge 627,\qquad \A(35,8,7)\ge 693,\\
   \A(34,10,8)\ge 186,\qquad \A(38,10,8)\ge 296,\qquad \A(34,14,14)\ge 136 .
 \end{gather*}
-The table had 623, 682, 181, 293 and 132 (\S\ref{sec:status}).
+The table had 623, 682, 181, 293 and 132 (\S\ref{sec:status}). The other eleven, sent on 26 December
+2026 (\S\ref{sec:letter}), are
+\begin{gather*}
+  \A(43,4,5)\ge 23640,\qquad \A(57,4,5)\ge 75745,\qquad \A(18,4,6)\ge 1264,\\
+  \A(38,8,7)\ge 1074,\qquad \A(42,8,7)\ge 1511,\qquad \A(43,8,7)\ge 1624,\\
+  \A(27,8,12)\ge 3518,\qquad \A(31,10,9)\ge 248,\qquad \A(30,10,13)\ge 972,\\
+  \A(40,12,8)\ge 86,\qquad \A(34,14,14)\ge 151 .
+\end{gather*}
 
-\textbf{Standing on 26 December 2026.} The first four are still the table's entries. The
-fifth was added on 18 December and has since been superseded by a 150-word code from another
-contributor. For $\A(34,10,8)$ and $\A(38,10,8)$, codes one word larger than ours have been public
-since 24 December and are not yet in the table (Table~\ref{tab:status}).
+\textbf{Standing on 26 December 2026.} Twelve of the sixteen are the table's entries. The 136-word code
+for $\A(34,14,14)$ was added on 18 December, was superseded by a 150-word code from another
+contributor, and has now been superseded again by our 151-word code. Our codes for $\A(18,4,6)$, $\A(42,8,7)$
+and $\A(43,8,7)$ were superseded within about an hour of being added, by codes with 1275, 1906 and 2250 words from
+R.~Portugal Porto (\S\ref{sec:letter}). For $\A(34,10,8)$ and $\A(38,10,8)$,
+codes one word larger than ours have been public since 24 December and are not yet in the table
+(Table~\ref{tab:status}).
 
-\textbf{Structure.} Each code is a union of full orbits of one cyclic permutation that turns 31 to
+\textbf{Structure.} Each of the first five codes is a union of full orbits of one cyclic permutation that
+turns 31 to
 37 of the positions and fixes the rest, so 4 to 21 base words determine it (\S\ref{sec:code},
-Appendix~\ref{app:base}).
+Appendix~\ref{app:base}). Of the codes sent on 26 December, nine lengthen an existing code by one position,
+one swaps a few words of an existing code for others and one is a new cyclic code (\S\ref{sec:letter}). The starting codes
+are credited in Table~\ref{tab:built}; all but one are other people's.
 
 \textbf{How it was checked.} Every pair of words was tested by two methods that must agree, by a
 separate brute-force script, and by checkers written afresh from the definition. Anyone can repeat
 the main check in a few seconds (\S\ref{sec:verify}, \S\ref{sec:reproduce}).
 
-\textbf{How it was found.} Tabu search on the base words under a prescribed cyclic group
-(\S\ref{sec:method}).
+\textbf{How it was found.} The first five: tabu search on the base words under a prescribed cyclic group
+(\S\ref{sec:method}). The others: \S\ref{sec:letter}.
 
 \textbf{Companion.} Volume~2~\cite{kelbovol2} holds our valid codes that did not earn a place in
 the table, and says who has the credit or the larger code.
 \end{summarybox}
 
-\contentslist
+\noindent\begin{minipage}{\textwidth}\contentslist\end{minipage}
 
 \section{Introduction}\label{sec:intro}
 
@@ -106,15 +120,16 @@ notes (\S\ref{sec:history}).
 
 \section{Where each code stands}\label{sec:status}
 
-Table~\ref{tab:status} gives, for each code, the entry it improved, the table's upper bound, when we
-found it, when we sent it to Brouwer, and what the table showed on 26 December 2026 (read at 15:12
-UTC; page last modified the same day, 11:51:43 GMT). All times are UTC. \emph{Superseded} means
-that the table now lists a larger code from another contributor; ours is still a valid code with
+Table~\ref{tab:status} gives, for each of the first five codes, the entry it improved, the table's upper
+bound, when we
+found it, when we sent it to Brouwer, and what the table showed on 26 December 2026 (read at 18:35
+UTC; page last modified the same day, 18:24:01 GMT). All times are UTC. \emph{Superseded} means
+that the table now lists a larger code; ours is still a valid code with
 the stated parameters.
 
 \begin{table}[ht]
 \centering
-\caption{The five codes and their standing on 26 December 2026 (dates in December 2026, UTC).}\label{tab:status}
+\caption{The first five codes and their standing on 26 December 2026 (dates in December 2026, UTC).}\label{tab:status}
 \small
 \begin{tabular}{@{}lrlrllp{0.27\textwidth}@{}}
 \toprule
@@ -124,7 +139,7 @@ $\A(34,8,7)$ & 627 & 623 (Por) & 1175 & 15th, 20:35 & 15th, 20:59 & in the table
 $\A(35,8,7)$ & 693 & 682 (Por) & 1445 & 15th, 21:08 & 15th, 21:46 & in the table since the 15th \\\addlinespace[0.25em]
 $\A(34,10,8)$ & 186 & 181 (g) & 620 & 16th, 01:57 & 18th, 13:01 & in the table since the 18th; 187 is public~\cite{krenzke} \\\addlinespace[0.25em]
 $\A(38,10,8)$ & 296 & 293 (Pr) & 926 & 16th, 02:33 & 18th, 13:01 & in the table since the 18th; 297 is public~\cite{krenzke} \\\addlinespace[0.25em]
-$\A(34,14,14)$ & 136 & 132 (E) & -- & 16th, 14:53 & 18th, 13:01 & added on the 18th; superseded by 150 (Por), seen on the 19th \\
+$\A(34,14,14)$ & 136 & 132 (E) & -- & 16th, 14:53 & 18th, 13:01 & added on the 18th; superseded by 150 (Por), seen on the 19th, and by our 151 on the 26th \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -153,7 +168,9 @@ close to its upper bound, so the true values are far from settled.
 
 \section{The codes}\label{sec:code}
 
-Number the positions from 0 at the left. For a cycle length $c\le n$ let
+This section and the next three are about the five codes of Table~\ref{tab:status};
+\S\ref{sec:letter} is about the eleven codes sent on 26 December. Number the positions from 0 at the left.
+For a cycle length $c\le n$ let
 \[
   \sigma_c = (0\ 1\ 2\ \cdots\ c-1),
   \qquad \sigma_c(i)=i+1 \bmod c \ \ (i\le c-1),
@@ -297,11 +314,174 @@ repeating with a new seed and more time.
 more orbit. The smallest penalties it reached were $\Phi=4$ (627 and 693) and $\Phi=10$ (186 and
 296). This is a failure of the search, not a bound.
 
+\section{The codes sent on 26 December 2026}\label{sec:letter}
+
+On 26 December 2026, at 15:21 UTC, we sent Brouwer eleven more codes in one letter. He added all
+eleven to the table the same day (page last modified 17:26:12 GMT), and at our reading at 17:43 UTC
+each was the table's entry for its cell. The next version of the page (18:24:01 GMT, read at 18:35 UTC) lists larger
+codes by R.~Portugal Porto for three of them; the other eight are still the entries.
+
+\begin{table}[!htp]
+\centering
+\caption{The eleven codes sent on 26 December 2026 and added to the table that day: the entry each replaced, the table's upper bound, and the standing at 18:35 UTC that day.}\label{tab:letter}
+\small
+\begin{tabular}{@{}lrlrl@{}}
+\toprule
+cell & ours & before & upper & standing \\
+\midrule
+$\A(43,4,5)$ & 23640 & 23478 (g) & -- & in the table \\
+$\A(57,4,5)$ & 75745 & 75729 (Piv) & -- & in the table \\
+$\A(18,4,6)$ & 1264 & 1260 (g) & -- & superseded by 1275 (Por) \\
+$\A(38,8,7)$ & 1074 & 1060 (Ban) & 1905 & in the table \\
+$\A(42,8,7)$ & 1511 & 1504 (Por) & 2952 & superseded by 1906 (Por) \\
+$\A(43,8,7)$ & 1624 & 1620 (Por) & 3526 & superseded by 2250 (Por) \\
+$\A(27,8,12)$ & 3518 & 3399 (Fra), then 3408 (Ban) & 10460 & in the table \\
+$\A(31,10,9)$ & 248 & 247 (Por) & 822 & in the table \\
+$\A(30,10,13)$ & 972 & 945 (Mea) & 6724 & in the table \\
+$\A(40,12,8)$ & 86 & 85 (g) & 110 & in the table \\
+$\A(34,14,14)$ & 151 & 150 (Por) & -- & in the table \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Notes to the table.} In the column ``before'', Por is R.~Portugal Porto, Ban is M.~Banat, Piv is
+D.~Piven, Mea is B.~Meadows and Fra is T.~Francony. The entry for $\A(27,8,12)$ rose from 3399 to 3408 on 26
+December, between our finding the code and sending it; the 3408-word code had been public on its author's
+page before that~\cite{banat}. For $\A(30,10,13)$ Eli Krenzke had published a 948-word code on 24
+December~\cite{krenzke}. Adding a 0 to every word of the code for $\A(40,12,8)$ also gives $\A(41,12,8)\ge
+86$; the table still showed 85 there at our reading.
+
+\paragraph{Upper bounds.} The table shows no upper bound for $\A(43,4,5)$, $\A(57,4,5)$ and $\A(18,4,6)$.
+The Johnson bound~\cite{johnson} gives 24{,}647, 79{,}002 and 1{,}428 in that order, so these codes have
+about 96, 96 and 89 per cent of it respectively. Krenzke~\cite{krenzke} has announced upper bounds that were
+not in the table on 26 December: 10{,}459 for $\A(27,8,12)$, 799 for $\A(31,10,9)$ and 6{,}656 for
+$\A(30,10,13)$. We have not checked them.
+
+\paragraph{Whose codes these start from.} Ten of these codes are built on another code, and the credit for
+the starting codes belongs to their authors (Table~\ref{tab:built}).
+The code for $\A(43,8,7)$ starts from our own 1511-word code for $\A(42,8,7)$; that code starts from Banat's
+for $\A(41,8,7)$, and 1376 of the 1624 words are still words of Banat's code with two zeros added.
+\v{S}imerda's 3108-word code was the table's entry for $\A(26,8,12)$ until 26 December, when a 3111-word
+code of Banat's replaced it.
+
+\begin{table}[!htp]
+\centering
+\caption{The starting code of each code, how many of its words were kept and dropped, and how many words are new.}\label{tab:built}
+\small
+\begin{tabular}{@{}lllrrr@{}}
+\toprule
+code & starting code & by & kept & dropped & new \\
+\midrule
+$\A(43,4,5)\ge 23640$ & $\A(42,4,5)\ge 21320$ & Smith and Montemanni~\cite{smithmontemanni} & 21320 & 0 & 2320 \\
+$\A(57,4,5)\ge 75745$ & $\A(56,4,5)\ge 70248$ & D.~Piven & 70248 & 0 & 5497 \\
+$\A(18,4,6)\ge 1264$ & $\A(17,4,6)\ge 858$ & R.~Portugal Porto & 858 & 0 & 406 \\
+$\A(38,8,7)\ge 1074$ & $\A(37,8,7)\ge 918$ & M.~Banat & 913 & 5 & 161 \\
+$\A(42,8,7)\ge 1511$ & $\A(41,8,7)\ge 1410$ & M.~Banat & 1394 & 16 & 117 \\
+$\A(43,8,7)\ge 1624$ & $\A(42,8,7)\ge 1511$ & ours, on Banat's & 1492 & 19 & 132 \\
+$\A(27,8,12)\ge 3518$ & $\A(26,8,12)\ge 3108$ & F.~\v{S}imerda & 3073 & 35 & 445 \\
+$\A(30,10,13)\ge 972$ & $\A(29,10,13)\ge 795$ & R.~Portugal Porto & 795 & 0 & 177 \\
+$\A(40,12,8)\ge 86$ & $\A(39,12,8)\ge 69$ & R.~Portugal Porto & 69 & 0 & 17 \\
+$\A(34,14,14)\ge 151$ & $\A(34,14,14)\ge 150$ & R.~Portugal Porto & 144 & 6 & 7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Lengthening.} Take a code $C$ for $\A(n-1,d,w)$ and add a 0 at the end of every word. A new word
+with a 1 in the last position has $w-1$ ones among the first $n-1$ positions. It is at distance at least $d$
+from every word of $C$ exactly when those $w-1$ positions share at most $w-d/2$ positions with each support in
+$C$, and two new words are at distance at least $d$ exactly when they share at most $w-d/2-1$ of the first
+$n-1$ positions. So the task is to list every set of $w-1$ positions that fits $C$ and to choose as many of
+them as possible that fit each other: a largest independent set in a graph. We chose them by iterated
+local search that adds a free word where it can, swaps one chosen word for two others, and now and then
+forces in a random word,
+after Andrade, Resende and Werneck~\cite{arw}. The idea of lengthening is not ours.
+For $\A(38,8,7)$, $\A(42,8,7)$, $\A(43,8,7)$ and $\A(27,8,12)$ we used a second form of the search, in which
+a new word may also push out one word of $C$; that is where the dropped words in Table~\ref{tab:built} come
+from.
+The runs, each on one core:
+\begin{center}
+\small
+\begin{tabular}{@{}lrlrr@{}}
+\toprule
+code & words that fit all of $C$ & search & seed & time limit \\
+\midrule
+$\A(43,4,5)\ge 23640$ & 5{,}330 & all of $C$ kept & 1 & 30 s \\
+$\A(57,4,5)\ge 75745$ & 16{,}050 & all of $C$ kept & 2 & 300 s \\
+$\A(18,4,6)\ge 1264$ & 1{,}040 & all of $C$ kept & 1 & 30 s \\
+$\A(38,8,7)\ge 1074$ & 743 & words of $C$ may leave & 1 & 120 s \\
+$\A(42,8,7)\ge 1511$ & 1{,}031 & words of $C$ may leave & 1 & 120 s \\
+$\A(43,8,7)\ge 1624$ & 1{,}892 & words of $C$ may leave & 1 & 300 s \\
+$\A(27,8,12)\ge 3518$ & 27{,}480 & words of $C$ may leave & 1 & 400 s \\
+$\A(30,10,13)\ge 972$ & 33{,}436 & all of $C$ kept & 1 & 30 s \\
+$\A(40,12,8)\ge 86$ & 19 & all of $C$ kept & 1 & 30 s \\
+\bottomrule
+\end{tabular}
+\end{center}
+The numbers of new words are what these runs found, not upper bounds. The one exception is $\A(40,12,8)$: a
+complete search over its 19 candidates shows that 17 is the most that can be added while all 69 starting
+words stay.
+
+\paragraph{Refilling.} The code for $\A(34,14,14)$ was found on 19 December 2026, before the others. It
+starts from
+Porto's 150-word code of the same length. The search takes out all the words with a 1 in one chosen
+position, looks by local search for a larger set of words that fits what is left, and goes on to the next
+position. In the end six words had left and seven had come in; Table~\ref{tab:swap} in
+Appendix~\ref{app:base} lists them. The other 144 words are Porto's, unchanged.
+
+\paragraph{A new cyclic code.} The code for $\A(31,10,9)$ is not built on another code. It is the union of 8
+orbits
+of 31 words under the cyclic shift of all 31 positions, and Table~\ref{tab:base248} in
+Appendix~\ref{app:base} lists its base
+words. Every position lies in 72 words, and the code covers $248\binom{9}{5}=31{,}248$ of the
+$\binom{31}{5}=169{,}911$ sets of five positions, each at most once. Among the maps $x\mapsto mx+a
+\pmod{31}$ only the
+31 shifts preserve it. We listed all $403{,}315$ orbits of 9-sets in which no two words share five positions,
+joined two orbits when their words are compatible, and searched that graph for a large clique by branch and
+bound.
+The search uses no random choices; it reached 8 orbits after 553 seconds on four cores. Tabu search
+on the same group had failed in 11 runs. Whether 9 orbits (279 words) are possible under this group is open:
+that search was stopped after 15 minutes.
+
+\paragraph{Checks.} Each code passed the following on 26 December 2026.
+\begin{itemize}
+\item \texttt{check\_cw.py}, the checker of \S\ref{sec:verify}: the stated number of distinct words, all of
+the stated weight, and no set of $w-d/2+1$ positions in two words. It also compared every pair of words
+directly, except in the $75{,}745$-word code: minimum distance exactly $d$.
+\item A separate short C program, which measures the distance of every pair ($2{,}868{,}614{,}640$ pairs in
+the largest code): minimum distance exactly $d$.
+\item A comparison with the files that the table's site now stores for these eleven codes: the same sets of
+words.
+\item The clean-room checker in a separate repository, written from the definition alone (the largest lists
+in overlapping pieces that together cover every pair): accepted, and every damaged copy rejected.
+\item A comparison with the starting codes, as stored on the table's site: the counts in
+Table~\ref{tab:built} are exact.
+\item A rebuild of the code for $\A(31,10,9)$ from its base words: the same 248 words.
+\end{itemize}
+
+\paragraph{Hashes.} The word lists, one word per line, have the SHA-256 hashes
+\begin{center}
+\small
+\begin{tabular}{@{}l>{\ttfamily}l@{}}
+\texttt{43\_4\_5\_23640.txt} & ac5ea50c83d89548c4f1f1adf7f18cfe69c92d709ae92163fd91b809214df773 \\
+\texttt{57\_4\_5\_75745.txt} & 23abbf8f41e6ac28311c78b130882835ae1221dee7cc45594d2d9ce67668b32d \\
+\texttt{18\_4\_6\_1264.txt} & d34893708e898bed5905020d3bee83384351abbf36d226d639a8efa9faa2c84b \\
+\texttt{38\_8\_7\_1074.txt} & a80bcf9ed0a42e943e2225026525f85cd7c219a0bc573559967ac7e7ea9a3f90 \\
+\texttt{42\_8\_7\_1511.txt} & cd918e6fbf07d92995229903e568f1c8f8499a4224f01803d232e4fd42fa20f2 \\
+\texttt{43\_8\_7\_1624.txt} & 9219dd7532815895b61785dde11c070d7dfa73ef0a2703d81e31f937aeb551ab \\
+\texttt{27\_8\_12\_3518.txt} & 5f627f915a27ecbaa1d0094e266b5af5a9e290cecf321d5a7ea0d1cfad568d75 \\
+\texttt{31\_10\_9\_248.txt} & 86cdfa657dcab7dda9d2266ce43847eee69c97b11be04e6ea96b3489e8c13501 \\
+\texttt{30\_10\_13\_972.txt} & a63321ff11b53adbfd0cf7519d7d1bd5b08a545ad3ea4033a10a8ce8b94b5637 \\
+\texttt{40\_12\_8\_86.txt} & cab1c072fd8bde8ac217dbc520c1e74483ad5aad7c78215ae2270519d3cf7d5e \\
+\texttt{34\_14\_14\_151.txt} & 2a435ac8a0c877a439fb1e92e2506ca99d97a5b3dbf0046541a597169e469a22 \\
+\end{tabular}
+\end{center}
+In the list of a lengthened code the words of the starting code come first and the new words last.
+
 \section{Relation to prior work}\label{sec:prior}
 
 \begin{itemize}
-\item \textbf{The previous entries.} We did not use the codes behind 623, 682, 181, 293 or 132: all
-five new codes were found from random starts.
+\item \textbf{The previous entries.} We did not use the codes behind 623, 682, 181, 293 or 132: those
+five codes were found from random starts.
 \item \textbf{Tabu search for constant-weight codes.} Rosin~\cite{rosin} reported the bit-swap
 tabu search that our search follows, and Echols~\cite{echols} used a seeded form of it to find many
 new codes, among them the previous entry for $\A(34,14,14)$.
@@ -309,6 +489,10 @@ new codes, among them the previous entry for $\A(34,14,14)$.
 orbit representatives, and Dzoba~\cite{dzoba} found new codes by orbit-based searches under
 prescribed automorphism groups. Our codes use the same principle. Prescribing automorphisms is a
 long-standing technique in the construction of designs and codes.
+\item \textbf{Lengthening.} Building a code from a shorter one is an old idea, and others use it for this
+table. Of the $75{,}729$ words in Piven's own code for $\A(57,4,5)$, the entry before ours, $69{,}854$ are
+words of the same 56-position code with a 0 added. Of the 1620 words in the previous entry for $\A(43,8,7)$,
+1191 come in the same way from the previous entry for $\A(42,8,7)$.
 \end{itemize}
 
 \section{Limitations}\label{sec:limits}
@@ -321,6 +505,8 @@ orbits these groups allow.
 We know of no person outside this work who has run them.
 \item \textbf{The table moves fast.} Many people sent codes to the table in December 2026. The
 standings here are as read on 26 December 2026; readers should check the live page.
+\item \textbf{Built on other people's codes.} The codes of Table~\ref{tab:built} would not exist without
+their starting codes. We tried one starting code in each case, so a better choice may well give more.
 \end{enumerate}
 
 \section{Reproducing the result}\label{sec:reproduce}
@@ -349,6 +535,31 @@ sha256sum 34_8_7_627.txt 35_8_7_693.txt data/34_10_8_186.txt \
 then \texttt{ALL PASS}; it exits with status 0 only if every file passes. The rebuild script prints
 \texttt{SAME} for each code. The hashes should match \S\ref{sec:rebuild}.
 
+For the eleven codes of \S\ref{sec:letter}, whose files are all in \texttt{data/}:
+
+\begin{center}
+\begin{minipage}{0.92\textwidth}
+\small
+\begin{verbatim}
+python3 -I check_cw.py --method both data/18_4_6_1264.txt \
+    data/38_8_7_1074.txt data/42_8_7_1511.txt data/43_8_7_1624.txt \
+    data/27_8_12_3518.txt data/31_10_9_248.txt data/30_10_13_972.txt \
+    data/40_12_8_86.txt data/34_14_14_151.txt
+python3 -I check_cw.py --method subsets data/43_4_5_23640.txt \
+    data/57_4_5_75745.txt
+python3 -I expand_cycle.py data/31_10_9_248.cycle.txt \
+    data/31_10_9_248.txt
+sha256sum data/43_4_5_23640.txt data/57_4_5_75745.txt \
+    data/18_4_6_1264.txt data/38_8_7_1074.txt data/42_8_7_1511.txt \
+    data/43_8_7_1624.txt data/27_8_12_3518.txt data/31_10_9_248.txt \
+    data/30_10_13_972.txt data/40_12_8_86.txt data/34_14_14_151.txt
+\end{verbatim}
+\end{minipage}
+\end{center}
+
+\noindent The method ``subsets'' is used for the largest codes because comparing every pair there is slow in
+Python.
+
 \section{History of this volume}\label{sec:history}
 
 \begin{itemize}
@@ -358,23 +569,29 @@ with a 33-cycle'' (15 December 2026) and ``Five constant-weight codes with one l
 December 2026). The words, hashes and dates of the codes are unchanged. The two codes of the second
 note that were never sent, $\A(29,10,10)\ge 270$ and $\A(35,14,14)\ge 170$, are now in
 volume~2~\cite{kelbovol2}.
+\item \textbf{26 December 2026, second version.} Added eleven codes: $\A(43,4,5)\ge 23640$, $\A(57,4,5)\ge
+75745$, $\A(18,4,6)\ge 1264$, $\A(38,8,7)\ge 1074$, $\A(42,8,7)\ge 1511$, $\A(43,8,7)\ge 1624$,
+$\A(27,8,12)\ge 3518$, $\A(31,10,9)\ge 248$, $\A(30,10,13)\ge 972$, $\A(40,12,8)\ge 86$ and $\A(34,14,14)\ge
+151$, sent on 26 December 2026 (\S\ref{sec:letter}). The five codes of the first version are unchanged;
+their standings were read again at 18:35 UTC. Three of the eleven had been superseded by then.
 \end{itemize}
 
 \section{Credits, AI use and availability}\label{sec:credits}
 
 \paragraph{Credits.} Andries Brouwer maintains the table~\cite{brouwer} and added each of these codes
-on the day it was sent. R.~Portugal Porto, S.~Premkrishna and W.~Echols supplied previous entries,
-and R.~Portugal Porto has since improved $\A(34,14,14)$. The search strategy is Christopher
+on the day it was sent. R.~Portugal Porto, S.~Premkrishna, W.~Echols, M.~Banat, D.~Piven, B.~Meadows and
+T.~Francony supplied previous entries. The search strategy is Christopher
 Rosin's~\cite{rosin}, as used by William Echols~\cite{echols}, whose published certificates served to
 test our checker. Rosin's and Echols' programs carry the MIT licence; none of their code is used
-here.
+here. Ten codes of \S\ref{sec:letter} start from codes by Derek Smith and Roberto Montemanni, Denys Piven,
+Rafael Portugal Porto, Mus'ab Banat and Filip \v{S}imerda.
 
-\paragraph{AI use.} The search program, the checkers, the runs and the first draft of this paper were
+\paragraph{AI use.} The search programs, the checkers, the runs and the first draft of this paper were
 produced with assistance from Claude (Anthropic), under the author's direction. I have reviewed the
 result.
 
 \paragraph{Availability.} The word lists, base words, checker and rebuild script are in the
-repository folder named in \S\ref{sec:reproduce}. The search program and its logs are available from
+repository folder named in \S\ref{sec:reproduce}. The search programs and their logs are available from
 the author on request, at \href{mailto:support@longlight.games}{\texttt{support@longlight.games}}.
 
 \bibliographystyle{plain}
@@ -501,6 +718,52 @@ place, gives its orbit of $c$ words (\S\ref{sec:rebuild}).
  2 & \texttt{1111001000000000110110100110001010} & $\{0, 1, 2, 3, 6, 16, 17, 19, 20, 22, 25, 26, 30, 32\}$ & -- \\
  3 & \texttt{1111000111000110001000100010011000} & $\{0, 1, 2, 3, 7, 8, 9, 13, 14, 18, 22, 26, 29, 30\}$ & -- \\
  4 & \texttt{1110111010010010001010000100010010} & $\{0, 1, 2, 4, 5, 6, 8, 11, 14, 18, 20, 25, 29, 32\}$ & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htp]
+\centering
+\caption{The 8 base words of the code for $\A(31,10,9)\ge 248$ (file \texttt{31\_10\_9\_248.cycle.txt}); the cycle has length 31.}\label{tab:base248}
+\small
+\begin{tabular}{@{}r l l@{}}
+\toprule
+\# & word & support \\
+\midrule
+ 1 & \texttt{1110101100110100000000000000000} & $\{0, 1, 2, 4, 6, 7, 10, 11, 13\}$ \\
+ 2 & \texttt{1001001000100101000100010100000} & $\{0, 3, 6, 10, 13, 15, 19, 23, 25\}$ \\
+ 3 & \texttt{1011000001010001010000100100000} & $\{0, 2, 3, 9, 11, 15, 17, 22, 25\}$ \\
+ 4 & \texttt{1100100011100000010010001000000} & $\{0, 1, 4, 8, 9, 10, 17, 20, 24\}$ \\
+ 5 & \texttt{1100110001000010000101010000000} & $\{0, 1, 4, 5, 9, 14, 19, 21, 23\}$ \\
+ 6 & \texttt{1100000100011000011100010000000} & $\{0, 1, 7, 11, 12, 17, 18, 19, 23\}$ \\
+ 7 & \texttt{1010010100001101000100100000000} & $\{0, 2, 5, 7, 12, 13, 15, 19, 22\}$ \\
+ 8 & \texttt{1011011010000000011100000000000} & $\{0, 2, 3, 5, 6, 8, 17, 18, 19\}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htp]
+\centering
+\caption{From R.~Portugal Porto's 150-word code for $\A(34,14,14)$ to ours with 151 words: six words out, seven in.}\label{tab:swap}
+\small
+\begin{tabular}{@{}l l@{}}
+\toprule
+ & word \\
+\midrule
+out & \texttt{0000001000110100100001011101110110} \\
+ & \texttt{0001111000001101001001011011010000} \\
+ & \texttt{0110101100000100010100000111001101} \\
+ & \texttt{1001101001100001000011110001000110} \\
+ & \texttt{1001101010010100101001000110001010} \\
+ & \texttt{1011001000000001001111000101011001} \\
+\addlinespace[0.3em]
+in & \texttt{0100111101100100100001011100100000} \\
+ & \texttt{0101101010000111010101001010100000} \\
+ & \texttt{0110101111000000110100100110000001} \\
+ & \texttt{0111001010000110101110000101001000} \\
+ & \texttt{1001011001100001100110000101100100} \\
+ & \texttt{1001101001010000001001100111000110} \\
+ & \texttt{1001101010100101100011010000001010} \\
 \bottomrule
 \end{tabular}
 \end{table}
