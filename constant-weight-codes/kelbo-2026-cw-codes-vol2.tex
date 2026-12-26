@@ -1,0 +1,478 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\hypersetup{
+  pdftitle={Constant-weight codes, volume 2: valid codes without the credit},
+  pdfauthor={Kelbo},
+  pdfsubject={Binary constant-weight codes},
+  pdfkeywords={constant-weight codes, A(n,d,w), tabu search, cyclic symmetry, packings},
+  pdfcreator={LaTeX with hyperref}
+}
+
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0.2em}
+\setlist{itemsep=0.25em,topsep=0.3em}
+
+\newtcolorbox{summarybox}[1]{enhanced,breakable,colback=white,colframe=black!75,
+  coltitle=white,fonttitle=\bfseries,title={#1},boxrule=0.6pt,arc=1.5mm,
+  left=2.5mm,right=2.5mm,top=1.5mm,bottom=1.5mm}
+
+\newcommand{\A}{\mathrm{A}}
+
+% Put float-only pages at the top of the page, not in the middle.
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{9pt}
+\setlength{\belowcaptionskip}{3pt}
+\setlength{\abovecaptionskip}{4pt}
+\makeatother
+
+% A compact contents list that fits under the summary on page 1.
+\makeatletter
+\newcommand{\contentslist}{\begingroup\small\setlength{\parskip}{0pt}%
+  \renewcommand{\l@section}{\@dottedtocline{1}{0em}{2em}}\tableofcontents\endgroup}
+\makeatother
+
+\title{Constant-weight codes, volume 2:\\ valid codes without the credit}
+\author{Kelbo\\[0.2em]
+  {\small Independent}\\
+  {\small\href{mailto:support@longlight.games}{\texttt{support@longlight.games}}}\\[0.3em]
+  {\small\itshape 26 December 2026. Updated in place when a code is added or its standing changes.}\\
+  {\small\itshape Not refereed; prepared with assistance from Claude (Anthropic), see \S\ref{sec:credits}.}}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{summarybox}{Summary}
+\textbf{What this is.} Five binary constant-weight codes that we found and checked, and that are
+valid, but that hold no place in Brouwer's table~\cite{brouwer} under our label:
+\begin{gather*}
+  \A(31,6,5)\ge 377,\qquad \A(24,10,10)\ge 77,\qquad \A(29,10,10)\ge 270,\\
+  \A(35,14,14)\ge 170,\qquad \A(58,6,5)\ge 2842 .
+\end{gather*}
+\textbf{None of them is a record, and we claim no credit for the bounds.}
+
+\textbf{Who has the credit.} The table credits 377 to D.~Piven, and it credited 77 to J.~Sherwood
+before a 78-word code replaced it. For $\A(29,10,10)$ and $\A(35,14,14)$ the table
+listed larger codes from others before we could send ours. The 2842-word code was published by E.~Krenzke~\cite{krenzke} two days before we
+found it (\S\ref{sec:status}).
+
+\textbf{Why write them down.} Each code beat the table's entry on the day we found it, and others
+may want to compare our method with theirs. Writing the codes up with their dates also keeps our
+own record straight.
+
+\textbf{Structure.} Each code is a union of full orbits of a small group acting on the positions,
+so 5 to 13 base words determine it (\S\ref{sec:code}, Appendix~\ref{app:base}).
+
+\textbf{How it was checked.} Every pair of words was tested by two methods that must agree, and by
+checkers written afresh from the definition. Anyone can repeat the main check in under a minute
+(\S\ref{sec:verify}, \S\ref{sec:reproduce}).
+
+\textbf{Companion.} Volume~1~\cite{kelbovol1} holds our codes that Brouwer added to the table.
+\end{summarybox}
+
+\contentslist
+
+\section{Introduction}\label{sec:intro}
+
+$\A(n,d,w)$ is the largest number of binary words of length $n$ and weight $w$ with pairwise
+Hamming distance at least $d$. Brouwer maintains the standard table of lower and upper bounds for
+$n\le 64$~\cite{brouwer}; a new lower bound is shown by an explicit code.
+
+For two words $a,b$ of weight $w$ the distance is $2\,(w-|\operatorname{supp}a\cap\operatorname{supp}b|)$,
+so distance at least $d$ means that two supports share at most $w-d/2$ positions. Equivalently,
+every set of $t=w-d/2+1$ positions lies in at most one support. Here $t=3$ for $\A(31,6,5)$ and
+$\A(58,6,5)$, $t=6$ for $\A(24,10,10)$ and $\A(29,10,10)$, and $t=8$ for $\A(35,14,14)$.
+
+Many people work on this table at once, and a code can be matched or beaten within a day. This
+volume gathers five of our codes to which that happened. It replaces two earlier notes and part of a third
+(\S\ref{sec:history}).
+
+\section{Who has the credit}\label{sec:status}
+
+Table~\ref{tab:status} gives the entry each code improved, when we found it, when we sent it to
+Brouwer, and what the table showed on 26 December 2026 (read at 15:12 UTC; page last modified the
+same day, 11:51:43 GMT). All times are UTC.
+
+\begin{table}[ht]
+\centering
+\caption{The five codes and who holds each cell on 26 December 2026 (dates in December 2026, UTC).}\label{tab:status}
+\small
+\begin{tabular}{@{}lrlllp{0.36\textwidth}@{}}
+\toprule
+cell & ours & before & found & sent & the cell now \\
+\midrule
+$\A(31,6,5)$ & 377 & 372 (c) & 13th, 01:52 & 13th, 02:22 & 377, credited to D.~Piven (Piv); a 382-word code is public~\cite{krenzke} \\\addlinespace[0.3em]
+$\A(24,10,10)$ & 77 & 76 (Mea) & 13th, 02:23 & 13th, 05:34 & 78, credited to R.~Portugal Porto (Por); 77 had been credited to J.~Sherwood (She) \\\addlinespace[0.3em]
+$\A(29,10,10)$ & 270 & 266 (g) & 16th, 02:37 & not sent & 276, credited to J.~Sherwood (She); listed when we checked on the 18th \\\addlinespace[0.3em]
+$\A(35,14,14)$ & 170 & 164 (Bo) & 16th, 16:34 & not sent & 242, credited to R.~Portugal Porto (Por); 184 was listed when we checked on the 18th \\\addlinespace[0.3em]
+$\A(58,6,5)$ & 2842 & 2736 (Can) & 26th, 03:13 & not sent & 2736 in the table; the same 2842 words were made public by E.~Krenzke on the 24th~\cite{krenzke} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{$\A(31,6,5)$ and $\A(24,10,10)$: the same size, credited to others.} We sent each code by
+email on 13 December 2026. Others sent codes of the same sizes at about the same time. When we read the
+table on 15 December it listed 377 with a credit to Denys Piven, whose emails it dates 10 and 13
+December, and 77 with a credit to James Sherwood. Those credits stand. The table's codes are not ours
+in another order: their pairwise distances are distributed differently (\S\ref{sec:code}).
+
+\paragraph{$\A(29,10,10)$ and $\A(35,14,14)$: beaten before we could send them.} We held these two
+to send together with other codes in one letter on 18 December. When we re-read the table that day it already listed 276 and 184, so
+we left them out.
+
+\paragraph{$\A(58,6,5)$: found again two days later.} Eli Krenzke published a 2842-word code, among
+164 new codes from an experiment with AI agents, on 24 December 2026~\cite{krenzke}. Our search
+reached 2842 words on 26 December without using that work. When we then looked for earlier claims
+we found that file and compared the two: they are the same 2842 words. The credit for the code,
+and for the group it comes from, is Krenzke's. We keep it here as an independent confirmation; no larger
+code is invariant under this group (\S\ref{sec:method}).
+
+\paragraph{Labels.} In the table's legend, c stands for a cyclic code and g for a code with a
+specified group of automorphisms. The labels Mea, Bo and Can name the contributors of the earlier
+entries: B.~Meadows, J.~Boisclair and A.~Canli~\cite{brouwer}.
+
+\paragraph{Upper bounds.} The table's upper bounds are 415, 170, 1090 and 2969 for the first, second,
+third and fifth cells. The bounds 415 and 2969 equal the Johnson bound~\cite{johnson}; the bound 170
+is due to Kang, Kim and Toan~\cite{kkt}. The cell $\A(35,14,14)$ lies in the part of the table that
+shows lower bounds only. Krenzke~\cite{krenzke} has announced new upper bounds that are not in
+the table: 168 for $\A(24,10,10)$, 1064 for $\A(29,10,10)$ and 804 for $\A(35,14,14)$. We have not
+checked them.
+
+\section{The codes}\label{sec:code}
+
+Number the positions from 0 at the left. The first four codes are each invariant under one
+permutation $\sigma$, which turns one or two cycles of consecutive positions by one step and
+fixes the rest. Each is a union of full orbits of $\langle\sigma\rangle$:
+\begin{center}
+\small
+\begin{tabular}{@{}lllp{0.40\textwidth}@{}}
+\toprule
+code & cycles & orbits & base words \\
+\midrule
+$\A(31,6,5)\ge 377$ & $29+1+1$ & $13\times 29$ & 9 inside the cycle; 2 through 29; 2 through 30 \\
+$\A(24,10,10)\ge 77$ & $11+11+1+1$ & $7\times 11$ & 2 inside the cycles; 2 through 22 only; 2 through 23 only; 1 through both \\
+$\A(29,10,10)\ge 270$ & $27+1+1$ & $10\times 27$ & 4 inside; 3 through 27 only; 2 through 28 only; 1 through both \\
+$\A(35,14,14)\ge 170$ & $34+1$ & $5\times 34$ & 3 inside; 2 through 34 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The base words are listed in Tables~\ref{tab:base377}--\ref{tab:base170} of Appendix~\ref{app:base}.
+For $\A(24,10,10)$ the two 11-cycles, on positions $0,\dots,10$ and $11,\dots,21$, turn together.
+
+\paragraph{The code for $\A(58,6,5)$.} Its positions are the residues modulo 58, and it is invariant
+under $x\mapsto x+1$ and $x\mapsto 7x$. Since 7 has order 7 modulo 58, the two maps generate a group
+of order $58\cdot 7=406$. The code is the union of 7 orbits of 406 words each, those of
+\begin{gather*}
+\{0,1,2,46,52\},\quad \{0,1,3,7,10\},\quad \{0,1,4,22,23\},\quad \{0,1,11,20,50\},\\
+\{0,1,19,21,47\},\quad \{0,1,27,31,55\},\quad \{0,1,29,48,56\}.
+\end{gather*}
+Under the 58-cycle alone it is 49 orbits, and its base-word file lists 49 words.
+
+\paragraph{Counts.} The number of words through a position is the same all along the cycles:
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.25}%
+\begin{tabular}{@{}llll@{}}
+\toprule
+code & words per & words per & sets of $t$ positions covered \\
+ & cycle position & fixed position & (each at most once) \\
+\midrule
+$\A(31,6,5)\ge 377$ & 61 & 58, 58 & $377\binom{5}{3}=3{,}770$ of $\binom{31}{3}=4{,}495$ \\
+$\A(24,10,10)\ge 77$ & 32 & 33, 33 & $77\binom{10}{6}=16{,}170$ of $\binom{24}{6}=134{,}596$ \\
+$\A(29,10,10)\ge 270$ & 93 & 108, 81 & $270\binom{10}{6}=56{,}700$ of $\binom{29}{6}=475{,}020$ \\
+$\A(35,14,14)\ge 170$ & 68 & 68 & $170\binom{14}{8}=510{,}510$ of $\binom{35}{8}=23{,}535{,}820$ \\
+$\A(58,6,5)\ge 2842$ & 245 & -- & $2842\binom{5}{3}=28{,}420$ of $\binom{58}{3}=30{,}856$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+In each row the position counts add up to $M\cdot w$, where $M$ is the number of words; for example
+$29\cdot 61+2\cdot 58=1{,}885=377\cdot 5$.
+
+\paragraph{Different codes of the same size.} Permuting the positions of a code does not change how
+many pairs of words lie at each distance. For $\A(31,6,5)$ our code has $13{,}543$, $29{,}290$ and
+$28{,}043$ pairs at distances 6, 8 and 10, while the table's 377-word code has $13{,}597$, $29{,}193$
+and $28{,}086$. For $\A(24,10,10)$ ours has $1{,}386$ pairs at the minimum distance 10, and the 77-word
+code still stored on the table's site has $1{,}375$. So in both cells the two codes are inequivalent.
+
+\paragraph{Symmetry.} For the three codes with one long cycle, of length $c$, we tested the maps
+$x\mapsto mx+a \pmod c$ with $\gcd(m,c)=1$, combined with any permutation of the fixed positions; only
+the $c$ translations preserve the code. For the 77-word code we tested the maps that act as
+$i\mapsto mi+a$ and $i\mapsto mi+b$ on the two cycles, with the cycles kept or swapped and the fixed
+points kept or swapped; only the 11 powers of $\sigma$ preserve it. For the 2842-word code the maps
+$x\mapsto mx+a \pmod{58}$ that preserve it are exactly the 406 of its group. We have not computed the
+full automorphism groups.
+
+\section{Rebuilding the codes}\label{sec:rebuild}
+
+Each code is the set of all images of its base words under the powers of $\sigma$, where for
+$\A(58,6,5)$ we take $\sigma$ to be $x\mapsto x+1$ and the 49 base words in its file: rotate each cycle by
+the same number of steps and leave the fixed positions in place. In the table's file format the
+base words follow a header line naming the cycle lengths, such as \verb|$EXEC cycle 11 11 1 1|. The
+expanded codes, one word per line, have the SHA-256 hashes
+\begin{center}
+\small
+\begin{tabular}{@{}l>{\ttfamily}l@{}}
+\texttt{31\_6\_5\_377.txt} & 987f155b0bbd2d9bd6ec8e0b48690b97f23ab2a2b86f47d2dd47f84be640b23d \\
+\texttt{24\_10\_10\_77.txt} & 139c625c92ba43fc1e44a302cc21de381a90dd12568a75587357481709e2fb56 \\
+\texttt{29\_10\_10\_270.txt} & ed418115ae8558f64684b5660f43abf78d1e79e22e9b57f8571e00be78d5f8b4 \\
+\texttt{35\_14\_14\_170.txt} & 7ec1c4b923377d3bef50874ccc4a172341a30b74b204046ddfb7ac6d23a9268d \\
+\texttt{58\_6\_5\_2842.txt} & 9fd815d01039c1d2ee7b18e3fc71d53b4546eabf0dda49fdb64aeabb2be22d6f \\
+\end{tabular}
+\end{center}
+
+\section{Verification}\label{sec:verify}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.55\textwidth}p{0.39\textwidth}@{}}
+\toprule
+check & result \\
+\midrule
+Independent checker \texttt{check\_cw.py} (written from the definition, sharing no code with the
+searches), method ``pairs'': Hamming distance of every pair ($70{,}876$, $2{,}926$, $36{,}315$,
+$14{,}365$ and $4{,}037{,}061$ pairs) &
+pass for all five: the stated number of distinct words, all of the stated weight, minimum distance
+exactly $d$ \\\addlinespace[0.35em]
+Same checker, method ``subsets'': no set of $t$ positions lies in two words &
+pass; the two methods agree \\\addlinespace[0.35em]
+The checker itself, on the 126 published certificates of Echols~\cite{echols} and on damaged copies
+of code files &
+all 126 certificates pass; every damaged copy fails \\\addlinespace[0.35em]
+Rebuild from the base words (\texttt{expand\_cycle.py}) &
+the images of the base words are exactly the words of each file, with no two images
+equal \\\addlinespace[0.35em]
+A further checker written from the definition alone for this volume (26 December 2026) &
+pass for all five, with the counts and hashes printed here; all twenty damaged copies
+rejected \\\addlinespace[0.35em]
+Comparison of our 2842 words with Krenzke's file~\cite{krenzke} &
+the two sets of words are equal \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Rigour.} Every check of a code is exact integer arithmetic on a finite list. Nothing
+depends on the search: each bound stands or falls with its list of words alone.
+
+\section{How the codes were found}\label{sec:method}
+
+\paragraph{Four codes by orbit-level tabu search.} Fix a permutation group $G$ on the positions. The
+search looks for a union of $k$ regular orbits of $G$, and its state is the $k$ orbit representatives.
+A penalty $\Phi$ sums, over conflicting pairs of words, the number of shared positions minus $t-1$
+(scaled by $2/|G|$); it is zero exactly when the code has minimum distance at least $d$. A move swaps
+a 1 and a 0 in one representative, which moves a whole orbit at once. The search follows the bit-swap tabu
+search of Rosin~\cite{rosin}, as used by Echols~\cite{echols}, in our own implementation. Volume~1
+describes it in full~\cite{kelbovol1}. Each code came from a random start on one core, as a rerun of
+a group whose first run had stopped one orbit pair short ($\Phi=2$):
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+code & seed & time limit & found after \\
+\midrule
+$\A(31,6,5)\ge 377$ & 2 & 60 s & 6.6 s \\
+$\A(24,10,10)\ge 77$ & 2 & 60 s & 33.8 s \\
+$\A(29,10,10)\ge 270$ & 22 & 240 s & 3.5 s \\
+$\A(35,14,14)\ge 170$ & 21 & 240 s & 114 s \\
+\bottomrule
+\end{tabular}
+\end{center}
+For $\A(35,14,14)$ an earlier run under a 33-cycle had given 165 words; the 170-word code replaced it
+the same day.
+
+\paragraph{One code by complete search.} For $\A(58,6,5)$ we listed every orbit of the group of order
+406 on 5-sets in which no two words share three positions, joined two orbits when their words are
+compatible, and searched that graph for the heaviest clique. The search is deterministic. It reached
+2842 words after 0.8 seconds and finished after 7.0 seconds without finding more. A short argument
+confirms that this is the most the group allows: every orbit of 5-sets has 406 words, and
+$8\cdot 406=3248$ is above the Johnson bound 2969. That is a statement about one group, not a
+bound on $\A(58,6,5)$. Krenzke's description of the search~\cite{krenzke} uses the same group and the
+same idea.
+
+\section{Relation to prior work}\label{sec:prior}
+
+Prescribing a group and searching over its orbits is a long-standing technique in the construction of
+designs and codes. For this table, Iskandar~\cite{iskandar} gave improved codes specified by cyclic
+orbit representatives, and Dzoba~\cite{dzoba} found codes by orbit-based searches under prescribed
+groups. We did not use the codes behind the earlier entries: all five of ours were found from
+scratch. The table's earlier code for $\A(31,6,5)$ was 12 orbits of the full 31-cycle; ours gives up the
+full cycle for a 29-cycle with two fixed points, and gains a 13th orbit of 29 words.
+
+\section{Limitations}\label{sec:limits}
+
+\begin{enumerate}
+\item \textbf{No records here.} Larger codes are known for four of the five cells, and the fifth code
+was published first by someone else.
+\item \textbf{No structural explanation.} Four codes were found by heuristic search, and we do not know
+how many orbits their groups allow.
+\item \textbf{Independence.} All the checkers were written with assistance from Claude (Anthropic). We
+know of no person outside this work who has run them.
+\item \textbf{The table moves fast.} The standings are as read on 26 December 2026; readers should check
+the live page. We have not checked the larger codes of others that we cite.
+\end{enumerate}
+
+\section{Reproducing the result}\label{sec:reproduce}
+
+The folder \texttt{constant-weight-codes/} of the repository
+\url{https://github.com/Jxstrr0/Kelbo-Research} holds the checker and the rebuild script at its top,
+and the ten files of these codes in its subfolder \texttt{data/}. Both scripts need only Python~3.10 or
+later. From that folder:
+
+\begin{center}
+\begin{minipage}{0.92\textwidth}
+\small
+\begin{verbatim}
+python3 -I check_cw.py --method both data/31_6_5_377.txt \
+    data/24_10_10_77.txt data/29_10_10_270.txt \
+    data/35_14_14_170.txt data/58_6_5_2842.txt
+for c in 31_6_5_377 24_10_10_77 29_10_10_270 35_14_14_170 58_6_5_2842
+do python3 -I expand_cycle.py data/$c.cycle.txt data/$c.txt; done
+cd data && sha256sum 31_6_5_377.txt 24_10_10_77.txt \
+    29_10_10_270.txt 35_14_14_170.txt 58_6_5_2842.txt
+\end{verbatim}
+\end{minipage}
+\end{center}
+
+\noindent The checker reads $n,d,w,M$ from each file name and prints one \texttt{PASS} line per file,
+then \texttt{ALL PASS}; it exits with status 0 only if every file passes. The rebuild script prints
+\texttt{SAME} for each code. The hashes should match \S\ref{sec:rebuild}.
+
+\section{History of this volume}\label{sec:history}
+
+\begin{itemize}
+\item \textbf{26 December 2026.} First version. It replaces the notes ``$\A(31,6,5)\ge 377$: a
+constant-weight code with a 29-cycle and two fixed points'' and ``$\A(24,10,10)\ge 77$: a
+constant-weight code with two 11-cycles and two fixed points''. Both are dated 12 December 2026, local
+time in Saskatchewan; the times here are UTC. It also takes $\A(29,10,10)\ge 270$ and
+$\A(35,14,14)\ge 170$ from ``Five constant-weight codes with one long cycle'' (16 December 2026), whose
+other three codes are in volume~1. The words and hashes of these four codes are unchanged, and the
+files of the three notes stay online so that old links keep working. The code for $\A(58,6,5)$ is new
+to this volume.
+\end{itemize}
+
+\section{Credits, AI use and availability}\label{sec:credits}
+
+\paragraph{Credits.} Andries Brouwer maintains the table~\cite{brouwer}. The credit for the bounds in
+these cells belongs to the people named in Table~\ref{tab:status}: Denys Piven, James Sherwood, Rafael
+Portugal Porto and Eli Krenzke. The tabu search follows Christopher Rosin's~\cite{rosin}, as used by
+William Echols~\cite{echols}, whose published certificates served to test our checker. None of their
+code is used here.
+
+\paragraph{AI use.} The search programs, the checkers, the runs and the first draft of this paper were
+produced with assistance from Claude (Anthropic), under the author's direction. I have reviewed the
+result.
+
+\paragraph{Availability.} The word lists, base words, checker and rebuild script are in the
+repository folder named in \S\ref{sec:reproduce}. The search programs and their logs are available
+from the author on request, at \href{mailto:support@longlight.games}{\texttt{support@longlight.games}}.
+
+\bibliographystyle{plain}
+\bibliography{kelbo-2026-cw-codes-vol2}
+
+\appendix
+\section{The base words}\label{app:base}
+
+Each word is a binary string with positions numbered from 0 at the left; its support is listed, with
+the fixed positions it uses. Rotating the cycles by one step at a time, and leaving the fixed positions
+in place, gives its orbit (\S\ref{sec:rebuild}). The code for $\A(58,6,5)$ is given by its seven base
+sets in \S\ref{sec:code}.
+
+\begin{table}[!htp]
+\centering
+\caption{The 13 base words of the code for $\A(31,6,5)\ge 377$ (file \texttt{31\_6\_5\_377.cycle.txt}).}\label{tab:base377}
+\small
+\begin{tabular}{@{}r l l l@{}}
+\toprule
+\# & word & support & fixed \\
+\midrule
+ 1 & \texttt{1110000000000001000000000001000} & $\{0, 1, 2, 15, 27\}$ & -- \\
+ 2 & \texttt{1100100000100100000000000000000} & $\{0, 1, 4, 10, 13\}$ & -- \\
+ 3 & \texttt{1100001000000000010100000000000} & $\{0, 1, 6, 17, 19\}$ & -- \\
+ 4 & \texttt{1100000101000000100000000000000} & $\{0, 1, 7, 9, 16\}$ & -- \\
+ 5 & \texttt{1100000000001000000000100000010} & $\{0, 1, 12, 22, 29\}$ & 29 \\
+ 6 & \texttt{1100000000000000001000010100000} & $\{0, 1, 18, 23, 25\}$ & -- \\
+ 7 & \texttt{1010010010000000000010000000000} & $\{0, 2, 5, 8, 20\}$ & -- \\
+ 8 & \texttt{1010000000100010000100000000000} & $\{0, 2, 10, 14, 19\}$ & -- \\
+ 9 & \texttt{1010000000010000000000000010001} & $\{0, 2, 11, 26, 30\}$ & 30 \\
+10 & \texttt{1010000000000000100000000100010} & $\{0, 2, 16, 25, 29\}$ & 29 \\
+11 & \texttt{1001000010000000100000100000000} & $\{0, 3, 8, 16, 22\}$ & -- \\
+12 & \texttt{1001000000100000000001000100000} & $\{0, 3, 10, 21, 25\}$ & -- \\
+13 & \texttt{1000100000000000100000010000001} & $\{0, 4, 16, 23, 30\}$ & 30 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htp]
+\centering
+\caption{The 7 base words of the code for $\A(24,10,10)\ge 77$ (file \texttt{24\_10\_10\_77.cycle.txt}).}\label{tab:base77}
+\small
+\begin{tabular}{@{}r l l l@{}}
+\toprule
+\# & word & support & fixed \\
+\midrule
+ 1 & \texttt{111100011001000110100000} & $\{0, 1, 2, 3, 7, 8, 11, 15, 16, 18\}$ & -- \\
+ 2 & \texttt{111010000000001010001111} & $\{0, 1, 2, 4, 14, 16, 20, 21, 22, 23\}$ & 22, 23 \\
+ 3 & \texttt{111001010100010000100101} & $\{0, 1, 2, 5, 7, 9, 13, 18, 21, 23\}$ & 23 \\
+ 4 & \texttt{110101101001110000000010} & $\{0, 1, 3, 5, 6, 8, 11, 12, 13, 22\}$ & 22 \\
+ 5 & \texttt{110010000101100101100100} & $\{0, 1, 4, 9, 11, 12, 15, 17, 18, 21\}$ & -- \\
+ 6 & \texttt{110001000000101111010001} & $\{0, 1, 5, 12, 14, 15, 16, 17, 19, 23\}$ & 23 \\
+ 7 & \texttt{101000100001010100110110} & $\{0, 2, 6, 11, 13, 15, 18, 19, 21, 22\}$ & 22 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htp]
+\centering
+\caption{The 10 base words of the code for $\A(29,10,10)\ge 270$ (file \texttt{29\_10\_10\_270.cycle.txt}).}\label{tab:base270}
+\small
+\begin{tabular}{@{}r l l l@{}}
+\toprule
+\# & word & support & fixed \\
+\midrule
+ 1 & \texttt{11110000000001000100100010011} & $\{0, 1, 2, 3, 13, 17, 20, 24, 27, 28\}$ & 27, 28 \\
+ 2 & \texttt{11101101011100010000000000000} & $\{0, 1, 2, 4, 5, 7, 9, 10, 11, 15\}$ & -- \\
+ 3 & \texttt{11101010100100000110000000010} & $\{0, 1, 2, 4, 6, 8, 11, 17, 18, 27\}$ & 27 \\
+ 4 & \texttt{11100010000000110000011010010} & $\{0, 1, 2, 6, 14, 15, 21, 22, 24, 27\}$ & 27 \\
+ 5 & \texttt{11100001000110100100100100000} & $\{0, 1, 2, 7, 11, 12, 14, 17, 20, 23\}$ & -- \\
+ 6 & \texttt{11100001000001101010001000001} & $\{0, 1, 2, 7, 13, 14, 16, 18, 22, 28\}$ & 28 \\
+ 7 & \texttt{11100000010011001000110001000} & $\{0, 1, 2, 9, 12, 13, 16, 20, 21, 25\}$ & -- \\
+ 8 & \texttt{11011001010000000101001000001} & $\{0, 1, 3, 4, 7, 9, 17, 19, 22, 28\}$ & 28 \\
+ 9 & \texttt{11010100001010100001101000000} & $\{0, 1, 3, 5, 10, 12, 14, 19, 20, 22\}$ & -- \\
+10 & \texttt{11001000001010010100000101010} & $\{0, 1, 4, 10, 12, 15, 17, 23, 25, 27\}$ & 27 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htp]
+\centering
+\caption{The 5 base words of the code for $\A(35,14,14)\ge 170$ (file \texttt{35\_14\_14\_170.cycle.txt}).}\label{tab:base170}
+\small
+\begin{tabular}{@{}r l l l@{}}
+\toprule
+\# & word & support & fixed \\
+\midrule
+ 1 & \texttt{11111001100011001000000010100100100} & $\{0, 1, 2, 3, 4, 7, 8, 12, 13, 16, 24, 26, 29, 32\}$ & -- \\
+ 2 & \texttt{11110001001000110010011011000000001} & $\{0, 1, 2, 3, 7, 10, 14, 15, 18, 21, 22, 24, 25, 34\}$ & 34 \\
+ 3 & \texttt{11110000001100001110010100010101000} & $\{0, 1, 2, 3, 10, 11, 16, 17, 18, 21, 23, 27, 29, 31\}$ & -- \\
+ 4 & \texttt{11101011010100001001101010000001000} & $\{0, 1, 2, 4, 6, 7, 9, 11, 16, 19, 20, 22, 24, 31\}$ & -- \\
+ 5 & \texttt{11011010010101010000010001000110001} & $\{0, 1, 3, 4, 6, 9, 11, 13, 15, 21, 25, 29, 30, 34\}$ & 34 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}
