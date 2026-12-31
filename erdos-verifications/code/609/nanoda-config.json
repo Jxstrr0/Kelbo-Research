@@ -1,0 +1,1 @@
+{"export_file_path":"e609.json","use_stdin":false,"permitted_axioms":["propext","Classical.choice","Quot.sound"],"unpermitted_axiom_hard_error":true,"nat_extension":true,"string_extension":true,"pp_declars":["Erdos609ShortOddCycles.erdos609_short_odd_cycle","Erdos609Bridge.f_le"],"pp_to_stdout":true,"print_success_message":true}

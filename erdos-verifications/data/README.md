@@ -77,4 +77,19 @@ commands and says which output belongs to which program.
 Problem 1040 has no files (a reading only). Where a log name above has no extension, the file is
 `<name>_2026-12-15.log`.
 
+## Volume 5
+
+Runs of 25 December 2026, except `585/check585_out.txt`, made again on 31 December (one line marked
+"illustration only" differs in the second decimal from the first run; nothing in the note uses it).
+[`../code/README.md`](../code/README.md#volume-5) has the commands.
+
+| # | outputs of our programs | Lean records (25 Dec) |
+|---|---|---|
+| 177 | `constants177_out.txt`, `signs177_out.txt`, `endtoend177_out.txt` | none |
+| 585 | `check585_out.txt` | none |
+| 609 | `check609_out.txt` | `lean_rebuild_2026-12-25.log` |
+| 713 | `check713_out.txt` | `build_tail`, `bridge`, `kernel_replay` (each `_2026-12-25.log`) |
+| 792 | `constants_out.txt`, ten `out_NAME.txt` files | none |
+| 917 | `results.txt` | `upstream_SHA256SUMS.txt` (Davis's six Lean files) |
+
 [Programs and Lean files](../code/README.md) · [Back to the Erdős verifications](../README.md)

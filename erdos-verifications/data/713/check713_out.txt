@@ -1,0 +1,7 @@
+H_l: 7l+1 vertices, 12l edges, bipartite, 2-connected, 2-degenerate for l=4,6,8,58,60
+construction q=3, N=3: edges q(N-1)/2, codegree 0 or 3, doubly witnessed triples sum to 0
+construction q=9, N=27: edges q(N-1)/2, codegree 0 or 3, doubly witnessed triples sum to 0
+construction q=27, N=243: edges q(N-1)/2, codegree 0 or 3, doubly witnessed triples sum to 0
+Section 3 exponents and log powers exact; first even l with 4/l < 1/14 is 58
+Lemma 3.3 trace bounds: 300 random labelled multigraphs, largest ratio to the bound 1.000
+orders 3^(2i) keep |n/N_j - 1| >= 2/3; no power of two is within 1 of 3

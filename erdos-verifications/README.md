@@ -2,8 +2,8 @@
 
 Since spring 2026 many proofs of open problems on Thomas Bloom's
 [Erdős problems site](https://www.erdosproblems.com) have been posted that were written largely by
-AI systems. Most had no public human check. These four notes report independent checks of the
-proofs claimed for twenty-two of them, read in full against their original sources.
+AI systems. Most had no public human check. These five notes report checks of the proofs
+claimed for twenty-eight of them, read against their original sources.
 
 The notes are **not refereed**, and the checks were done **with assistance from Claude
 (Anthropic)** (see below).
@@ -16,6 +16,7 @@ The notes are **not refereed**, and the checks were done **with assistance from 
 | 2 | 252, 260, 306, 486, 634, 1016, 1095 | 24 | 15 Dec 2026 | 22 Dec 2026 | [PDF](kelbo-2026-erdos-verifications-vol2.pdf) · [`.tex`](kelbo-2026-erdos-verifications-vol2.tex) · [`.bib`](kelbo-2026-erdos-verifications-vol2.bib) |
 | 3 | 327, 521, 788, 809, 906 | 18 | 15 Dec 2026 | 22 Dec 2026 | [PDF](kelbo-2026-erdos-verifications-vol3.pdf) · [`.tex`](kelbo-2026-erdos-verifications-vol3.tex) · [`.bib`](kelbo-2026-erdos-verifications-vol3.bib) |
 | 4 | 786, 1002, 1039, 1040, 1070 | 21 | 15 Dec 2026 | 22 Dec 2026 | [PDF](kelbo-2026-erdos-verifications-vol4.pdf) · [`.tex`](kelbo-2026-erdos-verifications-vol4.tex) · [`.bib`](kelbo-2026-erdos-verifications-vol4.bib) |
+| 5 | 177, 585, 609, 713, 792, 917 | 28 | 31 Dec 2026 | | [PDF](kelbo-2026-erdos-verifications-vol5.pdf) · [`.tex`](kelbo-2026-erdos-verifications-vol5.tex) · [`.bib`](kelbo-2026-erdos-verifications-vol5.bib) |
 
 The verdicts for each problem are below. The papers sit at the top of this folder and keep these
 exact paths for good, because they are linked from elsewhere. The programs and Lean files we wrote
@@ -86,9 +87,28 @@ LaTeX source [`.tex`](kelbo-2026-erdos-verifications-vol4.tex), bibliography
 
 We built none of the Lean developments in this volume; their statements were audited by reading.
 
+## Volume 5: Problems 177, 585, 609, 713, 792, 917
+
+[`kelbo-2026-erdos-verifications-vol5.pdf`](kelbo-2026-erdos-verifications-vol5.pdf) (28 pages;
+LaTeX source [`.tex`](kelbo-2026-erdos-verifications-vol5.tex), bibliography
+[`.bib`](kelbo-2026-erdos-verifications-vol5.bib))
+
+| # | verdict |
+|---|---|
+| 177 | correct (Korsky): the sharp exponent is 1/2. Partial answer: whether h(d) = C√d is possible stays open |
+| 585 | correct, with minor errata, given the theorems it quotes (Wang and Yu): the threshold is Θ(n log log n). The authors' own check is still under way |
+| 609 | correct (Davis with OpenAI Codex): a one-colour odd cycle of length at most 16384 k². An improved bound, not a solution; the same project now claims 23 k², which we have not checked |
+| 713 | correct (Kang, Wang and Zhao): the first question has answer no. Partial answer: rationality of the exponent is not decided here. Epoch AI's Lean disproof came first |
+| 792 | correct, given the theorems it quotes (Zhang): f(n) ≤ n/3 + O(n/log n). An improved bound, not a solution; a stronger one, which we have not checked, was posted on 27 December |
+| 917 | correct (Davis with OpenAI Codex): f₉(n) ≥ (2/5) n² − O(n^{3/2}), so f₉(n) is not asymptotic to n²/3. Partial answer: six colours stay open |
+
+We rebuilt the three Lean developments that exist (609, 713, 917; standard axioms only) and wrote our
+own statement bridges for them. The Erdős problems site excludes AI agents, so its pages and forum were
+not opened for this volume. No check by a person is recorded for it.
+
 ## Revisions
 
-- 22 December 2026: all four notes revised after an audit. No verdict changed, and each note now
+- 22 December 2026: volumes 1 to 4 revised after an audit. No verdict changed, and each note now
   links to the public files in this folder.
   - Volume 1: removes three typos we had reported that are not in the papers (two in Yang's paper
     on Problem 1133, including the quantifier typo, and one in Chojecki's note on Problem 956).
@@ -106,31 +126,35 @@ We built none of the Lean developments in this volume; their statements were aud
 ## How the checks were done
 
 The checks were done with assistance from Claude (Anthropic): each was carried out by Claude in
-its own session, under the author's direction. Every problem had two checks:
+its own session. Every problem had two checks:
 
 - **a full check**, which read the claimed proof line by line, compared cited theorems with their
   sources, ran numerical sanity checks, and built the Lean development where possible, with our
   own statement bridge;
 - **a separate blind check**, a fresh session given only the original sources, with no access to
-  the full check, its verdict or our notes.
+  the full check, its verdict or our notes. (For Problems 585 and 792 the blind verdict was known before
+  the full check was finished, so there the full check was not blind to it.)
 
 The two checks agreed on every verdict (Problem 1201 also had a third check). All checks were done
-by Claude, so they are not independent in the way two human referees are. The author
-directed the work and reviewed the reports and the notes. No other person has checked these
-verifications yet; corrections are welcome.
+by Claude, so they are not independent in the way two human referees are. For volumes 1
+to 4 the author directed the work and reviewed the reports and the notes; for volume 5 no check by a
+person is recorded. No other person has checked these verifications yet; corrections are welcome.
 
 ## Supporting files
 
 [`code/README.md`](code/README.md) lists, for each problem, what we wrote, where the authors' own
 code is and at which commit we checked it, and the exact commands to reproduce each check.
 [`data/README.md`](data/README.md) describes every output and log. Every problem except 1040 (a
-reading only) has files there:
+reading only) has files there. The table describes volumes 1 to 4:
 
 | | ours, in `code/` | in `data/` |
 |---|---|---|
 | programs | 29 checkers in Python and C, for 19 problems | their outputs, re-run on 16 December 2026 with the same results as the runs behind the notes |
 | Lean | our statement bridges, axiom printouts and `check.sh` replay scripts, for the 13 problems whose Lean we built (for 788 and 906 the build logs print the axioms themselves) | build, axiom and kernel replay logs from 15 December 2026, and for 252 and 809 again from 16 December 2026; the commit or SHA-256 of each author's files |
 | certificates | our exact checker for the 1070 certificate | its output; Shahab's 809 certificate verifier re-run, beside his recorded result |
+
+For volume 5 there are 11 of our programs, covering all six problems, with their outputs, and the statement
+bridges, project files and 25 December 2026 build records for the three Lean rebuilds (609, 713, 917).
 
 We have not copied the authors' own code or data into this repository; `code/README.md` says where
 each is and which version we checked.
@@ -144,7 +168,7 @@ pdflatex kelbo-2026-erdos-verifications && bibtex kelbo-2026-erdos-verifications
   && pdflatex kelbo-2026-erdos-verifications && pdflatex kelbo-2026-erdos-verifications
 ```
 
-(and the same for `-vol2`, `-vol3` and `-vol4`). On Debian or Ubuntu the packages `texlive-latex-extra`,
+(and the same for `-vol2`, `-vol3`, `-vol4` and `-vol5`). On Debian or Ubuntu the packages `texlive-latex-extra`,
 `texlive-fonts-recommended`, `lmodern` and `cm-super` are enough.
 
 ## Contact

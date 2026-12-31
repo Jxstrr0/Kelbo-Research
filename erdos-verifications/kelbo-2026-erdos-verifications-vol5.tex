@@ -1,0 +1,1183 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\hypersetup{
+  pdftitle={Six proofs on Erdos problems, volume 5: verifications of Problems 177, 585, 609, 713, 792 and 917},
+  pdfauthor={Kelbo},
+  pdfsubject={Verification of proofs of Erdos problems},
+  pdfkeywords={Erdos problems, verification, Lean, discrepancy, arithmetic progressions, edge-disjoint cycles, odd cycles, Ramsey theory, Turan numbers, sum-free sets, critical graphs},
+  pdfcreator={LaTeX with hyperref}
+}
+
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0.2em}
+\setlist{itemsep=0.25em,topsep=0.3em}
+
+\newtcolorbox{summarybox}[1]{enhanced,breakable,colback=white,colframe=black!75,
+  coltitle=white,fonttitle=\bfseries,title={#1},boxrule=0.6pt,arc=1.5mm,
+  left=2.5mm,right=2.5mm,top=1.5mm,bottom=1.5mm}
+\newtcolorbox{checkbox}{enhanced,breakable,colback=black!4,colframe=black!4,
+  boxrule=0pt,arc=1.5mm,left=2.5mm,right=2.5mm,top=1.5mm,bottom=1.5mm,
+  borderline west={0pt}{0pt}{black!4}}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ok}{\hfill$\checkmark$}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\stdax}{\texttt{[propext, Classical.choice, Quot.sound]}}
+
+\title{Six proofs on Erd\H{o}s problems, volume 5:\\
+verifications of Problems \#177, \#585, \#609,\\
+\#713, \#792 and \#917}
+\author{Kelbo\\[0.2em]
+  {\small Independent}\\
+  {\small\href{mailto:support@longlight.games}{\texttt{support@longlight.games}}}\\[0.3em]
+  {\small\itshape 31 December 2026. Not refereed.}\\
+  {\small\itshape Checked with assistance from Claude (Anthropic), see \S\ref{sec:methods}.}\\
+  {\small\itshape Volumes~1--4~\cite{kelbovol1,kelbovol2,kelbovol3,kelbovol4} covered twenty-two other problems.}}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{summarybox}{Summary}
+This note continues~\cite{kelbovol1,kelbovol2,kelbovol3,kelbovol4}. We checked six recent proofs on
+problems from Thomas Bloom's Erd\H{o}s problems site~\cite{erdosproblems}. All were written with
+help from AI systems. As of 31 December 2026 we found no complete outside check of any of them;
+partial ones are credited below. Two of the bounds have since been improved by others (\#609 and \#792),
+and we say so where they appear.
+
+\medskip
+\noindent{\small
+\begin{tabularx}{\linewidth}{@{}l>{\hsize=0.75\hsize\raggedright\arraybackslash}X>{\hsize=1.375\hsize\raggedright\arraybackslash}X>{\hsize=0.875\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+\# & claimed proof & verdict & formal (Lean) status \\
+\midrule
+177 & S.~Korsky, with ChatGPT (December 2026) &
+  \textbf{correct}: the sharp exponent is $1/2$. \emph{Partial answer}: whether $h(d)=C\sqrt d$ is
+  possible stays open &
+  no Lean proof of the theorem \\
+585 & X.~Wang and G.~Yu, proof obtained by GPT~6.3 (December 2026) &
+  \textbf{correct}, with minor errata, given the theorems it quotes: the threshold is
+  $\Theta(n\log\log n)$. The authors' own check is still under way &
+  none \\
+609 & C.~Davis with OpenAI Codex (December 2026) &
+  \textbf{correct}: a one-colour odd cycle of length at most $16384k^2$. \emph{Improved bound, not a
+  solution}; new only for large $k$. The same project now claims $23k^2$ &
+  rebuilt by us; two proof checkers; our own restatement follows from it \\
+713 & L.~Kang, Y.~Wang and X.~Zhao, with generative AI (December 2026) &
+  \textbf{correct}: the first question has answer \emph{no}. \emph{Partial answer}: rationality of
+  the exponent is not decided here. Epoch AI's Lean disproof came first &
+  authors' Lean rebuilt by us; our bridge to Formal Conjectures \\
+792 & X.~Zhang with GPT-6 Astra (November 2026) &
+  \textbf{correct}, given the theorems it quotes: $f(n)\le n/3+O(n/\log n)$. \emph{Improved bound,
+  not a solution}. A stronger bound was posted on 27 December &
+  none found \\
+917 & C.~Davis with OpenAI Codex (December 2026) &
+  \textbf{correct}: $f_9(n)\ge\frac25n^2-O(n^{3/2})$, so $f_9(n)\not\sim n^2/3$. \emph{Partial
+  answer}: six colours stay open &
+  rebuilt by us; two proof checkers; it uses a variant of the written construction \\
+\bottomrule
+\end{tabularx}}
+
+\medskip
+\textbf{How.} Each problem had a full check and a separate blind check by a second Claude helper
+that was given the claimed proof and not our notes. All twelve readings agree on the verdicts above.
+We rebuilt the three Lean developments that exist (\#609, \#713, \#917) and wrote our own statement
+bridges for them.
+
+\textbf{Caveats} (each is stated in its own section):
+\begin{itemize}
+\item Only \#585 claims to settle its problem, up to a constant factor. It is also the longest
+argument, has no Lean proof and has not been fully checked by its own authors.
+\item All twelve readings were done by Claude, so they are not independent in the way two human
+referees are. For \#585 and \#792 the blind verdict was known before the full check was finished.
+\item \#585 and \#792 rest on published theorems whose statements we compared with their sources
+but whose proofs we did not check.
+\item We did not open the Erd\H{o}s problems site, because it excludes AI agents. Its forum may hold
+comments that we have not seen.
+\item No check by a person is recorded for any of these verifications.
+\end{itemize}
+\end{summarybox}
+
+\begin{checkbox}
+\textbf{What a reader should check.} For each problem the section ``Step-by-step check'' follows the
+claimed proof in order. The places that most deserve a human reader are:
+\begin{itemize}
+\item the switching estimate (Lemma~6.1) and the repeated edge splitting in Wang and Yu's proof for
+\#585 (\S\ref{sec:585});
+\item the signed selection in Korsky's Lemma~3.1 and the lattice rounding in his Lemma~2.1 for \#177
+(\S\ref{sec:177});
+\item the weighted closed walks (\S3.2) and the recovery of a group (\S4.3) in Kang, Wang and Zhao's
+paper for \#713 (\S\ref{sec:713});
+\item the density bound in Zhang's Section~6 for \#792 (\S\ref{sec:792}).
+\end{itemize}
+For \#609 and \#917 the theorems are also machine-checked, and both written proofs are short
+(\S\ref{sec:609}, \S\ref{sec:917}).
+\textbf{Status:} not refereed.
+\end{checkbox}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+
+The Erd\H{o}s problems site~\cite{erdosproblems} collects about a thousand problems of Paul
+Erd\H{o}s. Since spring 2026 many proofs on problems listed as open have appeared that were written
+in large part by AI systems~\cite{taowiki}. Volumes~1 to~4 of this
+note~\cite{kelbovol1,kelbovol2,kelbovol3,kelbovol4} reported checks for twenty-two problems. This
+volume reports six more.
+
+This batch differs from the earlier ones. By December 2026 most of the short claims of full solutions
+had been reviewed by others, so five of the six results here are strong partial results: they settle
+one question of a problem or improve a bound, and leave the rest open. We state the scope in every
+verdict. The sixth, \#585, claims the full answer up to a constant factor.
+
+Before each check we looked for earlier ones in GitHub code, issues and repositories, the Plasma AI
+wiki~\cite{plasmawiki}, Erd\H{o}s Problem a Day~\cite{epad}, arXiv and the web. We found no complete
+outside check of any of the six proofs, and a second search on 31 December found none either. Two
+projects went through parts of the \#177 proof (\S\ref{sec:177}), and \#713 has an earlier disproof by a
+different route, whose Lean proof others have since rebuilt (\S\ref{sec:713}). We did
+not open the Erd\H{o}s problems site or its forum: since November 2026 it excludes AI agents, and
+these checks were done by one. We cite it for the problem numbers only.
+
+For each problem we give the statement, the claim and its sources, the verdict, a step-by-step
+check, numerical checks, the formal status, the errata, the blind check and the caveats.
+Section~\ref{sec:methods} explains how the checks were done and Section~\ref{sec:limits} lists the
+limitations that apply to all of them. We found all six proofs correct, and none of the errata
+affects a result.
+
+%======================================================================
+\section{How the verifications were done}\label{sec:methods}
+
+The verifications were done with assistance from Claude (Anthropic). Each check was carried out by
+Claude working in its own session.
+
+\paragraph{The full check.} For each problem one session read the claimed proof in full and
+re-derived every step by hand. It compared the quoted theorems with their sources where the source
+could be obtained, ran its own programs, rebuilt the Lean development where one exists, and wrote a
+report.
+
+\paragraph{The blind check.} For each problem a second Claude helper received the claimed proof and
+none of our notes. It was asked to reach its own verdict, to list errata, and to say what it had
+checked directly and what it had taken on trust. What each helper could see was:
+\begin{itemize}
+\item \#609 and \#917: the written proof only, not the Lean code or the repository;
+\item \#713: the paper and its companion, with no web access;
+\item \#177: the paper; it also read one of the cited references;
+\item \#585 and \#792: the paper, with leave to open the works it cites.
+\end{itemize}
+
+\paragraph{What agreement means.} The full and blind checks agree on every verdict. All twelve were
+done by Claude, so they share a way of reasoning and a shared blind spot is possible. For two problems
+the separation was also one-sided: the helper was blind to the full check, but the full check was not
+blind to the helper. For \#585 the helper's verdict and list of issues arrived before the full check
+began its derivation. For \#792 the helper's report arrived before the full check was finished. The
+reports on the other four problems do not record the order. No person is recorded as having checked
+these verifications.
+
+\paragraph{Lean.} For \#609, \#713 and \#917 we read the sources for \texttt{sorry}, \texttt{axiom},
+\texttt{native\_decide} and similar escape hatches, built them at the authors' pinned versions with
+Mathlib's compiled files from its public cache, printed the axioms and replayed the project's modules
+through Lean's kernel. ``Standard axioms'' below means exactly \stdax. For \#609 and \#917 we also ran
+\texttt{nanoda}, a separately written checker, on the full export of the theorems, which includes
+every Mathlib declaration they use. For each problem we wrote a \emph{bridge}: our own Lean file that
+derives an independently phrased statement from the authors' theorem. A Lean proof confirms a theorem,
+not the text of a paper. In all three cases the Lean argument differs somewhat from the written one,
+so the hand check is what supports the written proof.
+
+\paragraph{Numerics.} Every problem had numerical checks by our own programs. No finite computation
+proves an asymptotic statement; the point is to catch false lemmas, misread definitions and wrong
+constants.
+
+\paragraph{Sources.} The claimed proofs and the sources they quote were read on 25 December 2026. Late on that day we looked
+again for newer versions of the four preprints (\#177, \#585, \#713 and \#792) and found none. We repeated
+the search on 31 December: the four preprints were still at version~1, and in the project that holds the
+\#609 and \#917 proofs neither the Lean files nor the mathematics of the written proofs had changed. No check
+had to be redone. Newer results by others are described in the sections concerned; we did not check them.
+Commit hashes and SHA-256 prefixes identify the files we checked.
+
+%======================================================================
+\section{Problem \#177: discrepancy on arithmetic progressions of each difference}\label{sec:177}
+
+\subsection{The problem}
+
+Colour the positive integers with $f:\N\to\{-1,1\}$ and let
+\[
+  D_f(d)=\sup_{a,m\ge1}\Bigl|\sum_{j=0}^{m-1}f(a+jd)\Bigr| .
+\]
+Erd\H{o}s~\cite{erdos1966,erdos1973} and Erd\H{o}s and Graham~\cite{erdosgraham1979} asked for the
+smallest $h(d)$ such that one colouring has $D_f(d)\le h(d)$ for every~$d$. The colouring is fixed
+first, and the length $m$ is unlimited even for $d=1$. Roth's theorem~\cite{roth1964} rules out
+$h(d)=O(d^p)$ for every $p<1/2$. The best published upper bound was Beck's
+$d^{8+\eps}$~\cite{beck2017}, after his earlier $\exp(O((\log d)^2))$~\cite{beck1981}.
+
+\subsection{The claim and its sources}
+
+Samuel Korsky's six-page preprint~\cite{korsky177} (3 December 2026, version~1, the only version;
+SHA-256 \texttt{365f60f9\dots}) proves the following. There is an absolute constant $C$ such that,
+whenever $g:\N\to(0,\infty)$ has $V^2=\sum_{d\ge1}g(d)^{-2}<\infty$, some colouring $f$ satisfies
+$D_f(d)\le C\,V g(d)$ for all $d\ge1$. The Hexagon record declares ``a mix of human-written and
+AI-generated text'', names OpenAI's ChatGPT, and says that the author understands all parts. There is no
+Lean proof of the theorem.
+
+\paragraph{Earlier partial checks.} Two projects build on this proof and went through parts of it.
+\begin{itemize}
+\item Cinna Davis's collection~\cite{davis177} (11 December 2026, prepared with OpenAI Codex) extends
+the theorem to an entropy criterion. Its notes say that the recurrence, the block estimate, the order
+of the constants and the mesh argument were checked against pages 2--6. They call these ``author
+checks'' with ``no independent review'' and give no verdict on Korsky's theorem.
+\item Ivaj1~\cite{ivaj177} (24 December 2026) reuses the finite argument with other parameters. Its Lean
+code covers some matrix steps ``under stated inputs''; the volume and rounding steps are in prose
+only.
+\end{itemize}
+
+\paragraph{Later work.} Davis's project has since added a Lean proof of the necessity half of its entropy
+criterion. That half does not use Korsky's theorem. Dev Pratap Singh~\cite{singh177} (27 December 2026)
+bounds the number of finite colourings that obey $h(d)=C\sqrt d$ and solves a version with unit vectors in place of
+signs. Singh quotes Korsky's theorem and leaves the question of $C\sqrt d$ open. We did not check either.
+
+\subsection{Verdict}
+
+\textbf{Correct. No gap was found.} The discrepancy $O(d^p)$ is attainable for every $p>1/2$, and by
+Roth for no $p<1/2$, so the sharp exponent is $1/2$.
+
+This is a \textbf{partial answer}. The problem asks for the smallest $h(d)$. The exponent is now
+known, but whether $h(d)=C\sqrt d$ is attainable stays open, as the paper says. The theorem gives, for
+example, $h(d)=C_\eps\sqrt d\,(\log 2d)^{(1+\eps)/2}$ for each $\eps>0$.
+
+\subsection{Step-by-step check}
+
+\paragraph{1. Set-up (\S2).} With $w_d=g(d)^{-2}/V^2$ we have $\sum w_d=1$ and $1/\sqrt{w_d}=Vg(d)$.
+Neither $\alpha$ nor $a_d=\alpha w_d$ depends on the finite length $N$, which the final limit needs.
+The norm identity holds because both sides equal $(1+r^2)\norm v^2-2r\langle v,U^dv\rangle$. It gives
+$\norm{T_d}\le r_d^{-1/2}\le e^{a_d}$, from $-\log(1-a)\le2a$ on $[0,\frac12]$, so every subproduct has
+norm at most $M=e^\alpha<2$. \ok
+
+\paragraph{2. Averages over blocks (\S2).}
+\begin{itemize}
+\item The running sum $\sum_kU^{kd}$ inverts $I-U^d$ on one-sided sequences. The resulting norm on a
+unit vector is at most $M/\sqrt{1-r_d^2}$, and $1-r_d^2\ge a_d$.
+\item In the bisection, a child mean is the parent mean plus or minus half the difference of the two
+halves. Pairing $n$ with $n-sd$ gives a sum of norm at most $\frac12M\sqrt s$.
+\item Right halves of one size are disjoint across blocks and residue classes. Blocks that run past
+$N-1$ cause no trouble, since only $x_0,\dots,x_{N-1}$ enter. \ok
+\end{itemize}
+
+\paragraph{3. Weights and the order of constants (\S2).} The contribution of size $s$ is
+$M^6\sqrt s/S^{3/2}$, and the sum over $s$ is at most $C_0a_d$. The constants are chosen in the order
+$\delta$ (from Lemma~2.1), then $C_0$ (which uses only $M<2$), then $\alpha$. There is no circularity.
+\ok
+
+\paragraph{4. From finite to infinite (\S2).} For a fixed progression the bound is the same for every
+large $N$. A diagonal subsequence then gives one colouring that is good for all progressions at
+once. \ok
+
+\paragraph{5. Lemma~3.1 (signs with adaptive shifts).} This is modelled on a lemma of Karingula and
+Lovett~\cite{karingulalovett2026}.
+\begin{itemize}
+\item The lifted measure has mass $1$, the right horizontal mean, and height mean
+$\beta=\frac12(1-\mathrm{TV})\ge\frac5{12}$.
+\item Sorting pairs does not increase the $\ell^1$ distance, so the other directions stay controlled.
+\item The shifts may depend on earlier signs. The induction fixes $\eps_1,\dots,\eps_{n-1}$ with the
+same rules first, and only then reads off $b$ and $q_n$, so nothing depends on a later choice.
+\item From $|b|\le3(1-\beta)\le\frac74$ and $|q_n|\le\frac14$ we get $|q_n-b|\le2$, so one sign lands
+within $1\le3\beta$ of~$b$. \ok
+\end{itemize}
+
+\paragraph{6. Lemma~2.1 (the convex body and the rounding).}
+\begin{itemize}
+\item Clipping $(Px)_j$ gives a legitimate recursion because $P$ is strictly lower triangular. If $x$
+ends in the body, no clipping took place, so $(I-P)x=\eps$ exactly.
+\item The density is of class $C^1$ with Lipschitz derivative and compact support, so the integration
+by parts behind~(5) is valid.
+\item The tail bound splits the Gaussian along one direction. The marginal is even and log-concave, by
+Pr\'ekopa's theorem~\cite{saumardwellner2014}, so it is nonincreasing. The constant depends on $R$ only.
+\item The choice $R$, then $L$, then $\delta$ does not depend on $N$ or on the number of vectors. The
+total variation is at most $6\cdot\frac1{36}$.
+\item For each mesh Lemma~3.1 gives a sign string. One of the $2^N$ strings recurs, and the body is
+closed. \ok
+\end{itemize}
+
+\paragraph{7. ``Sharp'' (introduction).} We re-derived the form of Roth's bound that is used: some
+difference $d\le\sqrt N$ has a progression with sum at least $cN^{1/4}$. If all $D_f(d)$ are finite,
+the differences found are unbounded. If $D_f(d_0)=\infty$, then $D_f(d_0)\le kD_f(kd_0)$ makes
+$D_f(kd_0)$ infinite for every $k$. Either way $D_f(d)\ge c\sqrt d$ infinitely often. \ok
+
+\subsection{Numerical checks}
+
+\begin{itemize}
+\item One admissible choice of constants is $R^2=486$, $L\approx82$, $\delta\approx2.0\cdot10^{-13}$ and
+$\alpha\approx3.7\cdot10^{-14}$, which gives $C\approx9\cdot10^7$. The paper gives no value; this one is
+ours.
+\item Lemma~3.1 as a statement, in exact fractions: 60 distributions against all 128 rules
+$q_j=\pm\frac14$. A valid sign word existed in all $7{,}680$ cases. Without the hypothesis on total
+variation all 128 rules failed, so the test is able to fail.
+\item Section~2 for $N$ from 12 to 18: the norm and column bounds held for every average recorded.
+\end{itemize}
+These tests can catch slips in algebra. They cannot confirm the theorem, whose content is uniformity
+in $N$ and~$d$.
+
+\subsection{Errata and minor points}
+
+No real errors were found. Four points of presentation: (a) ``omit zero rows'' in the proof of
+Lemma~2.1 should say ``omit zero vectors''; (b) at~(5) a clause saying that $\partial_jp$ and
+$\sqrt p$ are Lipschitz would complete the argument; (c) the rounded hull lies within $\sqrt N/(2m)$
+of the body, so the stated $\sqrt N/m$ is true but not tight; (d) the letters $p$, $q$, $h$ and $C$
+each have more than one meaning.
+
+\subsection{Blind check}
+
+The helper had only the paper and looked up one reference. Its verdict was \textbf{correct}, with no
+real errata and the same four points of presentation. It ran its own programs, including the proof of
+Lemma~3.1 as an exact algorithm (124 runs) and a quadrature test of~(5).
+
+\subsection{Caveats}
+
+We did not check the historical bounds at their sources; the proof does not use them. Pr\'ekopa's
+theorem was taken as known.
+
+%======================================================================
+\section{Problem \#585: edge-disjoint cycles on a common vertex set}\label{sec:585}
+
+\subsection{The problem}
+
+Erd\H{o}s~\cite{erdos1976} asked how many edges an $n$-vertex graph can have without containing two
+edge-disjoint cycles with the same vertex set. The lower bound $\Omega(n\log\log n)$ follows from Pyber,
+R\"odl and Szemer\'edi~\cite{prs1995}: two such cycles form a $4$-regular graph, and their graphs have
+no $r$-regular subgraph for any $r\ge3$. The upper bound was $O(n(\log n)^t)$ for some absolute $t$, by
+Chakraborti, Janzer, Methuku and Montgomery~\cite{cjmm2025}, who asked whether $O_k(n\log\log n)$ is
+enough for $k$ cycles.
+
+\subsection{The claim and its sources}
+
+Xiaolin Wang and Guangmiao Yu's 19-page preprint~\cite{wangyu585} is dated 21 December 2026. We checked
+version~1 (SHA-256 \texttt{496eef98\dots}). Let $f_k(n)$ be the least $m$ such that every $n$-vertex
+graph with at least $m$ edges contains $k$ pairwise edge-disjoint cycles with the same vertex set. The
+claim is that there are absolute constants $c,C>0$ such that, for every $k\ge2$ and all $n$ large in terms
+of $k$,
+\[
+  c\,k^2n\log\log n\le f_k(n)\le C\,k^2n\log\log n .
+\]
+Problem~\#585 is the case $k=2$.
+
+\paragraph{What the authors say about their own checking.} The acknowledgements read: ``The proof was
+obtained by GPT~6.3. The authors understand the main ideas and overall structure of the proof and
+believe it to be correct. A detailed verification of the proof and a revision of its exposition are
+currently underway.'' The Hexagon record lists their understanding as ``some parts'' and says that
+the proof has not been formally verified. No version~2 existed when we last looked, at 20:03~UTC on
+31 December 2026. A later version may differ from what we checked.
+
+\subsection{Verdict}
+
+\textbf{Correct, with minor errata, given the cited theorems. No gap was found.} We checked the proof
+in two halves:
+\begin{itemize}
+\item Theorem~1.1 and Proposition~2.1, assuming Theorem~1.2 (\S\S3--5);
+\item Theorem~1.2, a criterion for a Hamilton cycle (\S\S6--9).
+\end{itemize}
+So the answer to \#585 is $\Theta(n\log\log n)$. This is the order of growth up to an absolute constant
+factor, not an exact formula or an asymptotic constant.
+
+\textbf{How much weight this carries.} The proof is long, compressed and new. Our evidence is a
+line-by-line derivation by Claude and a second reading by a Claude helper. There is no Lean proof, and
+the quoted theorems were taken as given. Of the six results in this note, this is the one for which a
+specialist's reading would add the most.
+
+\subsection{Step-by-step check}
+
+Notation is the paper's. In particular $(P)$ is its Poincar\'e inequality, which expresses the spectral
+gap, $(B)$ is its balance condition on cuts, and $\cL$ is the span of the leading eigenfunctions of the
+random walk, of dimension at most $e^T$.
+
+\paragraph{1. Lower bound (\S1).} Proposition~1.6 of~\cite{cjmm2026} with $r=2k$ gives an average degree
+of order at least $k^2\log((\log n)/2k)$, and the logarithm is at least $\frac12\log\log n$ once $\log n\ge r^2$.
+\ok
+
+\paragraph{2. Reduction to bounded blocks (\S3).}
+\begin{itemize}
+\item $K_{b,b}$ with $b=2k$ contains $k$ edge-disjoint Hamilton cycles, so the graph may be taken
+$K_{b,b}$-free.
+\item Claim~3.1: random retention at rate $r^{-3/4}$ leaves $o(m)$ short cycles against
+$mr^{1/4}/2$ edges.
+\item Moderate and high degrees are treated separately, with theorems from~\cite{cjmm2026} and
+Janzer--Sudakov~\cite{janzersudakov2023}. We recomputed each comparison of exponents.
+\item Regular subhypergraph: we recomputed the count per matching edge as
+$u^{1/2+1/(2h)}h/(2eh)^h$, which is at least the stated $u^{1/2}/(2eh)^h$. It beats the bound needed in
+Rao's sunflower theorem~\cite{rao2020}.
+\item The final count gives $e(G)=O(k^2n\log\log n)$ with an absolute constant. \ok
+\end{itemize}
+
+\paragraph{3. Expansion and sampling (\S4).}
+\begin{itemize}
+\item Condition $(B)$ is exactly Hoffman's cut condition for edge weights in $[1-\gamma,1+\gamma]$.
+\item (4.3) uses Tropp's matrix Bernstein inequality~\cite{tropp2012}. The exponent $\Omega(T^4)$ beats
+the dimension $e^T$. The bound is an operator norm, so it holds for all functions in $\cL$ at once.
+Every later ``for all $f$'' rests on this.
+\item Lemma~4.1: the redrawing step is conditional on a fixed good first sample, so no independence is
+lost, and the local lemma applies. \ok
+\end{itemize}
+
+\paragraph{4. A common vertex set and edge splitting (\S5).}
+\begin{itemize}
+\item Lemmas~5.1 to 5.3: all errors are controlled by the energy, uniformly over indicators. The
+retention probabilities come from a fixed point of a continuous monotone map.
+\item Lemma~5.4: trails have length at most $10L$, and a lemma of Bilu and Linial~\cite{bilulinial2006}
+then bounds the signed adjacency matrix.
+\item \emph{Repeated splitting.} Each split adds an error $CD^{-1/20}\ln D$ and divides by $0.999$. The
+target $D^{-1/40}$ grows by $2^{1/40}$ when $D$ halves, and $0.999\cdot2^{1/40}\approx1.0165>1$. So the
+bound renews itself at every step and the constant stays absolute. \ok
+\end{itemize}
+
+\paragraph{5. Random perfect matchings (\S6).}
+\begin{itemize}
+\item \emph{Lemma~6.1.} The relevant walk has an explicit stationary law and one mixing time for all
+matchings. Large girth excludes a short return, and a long gap would close up to a nonbacktracking walk
+of more than $u$ moves. The switching map is injective, because the changed edges contribute the same
+product on both sides of~(6.3). The constant does not depend on $n$, $T$ or the constant in $(P)$.
+\item Conditioning on answered queries is the event that the matching contains given edges, so the lemma
+applies during an adaptive exploration.
+\item Lemma~6.2: records more than $2u$ apart keep the exposure condition true before each query, and
+the factor $(C/d)^{1000t_2}$ beats all counts. \ok
+\end{itemize}
+
+\paragraph{6. Joining paths (\S\S7--8).}
+\begin{itemize}
+\item Lemma~7.1: expansion gives disjoint trees, and the sequential choice changes every test by far
+less than its threshold.
+\item Lemma~7.2: lengthening a switch cycle works in both settings, and crossing two connections in
+different cycles merges them.
+\item Lemma~8.1: the trace of each rotation is nonbacktracking, so its endpoint determines it. Rejection
+has probability below $\frac13$.
+\item Lemma~8.2: near--near clashes are impossible because the sets are disjoint, the other clash sums
+are small, and the asymmetric local lemma applies. \ok
+\end{itemize}
+
+\paragraph{7. Assembly (\S9).} Constants are chosen in the order $(q,\delta)$, $\nu$, $d$, $T$, with no
+circularity. In the key estimate the factor $q$ cancels, so $(B)$ survives on the smaller set with
+absolute constants. The pieces use disjoint parts of the edge set, and the final graph is spanning,
+$2$-regular and connected. \ok
+
+\subsection{Theorems taken as given}
+
+We matched the statement used with the statement in the source for Theorems~1.4 and~1.13,
+Proposition~1.6 and Lemma~3.5 of~\cite{cjmm2026}, the main theorem of~\cite{cjmm2025}, Theorem~5.3
+of~\cite{janzersudakov2023}, Theorem~1 of~\cite{rao2020}, Theorem~1.4 of~\cite{tropp2012} and Lemma~3.3
+of~\cite{bilulinial2006}. We did not check the proofs of these theorems. Hall's theorem, Hoffman's
+circulation theorem, Cheeger's inequality, the Lov\'asz local lemma and the Hoeffding and Chernoff bounds
+were used from general knowledge.
+
+\subsection{Numerical checks}
+
+All of these passed: 18 inequalities between exponents from \S\S6--9; identity~(6.3), stationarity, the
+inverse map and the first reverse move in 400 exact rational cases; Lemma~7.2 exhaustively in
+$2{,}980$ small cases; the bookkeeping of Lemma~8.1 over $5{,}739$ rotations; and the identities of
+\S\S4--5 on small graphs. They test identities, bookkeeping and arithmetic. They do not test the
+asymptotic probabilistic estimates, which rest on the hand derivation.
+
+\subsection{Lean}
+
+There is no Lean proof. Formal Conjectures has the statement only, marked as open; its $\Theta$ variant
+would be answered by $n\log\log n$~\cite{formalconjectures}.
+
+\subsection{Errata and minor points}
+
+None affects the result.
+\begin{enumerate}[label=(\alph*)]
+\item ``$C/d$'' in Lemmas~6.1 to~8.2, and the row multiplicity $O(D)$ of Lemma~5.3 as used in \S9, depend on
+$q$. This is harmless, since $d$ is chosen after $q$, but it should be said.
+\item Lemmas~5.1 to~5.4 should state the hypothesis that $D/r$ is large in terms of $\nu$ and the degree
+comparison.
+\item Lemma~7.1 applies Lemma~4.1 to $H-B$, which has its own $P$ and $\cL$, while \S9 says that all
+deletion estimates use those of $H$. Both are right; a sentence would remove the apparent clash.
+\item In Lemma~6.2 the exploration must be abandoned as soon as a partial record comes within $2u$ of an
+earlier one.
+\item Theorem~1.2 is applied with $d=A/16$, so $d$ should be allowed to be real, or $A$ taken to be a
+multiple of~16.
+\item The constant in~(5.2) absorbs the constant of $(P)$, which may depend on $k$. This is harmless as
+$T\to\infty$.
+\item Lemmas, the claim and the proposition are all cross-referenced as ``Theorem'', the theorem cited as
+\mbox{[7, Theorem~1.2]} is ``Theorem~2'' in the arXiv version, and several letters are reused.
+\end{enumerate}
+
+\subsection{Blind check}
+
+The helper had the paper and could open the works it cites. Its verdict was \textbf{correct with minor
+errata} for both halves, with no gap. Items (a) to (e) and (g) above match its list. Its summary reached
+the full check before that check began its own derivation, so the helper was blind to our work but we
+were not blind to its conclusion.
+
+\subsection{Caveats}
+
+The authors announce a revision, so the current version should be looked up before this section is relied
+on. The published versions of the cited papers were not compared with the arXiv versions we read. The other
+work on \#585 that we found concerns small or restricted cases, or the lower bound. For $k=2$ the lower bound
+now has explicit constants and a claimed Lean proof, by Adam McKenna~\cite{mckenna585} (30 December 2026), who
+lists earlier Lean proofs of the same order. McKenna cites the upper bound of Wang and Yu as a claim and has not
+verified it. We did not check these.
+
+%======================================================================
+\section{Problem \#609: short one-colour odd cycles}\label{sec:609}
+
+\subsection{The problem}
+
+Colour the edges of the complete graph on $2^k+1$ vertices with $k$ colours. Some colour class is then
+not bipartite, so it contains an odd cycle. Erd\H{o}s and Graham~\cite[question~(iii),
+p.~526]{erdosgraham1975} asked for the least length $L(k)$ that is always forced. Known
+before~\cite{dayjohnson2017,giraohunter2024,janzeryip2026}:
+\begin{itemize}
+\item $L(k)\ge2^{c\sqrt{\log k}}$ for some $c>0$ (Day and Johnson);
+\item $L(k)\le(2^k+1)/k^{1-\eps}$ for large $k$ (Gir\~ao and Hunter);
+\item $L(k)=O(k^{3/2}2^{k/2})$ (Janzer and Yip).
+\end{itemize}
+
+\subsection{The claim and its sources}
+
+Cinna Davis's project \emph{Solved conjectures}, prepared with OpenAI Codex, contains a short written
+proof (11 December 2026) and a Lean proof (19 December 2026) of the following~\cite{davis609}:
+\begin{quote}
+For every $k\ge1$, every colouring of the edges of the complete graph on $2^k+1$ vertices with $k$
+colours contains a one-colour odd cycle of length at most $16384\,k^2$.
+\end{quote}
+We checked commit \texttt{ead5386} (written proof SHA-256 \texttt{0aad407b\dots}). The project says that
+the argument was self-checked and has had no independent review.
+
+\subsection{Verdict}
+
+\textbf{Correct.} The written proof has no gap, and the Lean proof builds and proves the same statement.
+
+This is an \textbf{improved upper bound, not a solution}. Now
+$2^{c\sqrt{\log k}}\le L(k)\le16384\,k^2$, and the true order stays open.
+
+\textbf{A sharper constant.} Since 23 December 2026 the project's research branch has held a written proof and
+a Lean proof, contributed by Clear1nsight, of the bound $23\,k^2$~\cite{clear609}. It refines the argument checked
+here, and the growth in $k$ is the same. We did not check it and missed it in our first search. The project's
+published theorem is still the one with $16384$.
+
+The bound checked here says something new only for large~$k$:
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+compared with & bound & $16384\,k^2$ is smaller from \\
+\midrule
+trivial (a cycle has at most $2^k+1$ vertices) & $2^k+1$ & $k=24$ \\
+Janzer and Yip, Theorem~1.5 with $\delta=2^{-k}$ & $4k^{3/2}2^{k/2}$ & $k=29$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Step-by-step check}
+
+The idea is to give each vertex $x$, in each colour $i$, a subspace of exactly half the dimension of a
+space $H_i$, and to tensor over the colours. If all odd cycles are long, the resulting subspaces are in
+direct sum. Each has $2^{-k}$ of the full dimension, so there are at most $2^k$ vertices.
+
+\paragraph{1. The dimension bound (\S1).}
+\begin{itemize}
+\item If the combined map is injective, comparing dimensions gives $|V|\le2^k$ exactly.
+\item A normalised partial trace gives $\norm{G_J}\le2^{|S|}\norm G$, where $S$ is the complement of $J$.
+\item The operator $L$ is block diagonal: for $x\ne y$ some colour contains $xy$, and that factor
+vanishes. Both $(x,y)$ and $(y,x)$ are needed.
+\item The diagonal blocks have singular values between $\frac78$ and $e^{1/8}\le\frac87$.
+\item The costs are summed over colours at a fixed vertex first, and the worst vertex is taken
+afterwards. This order is the main point of the method, and it is right.
+\item So $\norm{L-G}\le\frac13\norm G$ and $\norm G\le\frac{12}7$, hence
+$\norm{L-G}\le\frac47<\frac78$ and $G$ is invertible. The argument is not circular, since $\norm G$ is
+finite. \ok
+\end{itemize}
+
+\paragraph{2. One large weight dominates (\S2).} The probability that the maximum is below $t$ is at most
+$e^{-u}$ by independence. Markov's inequality at $5u$ leaves $e^{(2e-7)u}\le e^{-u}$, and so
+$E\,e^{Y/10}\le3$. \ok
+
+\paragraph{3. Signed labels (\S3).}
+\begin{itemize}
+\item In the double cover, finite distances $d_+$ are even and finite distances $d_-$ are odd. If both
+were at most $8192k^2$, there would be an odd closed walk of length at most $16384k^2$, and it contains
+an odd cycle that is no longer.
+\item Suitable weights exist: the two failure probabilities are at most $\frac19$ and
+$(9e^{-3.2})^k\le0.367$.
+\item The labels are nonzero and the total cost per vertex is at most $64k$. \ok
+\end{itemize}
+
+\paragraph{4. The exact factorisation (\S4).}
+\begin{itemize}
+\item The matrices $\Gamma_z$ are symmetric with square $I$ and trace $0$, and they anticommute. So
+$\Gamma(u)^2=\norm u^2I$, and the positive eigenspace has exactly half the dimension.
+\item On an edge the two distances differ by exactly~$1$, or are both infinite. The scalar identity gives
+$q^d-q^e$ in both cases $e=d\pm1$.
+\item The formula is symmetric in $x$ and $y$, which gives both orientations. An integral over $t$ removes
+the denominator $1/(n_x+n_y)$.
+\item The costs add up to at most $\frac{64k}{512k}=\frac18$. With \S1 this gives $2^k+1\le2^k$, a
+contradiction. \ok
+\end{itemize}
+
+\subsection{Numerical checks}
+
+All constants of the written proof and of the Lean version hold for $k$ from $1$ to $5000$. The scalar
+identity is exact for all even $d<60$. The edge factorisation, with explicit $16\times16$ matrices on all
+64 graphs with four vertices, has error at most $5\cdot10^{-16}$ on 384 ordered edges.
+
+\subsection{Lean}
+
+We read the source first and then built the 12 files unchanged, with the network off, using Lean~4.35.0
+and Mathlib~v4.35.0. There is no \texttt{sorry} and no added axiom. The main theorem uses only the
+standard axioms, the kernel replay passes, and \texttt{nanoda} accepts all $46{,}537$ declarations.
+
+The statement is as strong as the English one: any vertex set of size $2^k+1$, every $k\ge1$, every
+colouring, with Mathlib's own definitions of edge labelling and cycle. Our bridge derives the bound for
+$f$ as defined in Formal Conjectures~\cite{formalconjectures}, shows that $f(k)$ is attained, and derives a
+bare version in terms of distinct vertices $x_0,\dots,x_{l-1}$. The Formal Conjectures theorem itself
+asks for the exact order and is not proved here.
+
+The Lean proof is not a transcript of the written one. It uses discrete weights, a different parameter
+$q$, a finite factorisation in place of the integral, and an iterated bound in \S1. Both routes reach
+$16384k^2$. The Lean proof confirms the theorem and the method, but not the written constants, which rest
+on the hand check.
+
+\subsection{Errata and minor points}
+
+None affects the result. (a) The file \texttt{REVIEW.md} still says that there is no Lean verification, also on
+31 December; the sentence predates the Lean proof. (b) \S1: ``The maps need only obey the norm bounds on other pairs'' should say
+that no equality is needed on other pairs. (c) \S1 uses $0\le r_{ix}\le1$ without saying so. (d) \S3 does
+not say that the two failure probabilities add up to less than~$1$. (e) \S4: the symmetry that gives both
+orientations deserves a sentence. (f) The project says that the bound ``improves'' that of Janzer and
+Yip; against their explicit Theorem~1.5 this starts at $k=29$.
+
+\subsection{Blind check}
+
+The helper had the written proof only. Its verdict was \textbf{correct}, with no gap and only points of
+presentation. Items (b) to (e) come from its report. It also noted that the theorem is elementary for
+$k\le23$.
+
+\subsection{Caveats}
+
+We did not check the lower bound of Day and Johnson or the proofs of the other cited papers; the theorem
+does not use them. We could not open the discussion thread in the project's own issue tracker (issue~1371),
+on 25 or on 31 December.
+
+%======================================================================
+\section{Problem \#713: Tur\'an numbers with no leading coefficient}\label{sec:713}
+
+\subsection{The problem}
+
+Let $\ex(n,H)$ be the largest number of edges in an $n$-vertex graph with no copy of $H$. The problem has
+two questions about bipartite graphs $H$~\cite{erdos1981,erdossimonovits1970,erdossimonovits1982,erdos1988}:
+\begin{enumerate}[label=(\roman*)]
+\item is $\ex(n,H)\sim cn^\alpha$ for some $c>0$ and $\alpha$;
+\item must $\alpha$ then be rational?
+\end{enumerate}
+Erd\H{o}s offered \$500 for a proof or disproof of the conjecture~\cite{erdos1981}. A survey is
+in~\cite{furedisimonovits2013}.
+
+\subsection{The claim and its sources}
+
+Liying Kang, Yuanpei Wang and Xiamiao Zhao~\cite{kwz713} (arXiv, 15 December 2026, version~1, 18 pages;
+also on Hexagon three days earlier) prove the following. There is an absolute $\eps>0$ such that, for every
+even $\ell\ge58$, an explicit bipartite graph $H_\ell$ with $7\ell+1$ vertices and $12\ell$ edges satisfies
+\[
+  \frac1{\sqrt2}\le\liminf_{n\to\infty}\frac{\ex(n,H_\ell)}{n^{3/2}}\le\frac{\sqrt3}2-\eps
+  \qquad\text{and}\qquad
+  \limsup_{n\to\infty}\frac{\ex(n,H_\ell)}{n^{3/2}}=\frac{\sqrt3}2 .
+\]
+The ratio tends to $\sqrt3/2$ along $n_i\to\infty$ exactly when $n_i\sim3^{2j_i-1}$ for positive integers
+$j_i$. The smallest example, $H_{58}$, has 407 vertices and 696 edges. Three lemmas come from an earlier
+paper by Wang and Zhao~\cite{wangzhao713}, which we call the companion. The authors declare that they used
+generative AI for proof strategies, for checking proofs and for exposition. They have since published a Lean
+proof of the full theorem~\cite{kwzlean}, which the arXiv paper does not mention.
+
+\subsection{Verdict}
+
+\textbf{Correct. No gap was found}, and the authors' Lean proof of the theorem builds. The order is
+$n^{3/2}$, so no other exponent can work, and no $c$ and $\alpha$ satisfy
+$\ex(n,H_\ell)\sim cn^\alpha$. The answer to question~(i) is \emph{no}.
+
+This is a \textbf{partial answer} to \#713 as a whole. The paper checked here says nothing about
+question~(ii), because in its examples the asymptotic fails.
+
+\paragraph{Priority and other claims.} None of the following was checked by us.
+\begin{itemize}
+\item \textbf{Epoch AI's disproof came first.} On 10 December 2026 Epoch AI published a separate Lean
+disproof of question~(i), found by GPT-6.2 Astra, with a 735-vertex graph~\cite{epoch713}. A report by Tom
+Adamczewski followed on 16 December~\cite{adamczewski2026}. The disproof predates both postings of the paper checked
+here, which should therefore not be called the first disproof. The Plasma AI wiki notes that the public
+log gives no complete axiom report~\cite{plasmawiki}. Erd\H{o}s Problem a Day has since rebuilt the Lean proof
+and reports only the standard axioms~\cite{epad713}.
+\item \textbf{Question~(ii).} Kang, Wang and Zhao claim irrational exponents in a separate 54-page
+paper~\cite{kwzirrational}, posted on 20 December 2026. By their own note its prose has not been fully
+audited by hand. Erd\H{o}s Problem a Day rebuilt the Lean proof of this claim too, at the commit we used, again
+with standard axioms only~\cite{epad713}. On that basis it reports that the answer to both questions is \emph{no}
+(27 December 2026). It did not referee the written papers.
+\item The companion disproves the version for finite families of graphs and credits its proof to GPT~6.2
+Astra.
+\item A further Lean disproof, with a 1{,}793-vertex graph, is discussed in the open-math-agents
+repository~\cite{openmathagents}. Its reviewer withdrew the claim of novelty because of the Epoch release.
+\end{itemize}
+
+\subsection{Step-by-step check}
+
+\paragraph{1. The graphs and the deduction of Theorem~1.2 (\S1).} The counts, the $2$-connectivity and the
+$2$-degeneracy hold. An even power $3^{2i}$ differs from every $N_j=3^{2j-1}$ by a factor that is an odd
+power of three, so $|n/N_j-1|\ge\frac23$. Proposition~1.4 then applies with $\eta=\frac12$, and the
+resulting $\eps$ does not depend on $\ell$. \ok
+
+\paragraph{2. The construction (\S2).} Over $\F_q$ with $q=3^j$ and $N_j=q^2/3$, the graph has $q(N_j-1)/2$
+edges. Two points have $0$ or $3$ common neighbours, and a triple with two common neighbours sums to zero.
+For even $\ell$ the two rows of $H_\ell$ then force two different vertices to coincide, so $H_\ell$ does
+not occur. For odd $\ell$ this would fail. \ok
+
+\paragraph{3. Large degrees (Lemma~3.2).} A random subset removes the vertices of large degree at a cost of
+$o(n^{3/2})$ edges. If $\ex(n,H_\ell)/n^{3/2}$ were unbounded, the largest classes of an edge colouring would
+contradict~(4), since $\sqrt3/2<1$. There is no circularity with Proposition~3.1. \ok
+
+\paragraph{4. Weighted closed walks (\S3.2).}
+\begin{itemize}
+\item Lemma~3.3: a conjugate of the weight matrix is nonnegative with row sums at most $s\delta$. The
+walks with a repeated label have weight $o(\operatorname{tr}M^k)$, through weighted AM--GM and H\"older.
+\item Lemma~3.4: every coincidence among the ten vertices of a step is covered, and each label has relative
+weight $O(1/T)$.
+\item \emph{Why $\ell>56$.} The method needs $n^{4/\ell}=o(T)$ with $T=n^{1/14}/(\log n)^4$. At $\ell=56$ the
+powers cancel exactly, and at $\ell=58$ the exponent is $\frac4{58}-\frac1{14}=-\frac1{406}$. This is a
+limit of the method, not evidence that smaller $\ell$ fail. \ok
+\end{itemize}
+
+\paragraph{5. Large codegrees (\S3.3).} We recomputed all exponents and powers of the logarithm in
+Lemmas~3.5 and~3.6 and Proposition~3.1 exactly. \ok
+
+\paragraph{6. Unique completion (\S\S4.1--4.2).}
+\begin{itemize}
+\item Lemma~4.1 uses the walk bound with $k=\ell-2\ge56$. There are only $o(n^3)$ marked four-step
+patterns, since more would splice into a copy of $H_\ell$.
+\item The quantifiers come in the order $1/i$, then $\ell_i$, then $n_i$. Everything after~(8) is
+independent of $\ell$, which makes $\eps$ absolute.
+\item Lemma~4.2: the degree variance is $3-6+3=0$ at leading order. Lemma~4.3 covers every type of
+collision, at total cost $O((1+\Delta)/n)$. \ok
+\end{itemize}
+
+\paragraph{7. From ``almost associative'' to a group (\S4.3).}
+\begin{itemize}
+\item Lemmas~4.5 and~4.6 give $a\circ(c\circ x)=c\circ(a\circ x)$ almost always, and symmetry turns this
+into associativity.
+\item Companion Lemmas~4.1 and~4.2 then recover a finite abelian group $K$ of nearly the same size. We
+re-derived both proofs, and their hypotheses are exactly what the main paper supplies. \ok
+\end{itemize}
+
+\paragraph{8. The order of the group (\S4.4).} Neighbourhoods are close to cosets of subgroups $J_w$ with
+$|J_w|\sim\sqrt{3n}$. Either $2K=0$, or $3K=0$. Since $|J_w|^2/|K|\to3$, powers of two are excluded and
+$|K|=3^{2j-1}$. So $n/N_j\to1$. \ok
+
+\subsection{Numerical checks}
+
+The graph properties hold for $\ell=4,6,8,58,60$. The construction was tested for $q=3,9,27$ with every pair
+of points. The exponents of \S3 were recomputed in exact arithmetic, and the trace bounds of Lemma~3.3 hold
+on 300 random labelled multigraphs. These test the ingredients, not the asymptotic argument.
+
+\subsection{Lean}
+
+We rebuilt the authors' Lean proof (commit \texttt{ff0c51d}, Lean~4.24.0, 141 modules and a root file,
+$14{,}663$ lines) from source, without warnings or errors. A text scan found no \texttt{sorry},
+\texttt{axiom}, \texttt{native\_decide}, \texttt{unsafe} or custom tactic code. The theorem uses only the
+standard axioms, and the authors' replay script re-checked $2{,}972$ constants through the kernel.
+
+The Lean theorem contains every assertion of the printed Theorem~1.2, with one $\eps$ for all $\ell$ and
+Mathlib's own \texttt{extremalNumber}. Our bridge copies the Formal Conjectures statement of
+question~(i)~\cite{formalconjectures} and derives its negation. It was compiled against the Mathlib version
+that the authors use, not inside the Formal Conjectures repository. The Lean proof takes a partly different,
+more quantitative route, so it confirms the theorem and not each printed step.
+
+\subsection{Errata and minor points}
+
+None affects the result. (a) p.~10: ``at least $(R/2)\sum r_P$'' needs $r_P-1\ge R/2$, which holds because
+$R\to\infty$ but is not stated. (b) Lemma~3.2: choosing $\lceil k/b_n\rceil$ of $k$ classes needs
+$b_n\ge1$. (c) p.~3: a minimising $j_i$ is only guaranteed once some value is below~$1$, so $\eta<1$ should
+be taken. (d) p.~9: the costs ``at most $2C$'' and ``at most $CU$'' are per vertex; the stated total is
+right. (e) Lemma~4.8 is stated for one set and applied to almost all centres at once; the remark on p.~17
+covers this. (f) Several letters are reused. The companion says that the question for a single graph
+``remains open''; the main paper supersedes that.
+
+\subsection{Blind check}
+
+The helper had the paper and the companion and no web access. Its verdict was \textbf{correct}, with no gap
+and no false statement. It re-derived the same steps, including the companion lemmas, and items (a) to (f)
+also appear among its remarks.
+
+\subsection{Caveats}
+
+F\"uredi's theorem on $K_{2,3}$~\cite{furedi1996} was used as known; it is needed only for
+$\liminf\ge1/\sqrt2$. Sections~2 and~3 and Proposition~5.2 of the companion were read but not refereed, and
+the main proof does not use them. The Hexagon version of the paper was not compared with the arXiv version.
+
+%======================================================================
+\section{Problem \#792: sum-free subsets}\label{sec:792}
+
+\subsection{The problem}
+
+A set of integers is \emph{sum-free} if it contains no solution of $x+y=z$, with $x=y$ allowed. Let $f(n)$ be
+the largest size such that every set of $n$ integers has a sum-free subset of that size. Erd\H{o}s proved
+$f(n)\ge n/3$~\cite{erdos1965}, up to the harmless element~$0$. The problem asks for the true size of
+$f(n)-n/3$.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+bound & who & status \\
+\midrule
+$f(n)\le n/3+o(n)$ & Eberhard, Green and Manners~\cite{egm2014} & published \\
+$f(n)\ge n/3+c\log\log n$ & Bedert~\cite{bedert2025} & preprint; the comparison Zhang uses \\
+$f(n)\ge n/3+(\log n)^{1/3-o(1)}$ & Bedert, proof claim of 9 September 2026 & listed as unreviewed by the
+Plasma AI wiki~\cite{plasmawiki}; not checked by us \\
+$f(n)\ge n/3+c\sqrt{\log n}$ & Han and Zhong~\cite{hanzhong2026}, 28 November 2026, for positive
+integers & preprint; not checked by us \\
+$f(n)\ge n/3+\exp((\log n)^a)$ for every $a<\frac15$ & Hokanson~\cite{hokanson792}, 23 December 2026 &
+preprint, with a claimed Lean proof; not checked by us \\
+$f(n)\le n/3+O(n/\log n)$ & Zhang~\cite{zhang792}, 24 November 2026 & \textbf{checked here} \\
+$n^{1/10000}\le f(n)-n/3=O(n^{64/65})$ & Han and Zhong~\cite{hanzhongpower2026}, 27 December 2026, for positive
+integers & preprint; not checked by us \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{The claim and its sources}
+
+Xiaolu Zhang's 15-page preprint~\cite{zhang792} (24 November 2026, version~1, the only version; SHA-256
+\texttt{ec612464\dots}) was written with GPT-6 Astra through Codex. It proves that there are absolute constants
+$C$ and $n_0$ such that, for every $n\ge n_0$, some set $A\subseteq[1,n^2]$ of $n$ integers has no sum-free
+subset larger than $n/3+Cn/\log n$. The review files in the author's repository are Codex reviews, so we do not
+count them as outside checks.
+
+\subsection{Verdict}
+
+\textbf{Correct, given the published theorems it quotes. No gap and no mathematical error was found.}
+
+This is an \textbf{improved upper bound, not a solution}: the size of $f(n)-n/3$ stays open. The previous
+upper bound had no useful rate. The introduction compares the result with Bedert's $\log\log n$, which is no
+longer the best lower bound claimed. That does not touch the proof.
+
+\textbf{It is no longer the best bound claimed.} On 27 December 2026 Han and Zhong~\cite{hanzhongpower2026} posted
+an upper bound $n/3+O(n^{64/65})$, which is stronger than Zhang's for large~$n$, and a lower bound of power
+type. They cite Zhang's bound as the previous one. If their paper is right, Zhang's theorem remains true but is
+superseded. We did not check their paper.
+
+One remark of ours, which the paper does not claim: the rounding step only uses triples with $x\ne y$, so the
+same proof bounds subsets that avoid $x+y=z$ with $x,y,z$ distinct, as in~\cite{egm2014}.
+
+\subsection{How the proof works}
+
+\begin{enumerate}
+\item \emph{The engine (Proposition~2.1).} If $A\subseteq[N]$ has density at least $\frac13+\eta$ and at most
+$a\eta^2N^2$ solutions of $x+y=z$, then $A$ contains few multiples of $Q=\lcm(1,\dots,O(1/\eta))$ below
+$K\eta^2N$.
+\item \emph{Weights.} Extra weight goes on those multiples, and $\eta$ shrinks by $\frac78$ each time.
+Accuracy $\eps$ costs a factor $\exp(O(1/\eps))$.
+\item \emph{Rounding.} Hypergraph containers~\cite{saxtonthomason2015} turn the weight into a set of $n$
+integers. Taking $\eps\approx1/\log n$ keeps everything below $n^2$.
+\end{enumerate}
+The gain over earlier work is that the theorems with no explicit rate are used only at one fixed accuracy.
+Everything that depends on $\eta$ is counted directly on the integers.
+
+\subsection{Step-by-step check}
+
+\paragraph{1. Weights and rounding (\S2).} In Lemma~2.2 the mean, the height bound and the induction
+$e_j\le(\frac78)^j$ hold, and the total cost is $O(1/\eps)$ in the exponent. In Lemma~2.3 the threshold
+$\zeta/72=\zeta/(12\cdot3!)$ is that of Saxton and Thomason. Theorem~1.1 follows with
+$n<|B|\le(1+3\eps)n$ and $\max A\le2n^{3/2}$. \ok
+
+\paragraph{2. Sampling (\S3).} The pigeonhole step in Lemma~3.1 has $2(6a)^k>(6a)^k$, and the constants reach
+$32N^2/k\le\xi^2N^2$. In Lemma~3.2 each input pair has weight at most $1/N^2$. \ok
+
+\paragraph{3. Structure at fixed accuracy (\S4).}
+\begin{itemize}
+\item Lemma~4.2 rules out the first alternative of Grynkiewicz's theorem~\cite{grynkiewicz2010} and then
+applies Kneser's theorem~\cite{devos2013}.
+\item Lemma~4.4 treats every case of Griesmer's theorem~\cite{griesmer2019}: quasi-periodic, periodic and
+interval.
+\item Lemma~4.5 uses a proposition of Christ and Shao~\cite{christshao2012} in dimension one.
+\item Proposition~4.1 and Appendix~A: we recomputed every constant, including
+$18+9\cdot\frac{1480}3=4458\le4500$. \ok
+\end{itemize}
+
+\paragraph{4. Back to the integers (\S5).} A slope of $4$ or more in Lemma~5.1 would cost at least
+$\frac{27}{400}>\frac1{20}$. Lemma~5.2 follows from a discrepancy bound of Martin and
+Sitar~\cite{martinsitar2011}, with coefficient below $2.73<3$. In Lemma~5.3 the added points lie in no
+solution. \ok
+
+\paragraph{5. The density bound (\S6).}
+\begin{itemize}
+\item Lemma~6.2 gives each integer a cell of area $1/N$ that carries its own exact number of representations,
+so no solution is lost or counted twice.
+\item Replacing the output by an initial segment can only lower the integral. The remaining integrand is an
+exact derivative, and Cauchy--Schwarz gives exactly $\sqrt{I_N}$, where $I_N$ is the normalised number of
+solutions.
+\item The loss $\sqrt{I_N}\le\sqrt a\,\eta$ has the same size as the surplus $\eta$. This is why the engine
+assumes a bound of order $\eta^2$. \ok
+\end{itemize}
+
+\paragraph{6. The order of the constants (\S7).} First $\eps_0$, then the constants of Proposition~4.1, then
+$\xi$ and $L$, then $K$, $a$ and $\eta_0$, and only then $\eta$ and $N$. There is no circular choice. The four
+errors total at most $\eta/4$, against the $7\eta/8$ allowed. \ok
+
+\subsection{Theorems taken as given}
+
+We compared each quoted theorem with its original statement, and all match the way they are used. These are
+Theorems~1.1 and~1.15 of Griesmer~\cite{griesmer2019}, Theorem~1.1 of
+Grynkiewicz~\cite{grynkiewicz2010}, Kneser's theorem~\cite{devos2013}, Proposition~5.1 of Christ and
+Shao~\cite{christshao2012}, Theorem~1.2 of Martin and Sitar~\cite{martinsitar2011}, and Definition~3.2 and
+Corollary~3.6 of Saxton and Thomason~\cite{saxtonthomason2015}. Their proofs were not refereed. The heaviest
+input is Griesmer's.
+
+\subsection{Numerical checks}
+
+Our programs tried to refute the individual steps and did not succeed. They covered every inequality of \S7
+in exact fractions for $20{,}000$ choices of the constants; Lemmas~3.1, 3.2, 4.2, 4.3, 5.2, 5.3, 6.1 and~6.2;
+formula~(4.3); and the uniqueness of the character in \S4.3. The bound in Lemma~5.2 is nearly sharp: the
+worst ratio found was $0.992$. These tests could have refuted steps; they do not prove them.
+
+\subsection{Lean}
+
+We found no Lean proof.
+
+\subsection{Errata and minor points}
+
+There are no mathematical errata. (a) Lemma~2.3: ``maximal pair degree at most three'' is true, but the maximum
+is two. (b) Lemma~5.3, near~(5.5): $\theta_z$ already contains one $\beta$, and the second comes from the other
+input; a sentence would help, and the region is one arc, not ``at most two''. (c) Lemma~5.3, late indices: for
+odd $N$, $z-1$ can be just under $N/2$, which the stated $\delta N/4$ absorbs. (d) Lemma~6.2: the constants
+$16$ and $1000$ could be $8$ and $43$. (e) The letters $D$, $K$, $L$, $M$, $J$, $h$, $a$ and $\delta$ are
+reused.
+
+\subsection{Blind check}
+
+The helper had the paper and could open the works it cites. Its verdict was \textbf{correct, conditional on the
+quoted theorems}, with no real errata. It listed items (a) to (e) first, and we confirmed each. Its report
+arrived before our line-by-line check was finished, so our check was not blind to its conclusion.
+
+\subsection{Caveats}
+
+The constants $C$ and $n_0$ are not explicit, because two of the constants in Proposition~4.1 come from theorems
+with no rate. The newer lower-bound claims in the table were not checked.
+
+%======================================================================
+\section{Problem \#917: dense nine-colour critical graphs}\label{sec:917}
+
+\subsection{The problem}
+
+Following Dirac, Erd\H{o}s~\cite[p.~28]{erdos1969} calls a $k$-chromatic graph \emph{critical} if deleting any
+edge lowers its chromatic number. Let $f_k(n)$ be the largest number of edges of such a graph on $n$ vertices.
+He predicted that
+\[
+  \lim_{n\to\infty}\frac{f_{3s}(n)}{n^2}=\lim_{n\to\infty}\frac{f_{3s+1}(n)}{n^2}
+  =\lim_{n\to\infty}\frac{f_{3s+2}(n)}{n^2}=\frac12\Bigl(1-\frac1s\Bigr).
+\]
+At nine colours this gives $f_9(n)\sim n^2/3$. Isolated vertices are allowed under this definition. Many later
+papers, and Formal Conjectures, ask that every proper subgraph have smaller chromatic number, which rules them
+out.
+
+\subsection{The claim and its sources}
+
+Cinna Davis's project~\cite{davis917}, prepared with OpenAI Codex, contains a written proof of about 1{,}000
+words (11 December 2026) and a Lean proof of the following. For every fixed $k\ge7$, with $t=k-4$,
+\[
+  f_k(n)\ge\frac{t-1}{2t}\,n^2-O_t(n^{3/2}).
+\]
+We checked commit \texttt{ead5386}. For $k=9$ this is $f_9(n)\ge\frac25n^2-O(n^{3/2})$.
+
+\paragraph{Related work and credit.}
+\begin{itemize}
+\item Toft~\cite{toft1970}, as reported by Luo, Ma and Yang~\cite{luomayang2023}, already refuted the general
+formula when $k$ is not a multiple of~$3$.
+\item \textbf{Qiyuan Gu}~\cite{gu917} refuted it for every multiple of three from twelve on, first posted in
+September 2026. Gu's coefficient at nine is exactly $\frac13$, so nine was left open.
+\item The Plasma AI wiki also lists a Lean counterexample at eighteen colours by Daniel Zagaynov (29 November
+2026), which credits Gu~\cite{plasmawiki}.
+\item \textbf{Jaime Nistal}~\cite{nistal917} (16 December 2026) builds on Davis's construction and claims a
+matching upper bound for every $k\ge9$. That would make $\frac25$ the exact coefficient at nine. The paper
+says that it was developed with OpenAI models and has had no human peer review. Davis's project now cites it, and
+says that it compared the statements without replaying Nistal's computer certificates.
+\item For six, seven and eight colours several partial upper bounds were posted in December 2026 and reviewed by
+Erd\H{o}s Problem a Day~\cite{epad}. The six-colour question is still open.
+\item Davis credits Pegden~\cite{pegden2013} as an antecedent for the grid idea.
+\end{itemize}
+We did not check the papers of Gu, Nistal and Toft or the Lean file of Zagaynov.
+
+\subsection{Verdict}
+
+\textbf{Correct. No gap was found}, and the Lean proof of the theorem builds. So the prediction
+$f_9(n)\sim n^2/3$ is false.
+
+This is a \textbf{partial answer}. It does not find the best coefficient at nine colours, and it says nothing
+about six colours, where $f_6(n)\sim n^2/4$ is still open.
+
+\subsection{Step-by-step check}
+
+The palette has $t+3=k-1$ colours: base colours $1,\dots,t$ and $R$, $B$, $Z$. The graph $G$ has $t$ grids of
+$m\times m$ cells with $m$ odd, and any two cells in different grids are adjacent by a \emph{cross edge}. The
+other vertices are row and column vertices (forming odd cycles), a gate and a blocker for each grid, two
+adjacent selectors, and a clique that fixes the palette.
+
+\paragraph{1. Lists and counts.} Joining a vertex to palette vertices enforces its list exactly. The graph has
+$t(m^2+2m+3)+5$ vertices and $\binom t2m^4$ cross edges. \ok
+
+\paragraph{2. $G$ has no colouring with $k-1$ colours.}
+\begin{itemize}
+\item The selectors take different base colours $i\ne j$, so gate $g_i$ is $R$.
+\item An odd cycle is not $2$-colourable, so some row vertex of grid $i$ has colour $i$. In the same way some
+column vertex has the spare colour $X\in\{R,B\}$, where the blocker has the other one.
+\item The cell where they cross must be $Z$. The same happens in grid~$j$. The two cells are adjacent, a
+contradiction. \ok
+\end{itemize}
+
+\paragraph{3. After deleting any one cross edge there is such a colouring.} We checked each of the nine kinds
+of adjacency, in selected and unselected grids, for the explicit colouring in the text. The deleted edge is its
+only conflict. \ok
+
+\paragraph{4. Extraction.} Let $H$ be a minimal subgraph of $G$ that still needs $k$ colours. By step~3 it
+keeps every cross edge and so every cell. Every proper subgraph of $H$ needs fewer colours. \ok
+
+\paragraph{5. Density and every large $n$.} $H$ has $tm^2+O_t(m)$ vertices, so its edge count over the square of
+its order tends to $\frac{t-1}{2t}$. Taking the largest odd $m$ that fits and adding isolated vertices gives the
+error $O_t(n^{3/2})$ for all large~$n$. For $t=5$ the coefficient is $\frac25$. \ok
+
+\paragraph{Two spare edges.} $G$ itself is not critical. In every case we tested exhaustively, exactly two of its
+edges can be spared: those from the two selectors to the palette vertex $R$. The reason they can be spared is
+general. If one selector were $R$, the other would have a base colour $j$, and the gate with list $\{j,R\}$
+would see both of its colours. This is harmless, because the critical graph is $H$, not $G$, and step~4 needs
+only the cross edges.
+
+\paragraph{Consistency.} At nine colours the upper bound of Luo, Ma and Yang~\cite{luomayang2023} has coefficient
+$\frac37-\frac1{2304}\approx0.4281$, which is above $\frac25$.
+
+\subsection{Numerical checks}
+
+We wrote our own generator from the text and used a SAT solver, re-checking every colouring it found.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$t,m$ & colours $k$ & vertices & edges & cross edges & single deletions that help \\
+\midrule
+$3,3$ & 7 & 59 & 502 & 243 & 500 of 502 \\
+$3,5$ & 7 & 119 & 2{,}422 & 1{,}875 & 2{,}420 of 2{,}422 \\
+$4,3$ & 8 & 77 & 898 & 486 & 896 of 898 \\
+$5,3$ & 9 & 95 & 1{,}410 & 810 & 1{,}408 of 1{,}410 \\
+$5,5$ & 9 & 195 & 7{,}530 & 6{,}250 & 1{,}278 of the 1{,}280 non-cross edges \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Each graph in the table needs $k$ colours. For $t=m=5$ the cross edges were covered by the explicit
+colouring instead of the solver. In the first four cases we also extracted $H$: it loses exactly the two spare
+edges. With $t=3$ and even $m=4$ the graph is $6$-colourable, so odd $m$ is needed. The proof does not depend on
+these tests.
+
+\subsection{Lean}
+
+We read all six files and built them alone, with the network off, using Lean~4.35.0 and Mathlib~v4.35.0. There is
+no \texttt{sorry} and no added axiom. The five main theorems use only the standard axioms, the kernel replay
+passes, and \texttt{nanoda} accepts the full export and rejects a deliberately damaged copy.
+
+The Lean statement uses Erd\H{o}s's edge-deletion definition. It gives the bound for every $k\ge7$ with error
+constant $10t+5$, the nine-colour case, and the statement that $f_9(n)/n^2$ does not tend to $\frac13$. A
+separate theorem covers graphs in which every proper subgraph needs fewer colours. Our bridge derives the
+English theorem in our own definitions. It also shows that the Formal Conjectures statement for multiples of three
+(\texttt{erdos\_917.variants.three\_dvd}, commit \texttt{2b49a08}) is false~\cite{formalconjectures}. Gu's earlier
+result already implies that at $k=12$.
+
+\textbf{The construction differs.} The Lean code replaces each odd cycle by a path whose two ends are barred from
+different spare colours, so it works for even and odd $m$, and it defines the auxiliary edges in another way. It
+therefore confirms the theorem but not the written proof line by line. The written proof rests on our hand check
+and tests.
+
+\subsection{Errata and minor points}
+
+None affects the result. (a) ``The colors used on different grids are disjoint except for $Z$'' is true of cells
+only; row and column vertices can share colours, harmlessly. (b) The number of edges other than cross edges is
+given as $O_t(m^3)$; it is $O_t(m^2)$. (c) The bound is for $n$ large enough. (d) The padded graphs are critical
+only in the edge-deletion sense, as the text says. At the commit we checked, \texttt{REVIEW.md} also said that no
+Lean verification was claimed; the project has since corrected this. Its only later change to the written proof
+is in a remark after the theorem, which now points to Nistal's upper bound.
+
+\subsection{Blind check}
+
+The helper had the written proof only. Its verdict was \textbf{correct}. It wrote its own program, found the same two
+spare edges in the first four cases of the table, and listed items (a) to (c) itself.
+
+\subsection{Caveats}
+
+What we say about the work of Toft, Gu, Zagaynov and Nistal is taken from later papers and the Plasma AI wiki. We
+found no earlier publication of the nine-colour bound, but our search was limited to the sources in
+\S\ref{sec:intro}.
+
+%======================================================================
+\section{Limitations}\label{sec:limits}
+
+\begin{enumerate}
+\item \textbf{AI checks.} All checks, full and blind, were done by Claude (Anthropic) (\S\ref{sec:methods}).
+For \#585 and \#792 the full check was not blind to the helper's verdict. Agreement is evidence, not a
+substitute for a referee.
+\item \textbf{Not refereed.} No check by a person is recorded for these verifications.
+\item \textbf{Scope.} Five of the six results are partial. Only \#585 claims the full answer, up to a constant
+factor.
+\item \textbf{Quoted theorems.} \#585 and \#792 depend on theorems whose statements we compared and whose proofs
+we did not check. \#713 uses F\"uredi's theorem for one of its bounds, and \#177 uses Pr\'ekopa's theorem.
+\item \textbf{Lean.} We audited statements, axioms and escape hatches, and did not read the Lean proofs line by
+line against the texts. We did not rebuild Mathlib from source. For \#609 and \#917 the second checker did
+re-check the Mathlib declarations that the theorems use; for \#713 it was not run. There is no Lean proof for
+\#177, \#585 or \#792.
+\item \textbf{Unchecked related claims.} We did not check Epoch AI's disproof or the irrational-exponent paper
+(\#713), the sharper constant $23k^2$ (\#609), the newer bounds of Bedert, Hokanson, and Han and Zhong
+(\#792), the work after Korsky's (\#177), the Lean proofs of the lower bound (\#585), or the papers of Gu and
+Nistal (\#917).
+\item \textbf{The Erd\H{o}s problems site.} We did not open its problem pages or forum. Earlier checks or
+objections may be recorded there.
+\item \textbf{Literature.} Our searches covered the sources in \S\ref{sec:intro}. Other work may exist that we did
+not find.
+\end{enumerate}
+
+%======================================================================
+\section{Credits, AI use and availability}\label{sec:credits}
+
+\paragraph{Credits.} The proofs checked here are by Samuel Korsky (\#177); Xiaolin Wang and Guangmiao Yu, with
+GPT~6.3 (\#585); Cinna Davis with OpenAI Codex (\#609 and \#917); Liying Kang, Yuanpei Wang and Xiamiao Zhao
+(\#713); and Xiaolu Zhang (\#792). Cinna Davis and Ivaj1 checked parts of the \#177 proof before us. Epoch AI's
+Lean disproof of the first question of \#713 came before the paper checked here. Qiyuan Gu refuted the \#917 formula
+for multiples of three from twelve on before Davis treated nine. Thomas Bloom maintains the Erd\H{o}s problems
+site. The Formal Conjectures project provided formal statements. Plasma AI and Erd\H{o}s Problem a Day track the
+claims.
+
+\paragraph{AI use.} The checks, the programs, the Lean bridges and the text of this note were produced with
+assistance from Claude (Anthropic).
+
+\paragraph{Availability.} This volume, its programs, their outputs, the Lean bridges and the build records are
+public in the folder \texttt{erdos-verifications} of the
+\href{https://github.com/Jxstrr0/Kelbo-Research/tree/main/erdos-verifications}{Kelbo-Research repository}
+on GitHub, with volumes~1 to~4. The check reports and the blind helpers' own test scripts are available on
+request, at \href{mailto:support@longlight.games}{\texttt{support@longlight.games}}.
+
+\bibliographystyle{plain}
+\begingroup\sloppy\raggedright
+\bibliography{kelbo-2026-erdos-verifications-vol5}
+\endgroup
+
+\end{document}

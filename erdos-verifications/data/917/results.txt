@@ -1,0 +1,97 @@
+t=3 m=3 k=7: 59 vertices, 502 edges, 243 cross
+  G q-colourable: False
+    palette-palette          15 edges,     15 needed
+    selector-palette          6 edges,      4 needed
+    selector-selector         1 edges,      1 needed
+    cell-palette             54 edges,     54 needed
+    cross                   243 edges,    243 needed
+    gate-palette             12 edges,     12 needed
+    blocker-palette          12 edges,     12 needed
+    gate-selector             6 edges,      6 needed
+    blocker-cell             27 edges,     27 needed
+    row-palette              24 edges,     24 needed
+    column-palette           18 edges,     18 needed
+    row cycle                 9 edges,      9 needed
+    column cycle              9 edges,      9 needed
+    blocker-column            9 edges,      9 needed
+    row-cell                 27 edges,     27 needed
+    column-cell              27 edges,     27 needed
+    gate-row0                 3 edges,      3 needed
+  redundant: [(('P', 3), ('S', 0)), (('P', 3), ('S', 1))]
+  minimal H: 59 vertices, 500 edges, cross kept 243/243; every edge of H verified critical
+  1s
+t=4 m=3 k=8: 77 vertices, 898 edges, 486 cross
+  G q-colourable: False
+    palette-palette          21 edges,     21 needed
+    selector-palette          6 edges,      4 needed
+    selector-selector         1 edges,      1 needed
+    cell-palette            108 edges,    108 needed
+    cross                   486 edges,    486 needed
+    gate-palette             20 edges,     20 needed
+    blocker-palette          20 edges,     20 needed
+    gate-selector             8 edges,      8 needed
+    blocker-cell             36 edges,     36 needed
+    row-palette              44 edges,     44 needed
+    column-palette           36 edges,     36 needed
+    row cycle                12 edges,     12 needed
+    column cycle             12 edges,     12 needed
+    blocker-column           12 edges,     12 needed
+    row-cell                 36 edges,     36 needed
+    column-cell              36 edges,     36 needed
+    gate-row0                 4 edges,      4 needed
+  redundant: [(('P', 4), ('S', 0)), (('P', 4), ('S', 1))]
+  minimal H: 77 vertices, 896 edges, cross kept 486/486; every edge of H verified critical
+  5s
+t=5 m=3 k=9: 95 vertices, 1410 edges, 810 cross
+  G q-colourable: False
+    palette-palette          28 edges,     28 needed
+    selector-palette          6 edges,      4 needed
+    selector-selector         1 edges,      1 needed
+    cell-palette            180 edges,    180 needed
+    cross                   810 edges,    810 needed
+    gate-palette             30 edges,     30 needed
+    blocker-palette          30 edges,     30 needed
+    gate-selector            10 edges,     10 needed
+    blocker-cell             45 edges,     45 needed
+    row-palette              70 edges,     70 needed
+    column-palette           60 edges,     60 needed
+    row cycle                15 edges,     15 needed
+    column cycle             15 edges,     15 needed
+    blocker-column           15 edges,     15 needed
+    row-cell                 45 edges,     45 needed
+    column-cell              45 edges,     45 needed
+    gate-row0                 5 edges,      5 needed
+  redundant: [(('P', 5), ('S', 0)), (('P', 5), ('S', 1))]
+  minimal H: 95 vertices, 1408 edges, cross kept 810/810; every edge of H verified critical
+  16s
+t=3 m=5 k=7: 119 vertices, 2422 edges, 1875 cross
+  G q-colourable: False
+    palette-palette          15 edges,     15 needed
+    selector-palette          6 edges,      4 needed
+    selector-selector         1 edges,      1 needed
+    cell-palette            150 edges,    150 needed
+    cross                  1875 edges,   1875 needed
+    gate-palette             12 edges,     12 needed
+    blocker-palette          12 edges,     12 needed
+    gate-selector             6 edges,      6 needed
+    blocker-cell             75 edges,     75 needed
+    row-palette              42 edges,     42 needed
+    column-palette           30 edges,     30 needed
+    row cycle                15 edges,     15 needed
+    column cycle             15 edges,     15 needed
+    blocker-column           15 edges,     15 needed
+    row-cell                 75 edges,     75 needed
+    column-cell              75 edges,     75 needed
+    gate-row0                 3 edges,      3 needed
+  redundant: [(('P', 3), ('S', 0)), (('P', 3), ('S', 1))]
+  minimal H: 119 vertices, 2420 edges, cross kept 1875/1875; every edge of H verified critical
+  56s
+t=3 m=4 k=7: 86 vertices, 1156 edges, 768 cross
+  G q-colourable: True
+t=5 m=5 k=9: 12500 explicit colourings, each with the deleted edge as sole conflict
+t=5 m=5: G not 8-colourable; 1280 non-cross edges tested, redundant: [(('P', 5), ('S', 0)), (('P', 5), ('S', 1))]
+t=3 m=3 k=7: 486 explicit colourings, each with the deleted edge as sole conflict
+t=4 m=3 k=8: 972 explicit colourings, each with the deleted edge as sole conflict
+t=5 m=3 k=9: 1620 explicit colourings, each with the deleted edge as sole conflict
+t=3 m=5 k=7: 3750 explicit colourings, each with the deleted edge as sole conflict
+t=7 m=3 k=11: 3402 explicit colourings, each with the deleted edge as sole conflict

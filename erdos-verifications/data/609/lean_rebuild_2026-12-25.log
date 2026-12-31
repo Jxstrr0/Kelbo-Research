@@ -1,0 +1,42 @@
+# lake build Conjectures.Erdos609ShortOddCycles (Lean 4.35.0, network off, no credentials)
+⚠ [3609/3619] Built Conjectures.Erdos609ShortOddCycles.Graph (5.1s)
+⚠ [3610/3619] Built Conjectures.Erdos609ShortOddCycles.Consts (6.2s)
+⚠ [3612/3622] Built Conjectures.Erdos609ShortOddCycles.Cauchy (4.0s)
+⚠ [3614/3622] Built Conjectures.Erdos609ShortOddCycles.Tensor (10s)
+⚠ [3615/3622] Built Conjectures.Erdos609ShortOddCycles.Prob (10s)
+⚠ [3616/3622] Built Conjectures.Erdos609ShortOddCycles.Labels (3.9s)
+✔ [3617/3622] Built Conjectures.Erdos609ShortOddCycles.Blocks (2.4s)
+✔ [3618/3622] Built Conjectures.Erdos609ShortOddCycles.Clifford (2.7s)
+⚠ [3619/3622] Built Conjectures.Erdos609ShortOddCycles.Dimension (9.0s)
+✔ [3620/3622] Built Conjectures.Erdos609ShortOddCycles.Construction (3.9s)
+⚠ [3621/3622] Built Conjectures.Erdos609ShortOddCycles.Main (4.7s)
+✔ [3622/3622] Built Conjectures.Erdos609ShortOddCycles (2.1s)
+Build completed successfully (3622 jobs).
+real	0m32.821s
+
+# axioms (lake env lean Bridge/Erdos609Bridge.lean)
+'Erdos609ShortOddCycles.erdos609_short_odd_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos609ShortOddCycles.exists_short_odd_cycle_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos609Bridge.f_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos609Bridge.f_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos609Bridge.bare' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+# leanchecker, one module at a time (exit codes)
+Tensor 0
+Dimension 0
+Prob 0
+Clifford 0
+Graph 0
+Cauchy 0
+Blocks 0
+Labels 0
+Consts 0
+Construction 0
+Main 0
+Erdos609Bridge 0
+
+# nanoda 0.4.19 on the full export of the main theorem and the bridge
+axiom propext {a b : Prop} : Iff a b → Eq a b
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+Checked 46537 declarations with no errors
