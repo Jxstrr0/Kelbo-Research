@@ -7,26 +7,27 @@ whose credit, or a larger code, belongs to someone else. A new code goes into on
 is no new paper for each result.
 
 Every code here is a valid code with the stated parameters. The standings are as read on the live
-table on 26 December 2026, 18:35 UTC (page last modified the same day, 18:24 GMT). Times are UTC.
+table on 31 December 2026, 18:51 UTC (page last modified 29 December, 18:43 GMT). Times are UTC. Seven of
+the sixteen codes of volume 1 are still the table's entries: 627, 693, 23640, 75745, 248, 86 and 151.
 
 ### Volume 1: codes credited in the table
 
-| cell | before | ours | upper bound | structure | found | sent to the table | standing (26 Dec 2026) |
+| cell | before | ours | upper bound | structure | found | sent to the table | standing (31 Dec 2026) |
 |---|---|---|---|---|---|---|---|
 | A(34,8,7) | 623 (Por) | **627** | 1175 | 19 orbits of a 33-cycle, 1 fixed position | 15 Dec, 20:35 | 15 Dec, 20:59 | in the table since 15 Dec |
 | A(35,8,7) | 682 (Por) | **693** | 1445 | 21 orbits of a 33-cycle, 2 fixed positions | 15 Dec, 21:08 | 15 Dec, 21:46 | in the table since 15 Dec |
-| A(34,10,8) | 181 (g) | **186** | 620 | 6 orbits of a 31-cycle, 3 fixed positions | 16 Dec, 01:57 | 18 Dec, 13:01 | in the table since 18 Dec; 187 is public (E. Krenzke, 24 Dec) |
-| A(38,10,8) | 293 (Pr) | **296** | 926 | 8 orbits of a 37-cycle, 1 fixed position | 16 Dec, 02:33 | 18 Dec, 13:01 | in the table since 18 Dec; 297 is public (E. Krenzke, 24 Dec) |
+| A(34,10,8) | 181 (g) | **186** | 620 | 6 orbits of a 31-cycle, 3 fixed positions | 16 Dec, 01:57 | 18 Dec, 13:01 | added 18 Dec; superseded by 187 (E. Krenzke) by 29 Dec |
+| A(38,10,8) | 293 (Pr) | **296** | 926 | 8 orbits of a 37-cycle, 1 fixed position | 16 Dec, 02:33 | 18 Dec, 13:01 | added 18 Dec; superseded by 297 (E. Krenzke) by 29 Dec |
 | A(34,14,14) | 132 (E) | **136** | none shown | 4 orbits of a 34-cycle | 16 Dec, 14:53 | 18 Dec, 13:01 | added 18 Dec; superseded by 150 (Por), seen 19 Dec, and by our 151 on 26 Dec |
 | A(43,4,5) | 23478 (g) | **23640** | none shown | 21320 kept, 0 dropped, 2320 new, from A(42,4,5) ≥ 21320 by D. H. Smith and R. Montemanni | 26 Dec | 26 Dec, 15:21 | in the table since 26 Dec |
 | A(57,4,5) | 75729 (Piv) | **75745** | none shown | 70248 kept, 0 dropped, 5497 new, from A(56,4,5) ≥ 70248 by D. Piven | 26 Dec | 26 Dec, 15:21 | in the table since 26 Dec |
 | A(18,4,6) | 1260 (g) | **1264** | none shown | 858 kept, 0 dropped, 406 new, from A(17,4,6) ≥ 858 by R. Portugal Porto | 26 Dec | 26 Dec, 15:21 | added 26 Dec; superseded the same day by 1275 (Por) |
-| A(38,8,7) | 1060 (Ban) | **1074** | 1905 | 913 kept, 5 dropped, 161 new, from A(37,8,7) ≥ 918 by M. Banat | 26 Dec | 26 Dec, 15:21 | in the table since 26 Dec |
-| A(42,8,7) | 1504 (Por) | **1511** | 2952 | 1394 kept, 16 dropped, 117 new, from A(41,8,7) ≥ 1410 by M. Banat | 26 Dec | 26 Dec, 15:21 | added 26 Dec; superseded the same day by 1906 (Por) |
-| A(43,8,7) | 1620 (Por) | **1624** | 3526 | 1492 kept, 19 dropped, 132 new, from A(42,8,7) ≥ 1511 by us, itself on M. Banat's A(41,8,7) ≥ 1410 | 26 Dec | 26 Dec, 15:21 | added 26 Dec; superseded the same day by 2250 (Por) |
-| A(27,8,12) | 3399 (Fra), then 3408 (Ban) | **3518** | 10460 | 3073 kept, 35 dropped, 445 new, from A(26,8,12) ≥ 3108 by F. Šimerda | 26 Dec | 26 Dec, 15:21 | in the table since 26 Dec |
+| A(38,8,7) | 1060 (Ban) | **1074** | 1905 | 913 kept, 5 dropped, 161 new, from A(37,8,7) ≥ 918 by M. Banat | 26 Dec | 26 Dec, 15:21 | added 26 Dec; superseded by 1102 (Ban) by 29 Dec |
+| A(42,8,7) | 1504 (Por) | **1511** | 2952 | 1394 kept, 16 dropped, 117 new, from A(41,8,7) ≥ 1410 by M. Banat | 26 Dec | 26 Dec, 15:21 | added 26 Dec; superseded the same day by 1906 (Por), now 2186 (S. Hereiki) |
+| A(43,8,7) | 1620 (Por) | **1624** | 3526 | 1492 kept, 19 dropped, 132 new, from A(42,8,7) ≥ 1511 by us, itself on M. Banat's A(41,8,7) ≥ 1410 | 26 Dec | 26 Dec, 15:21 | added 26 Dec; superseded the same day by 2250 (Por), now 2342 (S. Hereiki) |
+| A(27,8,12) | 3399 (Fra), then 3408 (Ban) | **3518** | 10460 | 3073 kept, 35 dropped, 445 new, from A(26,8,12) ≥ 3108 by F. Šimerda | 26 Dec | 26 Dec, 15:21 | added 26 Dec; superseded by 3530 (S. Hereiki) by 29 Dec |
 | A(31,10,9) | 247 (Por) | **248** | 822 | 8 orbits of a 31-cycle | 26 Dec | 26 Dec, 15:21 | in the table since 26 Dec |
-| A(30,10,13) | 945 (Mea) | **972** | 6724 | 795 kept, 0 dropped, 177 new, from A(29,10,13) ≥ 795 by R. Portugal Porto | 26 Dec | 26 Dec, 15:21 | in the table since 26 Dec |
+| A(30,10,13) | 945 (Mea) | **972** | 6724 | 795 kept, 0 dropped, 177 new, from A(29,10,13) ≥ 795 by R. Portugal Porto | 26 Dec | 26 Dec, 15:21 | added 26 Dec; superseded by 974 (S. Hereiki) by 29 Dec |
 | A(40,12,8) | 85 (g) | **86** | 110 | 69 kept, 0 dropped, 17 new, from A(39,12,8) ≥ 69 by R. Portugal Porto | 26 Dec | 26 Dec, 15:21 | in the table since 26 Dec |
 | A(34,14,14) | 150 (Por) | **151** | none shown | 144 kept, 6 dropped, 7 new, from A(34,14,14) ≥ 150 by R. Portugal Porto | 19 Dec | 26 Dec, 15:21 | in the table since 26 Dec |
 
@@ -35,13 +36,13 @@ starting codes belongs to their authors. The paper says how each was extended.
 
 ### Volume 2: valid codes without the credit
 
-| cell | before | ours | upper bound | structure | found | sent to the table | who holds the cell (26 Dec 2026) |
+| cell | before | ours | upper bound | structure | found | sent to the table | who holds the cell (31 Dec 2026) |
 |---|---|---|---|---|---|---|---|
-| A(31,6,5) | 372 (c) | 377 | 415 | 13 orbits of a 29-cycle, 2 fixed positions | 13 Dec, 01:52 | 13 Dec, 02:22 | 377, credited to D. Piven; 382 is public (E. Krenzke, 24 Dec) |
+| A(31,6,5) | 372 (c) | 377 | 415 | 13 orbits of a 29-cycle, 2 fixed positions | 13 Dec, 01:52 | 13 Dec, 02:22 | 382, credited to E. Krenzke; 377 had been credited to D. Piven |
 | A(24,10,10) | 76 (Mea) | 77 | 170 | 7 orbits of two 11-cycles turning together, 2 fixed positions | 13 Dec, 02:23 | 13 Dec, 05:34 | 78 (Por); 77 had been credited to J. Sherwood |
 | A(29,10,10) | 266 (g) | 270 | 1090 | 10 orbits of a 27-cycle, 2 fixed positions | 16 Dec, 02:37 | not sent | 276 (She), seen 18 Dec |
 | A(35,14,14) | 164 (Bo) | 170 | none shown | 5 orbits of a 34-cycle, 1 fixed position | 16 Dec, 16:34 | not sent | 242 (Por); 184 was listed on 18 Dec |
-| A(58,6,5) | 2736 (Can) | 2842 | 2969 | 7 orbits of a group of order 406 | 26 Dec, 03:13 | not sent | 2736 in the table; the same 2842 words were published by E. Krenzke on 24 Dec |
+| A(58,6,5) | 2736 (Can) | 2842 | 2969 | 7 orbits of a group of order 406 | 26 Dec, 03:13 | not sent | 2842, credited to E. Krenzke, who published the same 2842 words on 24 Dec |
 
 "Seen" is the day we first read the larger value on the live page, not the day it was added there.
 
@@ -49,8 +50,8 @@ starting codes belongs to their authors. The paper says how each was extended.
 
 | paper | cells | pages | date | files |
 |---|---|---|---|---|
-| **Constant-weight codes, volume 1: codes credited in Brouwer's table** | A(34,8,7), A(35,8,7), A(34,10,8), A(38,10,8), A(34,14,14), A(43,4,5), A(57,4,5), A(18,4,6), A(38,8,7), A(42,8,7), A(43,8,7), A(27,8,12), A(31,10,9), A(30,10,13), A(40,12,8) | 13 | 26 Dec 2026 | [PDF](kelbo-2026-cw-codes-vol1.pdf) · [`.tex`](kelbo-2026-cw-codes-vol1.tex) · [`.bib`](kelbo-2026-cw-codes-vol1.bib) |
-| **Constant-weight codes, volume 2: valid codes without the credit** | A(31,6,5), A(24,10,10), A(29,10,10), A(35,14,14), A(58,6,5) | 8 | 26 Dec 2026 | [PDF](kelbo-2026-cw-codes-vol2.pdf) · [`.tex`](kelbo-2026-cw-codes-vol2.tex) · [`.bib`](kelbo-2026-cw-codes-vol2.bib) |
+| **Constant-weight codes, volume 1: codes credited in Brouwer's table** | A(34,8,7), A(35,8,7), A(34,10,8), A(38,10,8), A(34,14,14), A(43,4,5), A(57,4,5), A(18,4,6), A(38,8,7), A(42,8,7), A(43,8,7), A(27,8,12), A(31,10,9), A(30,10,13), A(40,12,8) | 13 | 31 Dec 2026 | [PDF](kelbo-2026-cw-codes-vol1.pdf) · [`.tex`](kelbo-2026-cw-codes-vol1.tex) · [`.bib`](kelbo-2026-cw-codes-vol1.bib) |
+| **Constant-weight codes, volume 2: valid codes without the credit** | A(31,6,5), A(24,10,10), A(29,10,10), A(35,14,14), A(58,6,5) | 9 | 31 Dec 2026 | [PDF](kelbo-2026-cw-codes-vol2.pdf) · [`.tex`](kelbo-2026-cw-codes-vol2.tex) · [`.bib`](kelbo-2026-cw-codes-vol2.bib) |
 
 Replaced by the two volumes, and kept so that links to them work:
 
