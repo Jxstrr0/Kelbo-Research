@@ -1,0 +1,2 @@
+control, F = two points at +-1/5 (TV = 1): 128 of 128 shift rules have no valid sign word
+hypothesis holds: 60 distributions, 7680 shift rules, failures 0, largest TV used 0.1663 (limit 0.1667)

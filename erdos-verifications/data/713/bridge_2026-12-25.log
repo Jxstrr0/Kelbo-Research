@@ -1,0 +1,26 @@
+'not_FC713i' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.theorem_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.no_leading_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+KWZ.theorem_1_2 : ∃ ε,
+  0 < ε ∧
+    ∀ (ℓ : ℕ),
+      Even ℓ →
+        58 ≤ ℓ →
+          (KWZ.forbidden ℓ).IsBipartite ∧
+            ¬(KWZ.forbidden ℓ).IsAcyclic ∧
+              Fintype.card (KWZ.Family.Vertex (ℓ - 1)) = 7 * ℓ + 1 ∧
+                (KWZ.forbidden ℓ).edgeFinset.card = 12 * ℓ ∧
+                  (∀ (s : Set (KWZ.Family.Vertex (ℓ - 1))), s.ncard ≤ 1 → (induce sᶜ (KWZ.forbidden ℓ)).Connected) ∧
+                    (∀ (S : (KWZ.forbidden ℓ).Subgraph), S.verts.Nonempty → ∃ v ∈ S.verts, S.degree v ≤ 2) ∧
+                      1 / √2 ≤ liminf (fun n => ↑(extremalNumber n (KWZ.forbidden ℓ)) / ↑n ^ (3 / 2)) atTop ∧
+                        liminf (fun n => ↑(extremalNumber n (KWZ.forbidden ℓ)) / ↑n ^ (3 / 2)) atTop ≤ √3 / 2 - ε ∧
+                          limsup (fun n => ↑(extremalNumber n (KWZ.forbidden ℓ)) / ↑n ^ (3 / 2)) atTop = √3 / 2 ∧
+                            (∃ K,
+                                ∀ k ≥ K, ↑(extremalNumber (3 ^ (2 * k)) (KWZ.forbidden ℓ)) / 3 ^ (3 * k) ≤ √3 / 2 - ε) ∧
+                              ∀ (a : ℕ → ℕ),
+                                Tendsto a atTop atTop →
+                                  (Tendsto (fun i => ↑(extremalNumber (a i) (KWZ.forbidden ℓ)) / ↑(a i) ^ (3 / 2)) atTop
+                                      (nhds (√3 / 2)) ↔
+                                    ∃ j,
+                                      (∀ (i : ℕ), 0 < j i) ∧
+                                        Asymptotics.IsEquivalent atTop (fun i => ↑(a i)) fun i => 3 ^ (2 * j i - 1))

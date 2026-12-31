@@ -1,0 +1,8 @@
+N=16 alpha=0.45 w~d^-1.20 rows= 42000  col(1b)=0.0007<=22.86  (2)=0.1596<=1.460  min max|b.x|=0.250  with 4|Px|: 0.454  worst word: 2.12
+N=16 alpha=0.10 w~d^-1.20 rows=185920  col(1b)=0.0001<=0.62  (2)=0.0337<=0.221  min max|b.x|=0.149  with 4|Px|: 0.149  worst word: 0.96
+N=18 alpha=0.10 w~d^-1.20 rows=257600  col(1b)=0.0001<=0.62  (2)=0.0345<=0.221  min max|b.x|=0.149  with 4|Px|: 0.154  worst word: 1.10
+N=18 alpha=0.45 w~d^-1.50 rows= 63160  col(1b)=0.0022<=22.86  (2)=0.2485<=1.460  min max|b.x|=0.297  with 4|Px|: 0.825  worst word: 4.42
+N=18 alpha=0.10 w~d^-1.50 rows=265248  col(1b)=0.0002<=0.62  (2)=0.0507<=0.221  min max|b.x|=0.210  with 4|Px|: 0.210  worst word: 1.85
+N=16 alpha=0.45 w~d^-2.00 rows= 93552  col(1b)=0.0110<=22.86  (2)=0.2884<=1.460  min max|b.x|=0.354  with 4|Px|: 1.213  worst word: 7.25
+N=12 alpha=0.10 w~d^-2.00 rows=145952  col(1b)=0.0002<=0.62  (2)=0.0562<=0.221  min max|b.x|=0.210  with 4|Px|: 0.274  worst word: 1.01
+N=16 alpha=0.10 w~d^-2.00 rows=449056  col(1b)=0.0002<=0.62  (2)=0.0570<=0.221  min max|b.x|=0.210  with 4|Px|: 0.274  worst word: 1.46

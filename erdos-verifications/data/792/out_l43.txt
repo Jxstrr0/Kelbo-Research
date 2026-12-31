@@ -1,0 +1,1 @@
+4.3: largest ||g||/R found by LP search: 1.593 (allowed 4500)

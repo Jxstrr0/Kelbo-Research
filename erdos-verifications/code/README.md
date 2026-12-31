@@ -1,13 +1,14 @@
 # Programs and Lean files behind the Erdős verification notes
 
-This folder holds the programs and Lean files we wrote for the checks in the four notes, one
+This folder holds the programs and Lean files we wrote for the checks in the five notes, one
 subfolder per problem. Their outputs, build logs and the hashes of the files we checked are in
 [`../data/`](../data/), in a subfolder with the same name. The authors' own Lean projects and
 certificates are not copied here: each section below says where they are and at which commit
 we checked them.
 
 Problems 252, 809 and 1070, which readers asked about first, have their own sections below; all
-the others are in [The other problems](#the-other-problems). Problem 1040 has no files: its check
+the others in volumes 1 to 4 are in [The other problems](#the-other-problems), and volume 5 is in
+[Volume 5](#volume-5). Problem 1040 has no files: its check
 was a reading only.
 
 | problem | note | ours, in `code/` | outputs and logs, in `data/` |
@@ -200,5 +201,37 @@ a 16 GB machine.
 We did not build any Lean development for volume 4 (Problems 786, 1002, 1039, 1040, 1070); their
 statements were audited by reading, as the note says. We have not copied the authors' Lean files
 into this repository; the hash files record exactly which versions we built.
+
+## Volume 5
+
+Problems 177, 585, 609, 713, 792 and 917, checked on 25 December 2026. Python 3 with `numpy`,
+`networkx` (713) and `python-sat` (917) covers the programs. Run each from its own folder.
+
+| # | command (in `code/#/`) | output (in `data/#/`) | what it checks |
+|---|---|---|---|
+| 177 | `python3 constants177.py` | `constants177_out.txt` | explicit values for the constants the paper leaves unnamed |
+| 177 | `python3 signs177.py` | `signs177_out.txt` | Lemma 3.1 as a statement, over all 128 corner shift rules, in exact fractions |
+| 177 | `gcc -O3 -march=native -o e2e endtoend177.c -lm && ./e2e 16 0.10 1.5` | `endtoend177_out.txt` | the recorded averages of Section 2 against every sign word of length N (arguments: N, α, decay exponent; one output line per run) |
+| 585 | `python3 check585.py` | `check585_out.txt` | identities, bookkeeping and exponent arithmetic; not the asymptotic probabilistic estimates |
+| 609 | `python3 check609.py` | `check609_out.txt` | the constants of the written and Lean proofs, exact identities on all 4-vertex graphs, and where the new bound beats earlier ones |
+| 713 | `python3 check713.py` | `check713_out.txt` | the graphs H_ℓ, the construction for q = 3, 9, 27, the exponents and the trace bounds of Lemma 3.3 |
+| 792 | `python3 constants.py` | `constants_out.txt` | the constants of Sections 2, 4, 6 and 7, in exact rationals |
+| 792 | `python3 lemmas.py NAME`, with NAME one of `l31 l32 l42 l43 e43 l52 l53 l61 l62 uniq` | `out_NAME.txt` | attempts to falsify the finite lemmas |
+| 917 | `python3 check917.py t m` | `results.txt` | builds the graph from the written proof, deletes every edge in turn with a SAT solver, extracts a critical subgraph |
+| 917 | `python3 extra917.py`, `python3 witness917.py t m` | `results.txt` | the case t = m = 5, and the proof's explicit colouring for every cross edge |
+
+**Lean.** Each development was built at the authors' pinned versions with the Mathlib cache.
+
+| # | authors' development, commit, Lean | ours, in `code/#/` | 25 Dec records, in `data/#/` |
+|---|---|---|---|
+| 609 | [1337isnot1337/solved-conjectures](https://github.com/1337isnot1337/solved-conjectures) `lean/Conjectures/Erdos609ShortOddCycles` @ `ead5386`; Lean 4.35.0 | `Erdos609Bridge.lean`, `lakefile.toml`, `nanoda-config.json` | `lean_rebuild_2026-12-25.log`: build, axioms, `leanchecker` exit codes, `nanoda` |
+| 713 | [Boyuan98/beyond-the-rational-scale](https://github.com/Boyuan98/beyond-the-rational-scale) `lean/coefficient-oscillation-single-graph/` @ `ff0c51d`; Lean 4.24.0 | `Bridge713.lean` | `build_tail`, `bridge`, `kernel_replay` |
+| 917 | [1337isnot1337/solved-conjectures](https://github.com/1337isnot1337/solved-conjectures) `lean/Conjectures/Erdos917*.lean` @ `ead5386`; Lean 4.35.0 | `Bridge.lean`, `Audit.lean`, `lakefile.toml`, `lean-toolchain`, `nanoda-config.json` | `upstream_SHA256SUMS.txt`, the hashes of the six files we built |
+
+To rebuild 917, put those six files in `Conjectures/` beside `Bridge.lean` and `Audit.lean` and run
+`lake build`; 609 works the same way with its twelve modules. For 713, build the authors' project and
+run `lake env lean Bridge713.lean` inside it. The bridges copy a few definitions from Google DeepMind's
+[Formal Conjectures](https://github.com/google-deepmind/formal-conjectures) (Apache-2.0), marked where
+they appear. There is no Lean proof of the theorems checked for 177, 585 and 792.
 
 [Back to the Erdős verifications](../README.md)

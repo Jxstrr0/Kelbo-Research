@@ -1,0 +1,1 @@
+4.2: 2880 triples in prime cyclic groups; min E/U^2 = 0.25 vs threshold 0.000244 ; counterexamples 0

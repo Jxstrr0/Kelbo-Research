@@ -1,0 +1,1 @@
+(4.3): max formula error 5.6e-05 ; min E/d^2 = 0.3333 vs 2/9 = 0.2222

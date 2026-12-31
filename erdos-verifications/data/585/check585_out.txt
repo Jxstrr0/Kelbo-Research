@@ -1,0 +1,8 @@
+exponent ledger: 18 inequalities, failures: []
+bisection factor 0.999*2^(1/40) = 1.01646 > 1
+(6.3), stationarity, inverse map, first reverse move: 400 exact cases ok
+Lemma 7.2: every outside pairing closes to one cycle, 2980 cases (s<=4, lengths 4,6,8)
+Lemma 8.1: 5739 rotations and 104 joins keep a linear forest with correct labels
+Sections 4-5: F(g,h), F(h), (4.2), Lemma 5.3 identity, phi inequalities ok (300 graphs)
+Lemma 5.4: trail cutting, block and degree bounds ok (40 graphs, longest trail 3.8 L)
+illustration only, max d*Pr(e in F), n=12: d=3: 1.22, d=4: 1.14, d=6: 1.02, d=8: 1.01, d=10: 1.00
